@@ -138,6 +138,7 @@ jobs:
           # Always create as a draft so the maintainer can inspect assets and
           # notes before publishing.
           gh release create "$TAG" \
+            --repo "${GITHUB_REPOSITORY}" \
             --draft \
             --verify-tag \
             --title "Lockshift ${TAG}" \

@@ -36,7 +36,6 @@ Renamed across active source, CLI, tests, specs (`spec/00`–`spec/14`), skill (
 ## Historical Records Preserved Unchanged
 
 To preserve auditability and benchmark provenance, the following historical records were intentionally **not** rewritten:
-- `KUANTUM-PROMPT.md`, `HANDOVER.md`
 - `docs/decisions/0001-initial-architecture.md`, `docs/decisions/0002-stage5-release.md`
 - `bench/held-out.sha256` and external held-out corpus path `~/.local/share/relock-held-out/`
 - `bench/PROVENANCE.md` split salt `relock-stage1-split-2026-12-26-v1`
