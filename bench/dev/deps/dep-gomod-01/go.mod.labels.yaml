@@ -1,0 +1,28 @@
+case_id: dep-gomod-01
+file: go.mod
+scope: prod
+labels:
+- id: dep-gomod-01-1
+  span:
+  - 3
+  - 3
+  family: TLS
+  params:
+    version: '1.23'
+  kind: dependency
+  role: declare
+  use: transport-kex
+  class: quantum
+  must: true
+- id: dep-gomod-01-2
+  span:
+  - 6
+  - 6
+  family: TLS
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+negatives: []

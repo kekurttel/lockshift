@@ -1,0 +1,166 @@
+Duration: 28s
+Command exited with code 0.
+
+Command output:
+# Podman debian:trixie-slim — nginx + OpenSSL 3.5.10 Verification
+# Date: 2026-12-26T11:58:46Z
+# PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+# OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+# nginx version: nginx/1.26.3
+
+## PART 1: OpenSSL 3.5.10 s_server Group Syntax & Wire-level HRR Proof
+
+=== OpenSSL 3.5.10 s_server: flat_colon (-groups 'X25519MLKEM768:X25519') ===
+  default (client ''): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1966 bytes and written 1613 bytes 
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 886 bytes and written 381 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 888 bytes and written 381 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 887 bytes and written 379 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1965 bytes and written 1555 bytes 
+
+=== OpenSSL 3.5.10 s_server: tiered_slash (-groups 'X25519MLKEM768/X25519') ===
+  default (client ''): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1965 bytes and written 1613 bytes 
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2057 bytes and written 1866 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2058 bytes and written 1866 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 888 bytes and written 379 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1965 bytes and written 1555 bytes 
+
+=== OpenSSL 3.5.10 s_server: tiered_opt (-groups '?X25519MLKEM768 / ?X25519') ===
+  default (client ''): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1965 bytes and written 1613 bytes 
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2059 bytes and written 1866 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2059 bytes and written 1866 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 888 bytes and written 379 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1965 bytes and written 1555 bytes 
+
+=== OpenSSL 3.5.10 s_server: tiered_opt_star (-groups '?*X25519MLKEM768 / ?*X25519') ===
+  default (client ''): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1965 bytes and written 1613 bytes 
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2058 bytes and written 1866 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2058 bytes and written 1866 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 888 bytes and written 379 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1964 bytes and written 1555 bytes 
+
+=== OpenSSL 3.5.10 s_server: default_kw (-groups 'DEFAULT') ===
+  default (client ''): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1965 bytes and written 1613 bytes 
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2058 bytes and written 1866 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2059 bytes and written 1866 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 900 bytes and written 379 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1966 bytes and written 1555 bytes 
+
+=== OpenSSL 3.5.10 s_server: flat_default (-groups 'X25519MLKEM768:DEFAULT') ===
+  default (client ''): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1965 bytes and written 1613 bytes 
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2057 bytes and written 1866 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2057 bytes and written 1866 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 899 bytes and written 379 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1965 bytes and written 1555 bytes 
+
+=== OpenSSL 3.5.10 s_server: tiered_default (-groups '?X25519MLKEM768/DEFAULT') ===
+  default (client ''): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1965 bytes and written 1613 bytes 
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2059 bytes and written 1866 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2058 bytes and written 1866 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 898 bytes and written 379 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1966 bytes and written 1555 bytes 
+
+## PART 2: nginx 1.26.3 (linked against OpenSSL 3.5.10) Matrix
+
+=== nginx [none]:  ===
+nginx: the configuration file /tmp/nglab/ng.conf syntax is ok
+nginx: configuration file /tmp/nglab/ng.conf test is successful
+  default: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+  access_log:
+    TLSv1.3 0x11ec offered=0x11ec:X25519:prime256v1:X448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 200
+
+=== nginx [before_classical]: ssl_ecdh_curve X25519:prime256v1:secp384r1; ===
+nginx: the configuration file /tmp/nglab/ng.conf syntax is ok
+nginx: configuration file /tmp/nglab/ng.conf test is successful
+  default: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | 80E76DB7D87F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 Negotiated TLS1.3 group: <NULL> 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+  access_log:
+    TLSv1.3 X25519 offered=0x11ec:X25519:prime256v1:X448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 200
+
+=== nginx [flat_colon]: ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1:secp384r1; ===
+nginx: the configuration file /tmp/nglab/ng.conf syntax is ok
+nginx: configuration file /tmp/nglab/ng.conf test is successful
+  default: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+  access_log:
+    TLSv1.3 0x11ec offered=0x11ec:X25519:prime256v1:X448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 200
+
+=== nginx [tiered_slash]: ssl_ecdh_curve X25519MLKEM768/X25519:prime256v1:secp384r1; ===
+nginx: the configuration file /tmp/nglab/ng.conf syntax is ok
+nginx: configuration file /tmp/nglab/ng.conf test is successful
+  default: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+  access_log:
+    TLSv1.3 0x11ec offered=0x11ec:X25519:prime256v1:X448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 200
+
+=== nginx [tiered_opt_star]: ssl_ecdh_curve ?*X25519MLKEM768/?*X25519:?prime256v1:?secp384r1; ===
+nginx: the configuration file /tmp/nglab/ng.conf syntax is ok
+nginx: configuration file /tmp/nglab/ng.conf test is successful
+  default: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+  access_log:
+    TLSv1.3 0x11ec offered=0x11ec:X25519:prime256v1:X448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 200
+
+=== nginx [auto]: ssl_ecdh_curve auto; ===
+nginx: the configuration file /tmp/nglab/ng.conf syntax is ok
+nginx: configuration file /tmp/nglab/ng.conf test is successful
+  default: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+  access_log:
+    TLSv1.3 0x11ec offered=0x11ec:X25519:prime256v1:X448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 200
+
+=== nginx [strict_pq_only]: ssl_ecdh_curve X25519MLKEM768; ===
+nginx: the configuration file /tmp/nglab/ng.conf syntax is ok
+nginx: configuration file /tmp/nglab/ng.conf test is successful
+  default: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | 80571CC97C7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 Negotiated TLS1.3 group: <NULL> 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | 8077F621FA7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 
+  access_log:
+    TLSv1.3 0x11ec offered=0x11ec:X25519:prime256v1:X448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 200
+
+=== nginx [bad_group_name]: ssl_ecdh_curve X25519MLKEM76:X25519; ===
+CONFIG TEST FAILED:
+2026/12/26 11:58:55 [emerg] 4392#4392: SSL_CTX_set1_curves_list("X25519MLKEM76:X25519") failed
+nginx: configuration file /tmp/nglab/ng.conf test failed
+
+=== nginx [bad_group_with_q]: ssl_ecdh_curve ?X25519MLKEM76:X25519; ===
+nginx: the configuration file /tmp/nglab/ng.conf syntax is ok
+nginx: configuration file /tmp/nglab/ng.conf test is successful
+  default: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | 80A7F821247F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 Negotiated TLS1.3 group: <NULL> 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+  access_log:
+    TLSv1.3 X25519 offered=0x11ec:X25519:prime256v1:X448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 200
+
+=== nginx [rollback_before]: ssl_ecdh_curve X25519:prime256v1:secp384r1; ===
+nginx: the configuration file /tmp/nglab/ng.conf syntax is ok
+nginx: configuration file /tmp/nglab/ng.conf test is successful
+  default: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | 8047A67A5C7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40 Negotiated TLS1.3 group: <NULL> 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+  access_log:
+    TLSv1.3 X25519 offered=0x11ec:X25519:prime256v1:X448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 200

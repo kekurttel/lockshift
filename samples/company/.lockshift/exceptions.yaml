@@ -1,0 +1,16 @@
+# DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY
+schema_version: "1.0.0"
+exceptions:
+  - id: "exc-portal-001"
+    asset_id: "portal-elb-listener"
+    system: "portal"
+    owner: "alice"
+    rule_id: "IAC-AWS-ELB-POLICY"
+    reason: "Waiting for maintenance window — intentional self-approval demo"
+    approved_by: "alice"
+    approved_at: "2026-08-01"
+    until: "2026-11-01"
+    self_approved: true
+    approval_ref: "TICKET-PORTAL-101"
+    state: "active"
+    compensating_control: "WAF rate limiting on edge"

@@ -1,0 +1,33 @@
+id: baseline-nist
+name: "NIST IR 8547 (Baseline)"
+jurisdiction: "US / Global"
+binding: false
+binding_status: advisory
+requires_paired_planning_profile: false
+planning_year_kex: 2030
+planning_year_sig: 2035
+planning_year_high_risk: 2030
+hybrid_stance: preferred
+default_tls_group: X25519MLKEM768
+alt_long_lived_tls_group: SecP384r1MLKEM1024
+pqc_sig_default: ML-DSA-65
+symmetric_floor_bits: 128
+hash_floor_bits: 256
+allow_slh_dsa: true
+allow_kpqc: false
+classical_stopgap: P-384
+related_laws: []
+freshness_warn_after_days: 45
+checked: "2026-12-26"
+sources:
+  - url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+    title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards"
+    source_kind: standards-body
+    checked: "2026-12-26"
+    confidence: official
+  - url: "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+    title: "NIST statement on implications of recent research (2026-12-03)"
+    source_kind: standards-body
+    checked: "2026-12-26"
+    confidence: official
+notes: "Default profile. NIST announced on 2026-12-03 that a more aggressive deprecation timeline is coming (no dates published yet)."

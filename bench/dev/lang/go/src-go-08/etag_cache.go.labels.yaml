@@ -1,0 +1,13 @@
+case_id: src-go-08
+file: etag_cache.go
+scope: prod
+labels: []
+negatives:
+- span:
+  - 10
+  - 10
+  why: MD5 used as HTTP ETag, not security
+- span:
+  - 15
+  - 15
+  why: SHA-1 used as cache shard key, not signature

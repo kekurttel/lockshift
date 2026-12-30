@@ -1,0 +1,16 @@
+case_id: src-cs-03
+file: LegacyTripleDes.cs
+scope: prod
+labels:
+- id: cs-03-1
+  span:
+  - 7
+  - 7
+  family: 3DES
+  params: unresolved
+  kind: cipher
+  role: generate
+  use: unknown
+  class: weak
+  must: true
+negatives: []

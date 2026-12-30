@@ -1,0 +1,16 @@
+case_id: sql-02
+file: device_keys.sql
+scope: prod
+labels:
+- id: sql-02-1
+  span:
+  - 3
+  - 3
+  family: RSA
+  params: unresolved
+  kind: schema-column
+  role: store
+  use: unknown
+  class: inventory
+  must: true
+negatives: []

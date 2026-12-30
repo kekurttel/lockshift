@@ -1,0 +1,9 @@
+case_id: src-kt-08
+file: Etag.kt
+scope: prod
+labels: []
+negatives:
+- span:
+  - 6
+  - 6
+  why: MD5 used as HTTP content ETag

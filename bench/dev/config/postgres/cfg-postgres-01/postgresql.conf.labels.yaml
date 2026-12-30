@@ -1,0 +1,17 @@
+case_id: cfg-postgres-01
+file: postgresql.conf
+scope: prod
+posture: missing-directive
+labels:
+- id: cfg-postgres-01-1
+  span:
+  - 2
+  - 5
+  family: TLS
+  params: unresolved
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+negatives: []

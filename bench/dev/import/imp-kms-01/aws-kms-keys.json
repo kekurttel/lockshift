@@ -1,0 +1,14 @@
+{
+  "Keys": [
+    {
+      "KeyId": "11111111-2222-3333-4444-555555555555",
+      "KeySpec": "RSA_2048",
+      "KeyUsage": "ENCRYPT_DECRYPT"
+    },
+    {
+      "KeyId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "KeySpec": "ECC_NIST_P256",
+      "KeyUsage": "SIGN_VERIFY"
+    }
+  ]
+}

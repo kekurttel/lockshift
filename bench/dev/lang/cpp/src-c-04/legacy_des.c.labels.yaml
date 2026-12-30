@@ -1,0 +1,16 @@
+case_id: src-c-04
+file: legacy_des.c
+scope: prod
+labels:
+- id: c-04-1
+  span:
+  - 4
+  - 4
+  family: 3DES
+  params: unresolved
+  kind: cipher
+  role: encrypt
+  use: unknown
+  class: weak
+  must: true
+negatives: []

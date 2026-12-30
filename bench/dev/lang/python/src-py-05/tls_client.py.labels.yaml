@@ -1,0 +1,29 @@
+case_id: src-py-05
+file: tls_client.py
+scope: prod
+labels:
+- id: py-05-1
+  span:
+  - 6
+  - 6
+  family: TLS
+  params:
+    version: '1.1'
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: weak
+  must: true
+- id: py-05-2
+  span:
+  - 7
+  - 7
+  family: P-256
+  params:
+    curve: P-256
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+negatives: []

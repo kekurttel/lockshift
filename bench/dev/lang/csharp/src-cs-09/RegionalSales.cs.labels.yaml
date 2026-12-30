@@ -1,0 +1,9 @@
+case_id: src-cs-09
+file: RegionalSales.cs
+scope: prod
+labels: []
+negatives:
+- span:
+  - 3
+  - 3
+  why: local domain class named RSA

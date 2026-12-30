@@ -1,0 +1,16 @@
+case_id: src-c-06
+file: dh_helper.c
+scope: prod
+labels:
+- id: c-06-1
+  span:
+  - 5
+  - 5
+  family: DH
+  params: unresolved
+  kind: key-agreement
+  role: generate
+  use: unknown
+  class: quantum
+  must: true
+negatives: []

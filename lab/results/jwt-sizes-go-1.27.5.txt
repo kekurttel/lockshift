@@ -1,0 +1,15 @@
+# Real-Signed JWT / JWS Token & HTTP Header/Cookie Size Measurements
+# Date: 2026-12-26T12:00:48Z
+# go version go1.27.5 linux/amd64
+
+alg           raw_sig  b64_sig  jwt_len   cookie     hdr_8k   auth_hdr
+RS256(2048)       256      342      636      696     OK(OK)        658
+RS256(3072)       384      512      806      866     OK(OK)        828
+ES256              64       86      372      432     OK(OK)        394
+ES384              96      128      414      474     OK(OK)        436
+EdDSA              64       86      372      432     OK(OK)        394
+ML-DSA-44        2420     3227     3519     3579     OK(OK)       3541
+ML-DSA-65        3309     4412     4704     4764 OVER_4K!(OK)       4726
+ML-DSA-87        4627     6170     6462     6522 OVER_4K!(OK)       6484
+
+Note: Typical RFC 6265 browser cookie limit is 4,096 bytes per cookie; default nginx large_client_header_buffers is 8 KB (4 8k).

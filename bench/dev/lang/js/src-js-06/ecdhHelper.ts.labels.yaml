@@ -1,0 +1,16 @@
+case_id: src-js-06
+file: ecdhHelper.ts
+scope: prod
+labels:
+- id: js-06-1
+  span:
+  - 4
+  - 4
+  family: ECDH
+  params: unresolved
+  kind: key-agreement
+  role: derive
+  use: unknown
+  class: quantum
+  must: true
+negatives: []

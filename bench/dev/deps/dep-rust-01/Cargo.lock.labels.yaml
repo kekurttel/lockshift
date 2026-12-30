@@ -1,0 +1,38 @@
+case_id: dep-rust-01
+file: Cargo.lock
+scope: prod
+labels:
+- id: dep-rust-01-1
+  span:
+  - 4
+  - 4
+  family: RSA
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+- id: dep-rust-01-2
+  span:
+  - 8
+  - 8
+  family: ECDSA
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+- id: dep-rust-01-3
+  span:
+  - 12
+  - 12
+  family: TLS
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+negatives: []

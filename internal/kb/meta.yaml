@@ -1,0 +1,4 @@
+kb_version: "2026.12.1"
+checked_date: "2026-12-26"
+freshness_limit_days: 45
+notes: "State of knowledge: 2026-12-26. NIST announced a more aggressive deprecation timeline on 2026-12-03 (no new dates published yet)."

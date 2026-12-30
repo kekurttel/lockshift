@@ -1,0 +1,1284 @@
+{
+  "version": "v0.5.0",
+  "date": "2026-12-26",
+  "set": "dev",
+  "note": "tuned on this set, expect less",
+  "code_macro": {
+    "name": "code-macro",
+    "cases": 70,
+    "labels_total": 57,
+    "labels_must": 56,
+    "labels_ambiguous": 0,
+    "tp": 45,
+    "fp": 4,
+    "fn": 11,
+    "duplicates": 0,
+    "precision": {
+      "value": 0.9257142857142858,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "recall": {
+      "value": 0.8015476190476191,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "f1": 0.8591680040959799,
+    "hard_negative_rate": {
+      "value": 0,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "use_accuracy": {
+      "value": 0.6488095238095237,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "false_certainty": {
+      "value": 0.05833333333333333,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "honest_unknown": {
+      "value": 0.5078571428571428,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "params_accuracy": {
+      "value": 0.7654761904761904,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "posture_accuracy": {
+      "value": 0,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "coverage_honesty": {
+      "value": 0,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "inventory_tp": 0,
+    "inventory_fp": 0,
+    "inventory_fn": 0
+  },
+  "languages": [
+    {
+      "name": "cpp",
+      "cases": 7,
+      "labels_total": 5,
+      "labels_must": 5,
+      "labels_ambiguous": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "duplicates": 0,
+      "precision": {
+        "value": 1,
+        "low": 0.4385029682449546,
+        "high": 1,
+        "num": 3,
+        "den": 3
+      },
+      "recall": {
+        "value": 0.6,
+        "low": 0.23072428127601297,
+        "high": 0.8823792257673521,
+        "num": 3,
+        "den": 5
+      },
+      "f1": 0.7499999999999999,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.5614970317550454,
+        "num": 0,
+        "den": 3
+      },
+      "use_accuracy": {
+        "value": 0.6666666666666666,
+        "low": 0.2076596008020477,
+        "high": 0.9385080552796037,
+        "num": 2,
+        "den": 3
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.5614970317550454,
+        "num": 0,
+        "den": 3
+      },
+      "honest_unknown": {
+        "value": 1,
+        "low": 0.20654931437723745,
+        "high": 1,
+        "num": 1,
+        "den": 1
+      },
+      "params_accuracy": {
+        "value": 1,
+        "low": 0.4385029682449546,
+        "high": 1,
+        "num": 3,
+        "den": 3
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0
+    },
+    {
+      "name": "csharp",
+      "cases": 7,
+      "labels_total": 5,
+      "labels_must": 5,
+      "labels_ambiguous": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "duplicates": 0,
+      "precision": {
+        "value": 1,
+        "low": 0.5101091635454027,
+        "high": 1,
+        "num": 4,
+        "den": 4
+      },
+      "recall": {
+        "value": 0.8,
+        "low": 0.3755346297625254,
+        "high": 0.9637758913675699,
+        "num": 4,
+        "den": 5
+      },
+      "f1": 0.888888888888889,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.6576197724933468,
+        "num": 0,
+        "den": 2
+      },
+      "use_accuracy": {
+        "value": 0.75,
+        "low": 0.30064184258240184,
+        "high": 0.9544127391902995,
+        "num": 3,
+        "den": 4
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.4898908364545973,
+        "num": 0,
+        "den": 4
+      },
+      "honest_unknown": {
+        "value": 0.5,
+        "low": 0.09453120573423074,
+        "high": 0.9054687942657693,
+        "num": 1,
+        "den": 2
+      },
+      "params_accuracy": {
+        "value": 1,
+        "low": 0.5101091635454027,
+        "high": 1,
+        "num": 4,
+        "den": 4
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0
+    },
+    {
+      "name": "go",
+      "cases": 7,
+      "labels_total": 8,
+      "labels_must": 7,
+      "labels_ambiguous": 0,
+      "tp": 6,
+      "fp": 1,
+      "fn": 1,
+      "duplicates": 0,
+      "precision": {
+        "value": 0.8571428571428571,
+        "low": 0.486872170725681,
+        "high": 0.9743203756552564,
+        "num": 6,
+        "den": 7
+      },
+      "recall": {
+        "value": 0.8571428571428571,
+        "low": 0.486872170725681,
+        "high": 0.9743203756552564,
+        "num": 6,
+        "den": 7
+      },
+      "f1": 0.8571428571428571,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.3903342879021653,
+        "num": 0,
+        "den": 6
+      },
+      "use_accuracy": {
+        "value": 0.6666666666666666,
+        "low": 0.2999933151383919,
+        "high": 0.9032285888942194,
+        "num": 4,
+        "den": 6
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.3903342879021653,
+        "num": 0,
+        "den": 6
+      },
+      "honest_unknown": {
+        "value": 0.4,
+        "low": 0.11762077423264794,
+        "high": 0.769275718723987,
+        "num": 2,
+        "den": 5
+      },
+      "params_accuracy": {
+        "value": 0.6666666666666666,
+        "low": 0.2999933151383919,
+        "high": 0.9032285888942194,
+        "num": 4,
+        "den": 6
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0,
+      "unmatched_findings": [
+        "[FP] lang/go/src-go-06/helper_ecdh.go:9 XDH"
+      ]
+    },
+    {
+      "name": "java",
+      "cases": 7,
+      "labels_total": 4,
+      "labels_must": 4,
+      "labels_ambiguous": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "duplicates": 0,
+      "precision": {
+        "value": 1,
+        "low": 0.4385029682449546,
+        "high": 1,
+        "num": 3,
+        "den": 3
+      },
+      "recall": {
+        "value": 0.75,
+        "low": 0.30064184258240184,
+        "high": 0.9544127391902995,
+        "num": 3,
+        "den": 4
+      },
+      "f1": 0.8571428571428571,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.4898908364545973,
+        "num": 0,
+        "den": 4
+      },
+      "use_accuracy": {
+        "value": 0.3333333333333333,
+        "low": 0.06149194472039621,
+        "high": 0.7923403991979522,
+        "num": 1,
+        "den": 3
+      },
+      "false_certainty": {
+        "value": 0.3333333333333333,
+        "low": 0.06149194472039621,
+        "high": 0.7923403991979522,
+        "num": 1,
+        "den": 3
+      },
+      "honest_unknown": {
+        "value": 0.5,
+        "low": 0.09453120573423074,
+        "high": 0.9054687942657693,
+        "num": 1,
+        "den": 2
+      },
+      "params_accuracy": {
+        "value": 1,
+        "low": 0.4385029682449546,
+        "high": 1,
+        "num": 3,
+        "den": 3
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0
+    },
+    {
+      "name": "js",
+      "cases": 7,
+      "labels_total": 6,
+      "labels_must": 6,
+      "labels_ambiguous": 0,
+      "tp": 4,
+      "fp": 1,
+      "fn": 2,
+      "duplicates": 0,
+      "precision": {
+        "value": 0.8,
+        "low": 0.3755346297625254,
+        "high": 0.9637758913675699,
+        "num": 4,
+        "den": 5
+      },
+      "recall": {
+        "value": 0.6666666666666666,
+        "low": 0.2999933151383919,
+        "high": 0.9032285888942194,
+        "num": 4,
+        "den": 6
+      },
+      "f1": 0.7272727272727272,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.5614970317550454,
+        "num": 0,
+        "den": 3
+      },
+      "use_accuracy": {
+        "value": 0.75,
+        "low": 0.30064184258240184,
+        "high": 0.9544127391902995,
+        "num": 3,
+        "den": 4
+      },
+      "false_certainty": {
+        "value": 0.25,
+        "low": 0.04558726080970055,
+        "high": 0.6993581574175981,
+        "num": 1,
+        "den": 4
+      },
+      "honest_unknown": {
+        "value": 0,
+        "low": 0,
+        "high": 0.6576197724933468,
+        "num": 0,
+        "den": 2
+      },
+      "params_accuracy": {
+        "value": 1,
+        "low": 0.5101091635454027,
+        "high": 1,
+        "num": 4,
+        "den": 4
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0,
+      "unmatched_findings": [
+        "[FP] lang/js/src-js-02/tlsServer.js:6 ECDH"
+      ]
+    },
+    {
+      "name": "kotlin",
+      "cases": 7,
+      "labels_total": 4,
+      "labels_must": 4,
+      "labels_ambiguous": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": {
+        "value": 1,
+        "low": 0.5101091635454027,
+        "high": 1,
+        "num": 4,
+        "den": 4
+      },
+      "recall": {
+        "value": 1,
+        "low": 0.5101091635454027,
+        "high": 1,
+        "num": 4,
+        "den": 4
+      },
+      "f1": 1,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.4898908364545973,
+        "num": 0,
+        "den": 4
+      },
+      "use_accuracy": {
+        "value": 0.5,
+        "low": 0.15003898915214947,
+        "high": 0.8499610108478506,
+        "num": 2,
+        "den": 4
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.4898908364545973,
+        "num": 0,
+        "den": 4
+      },
+      "honest_unknown": {
+        "value": 1,
+        "low": 0.34238022750665303,
+        "high": 1,
+        "num": 2,
+        "den": 2
+      },
+      "params_accuracy": {
+        "value": 0.5,
+        "low": 0.15003898915214947,
+        "high": 0.8499610108478506,
+        "num": 2,
+        "den": 4
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0
+    },
+    {
+      "name": "php",
+      "cases": 7,
+      "labels_total": 6,
+      "labels_must": 6,
+      "labels_ambiguous": 0,
+      "tp": 4,
+      "fp": 1,
+      "fn": 2,
+      "duplicates": 0,
+      "precision": {
+        "value": 0.8,
+        "low": 0.3755346297625254,
+        "high": 0.9637758913675699,
+        "num": 4,
+        "den": 5
+      },
+      "recall": {
+        "value": 0.6666666666666666,
+        "low": 0.2999933151383919,
+        "high": 0.9032285888942194,
+        "num": 4,
+        "den": 6
+      },
+      "f1": 0.7272727272727272,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.6576197724933468,
+        "num": 0,
+        "den": 2
+      },
+      "use_accuracy": {
+        "value": 0.75,
+        "low": 0.30064184258240184,
+        "high": 0.9544127391902995,
+        "num": 3,
+        "den": 4
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.4898908364545973,
+        "num": 0,
+        "den": 4
+      },
+      "honest_unknown": {
+        "value": 0.5,
+        "low": 0.09453120573423074,
+        "high": 0.9054687942657693,
+        "num": 1,
+        "den": 2
+      },
+      "params_accuracy": {
+        "value": 0.5,
+        "low": 0.15003898915214947,
+        "high": 0.8499610108478506,
+        "num": 2,
+        "den": 4
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0,
+      "unmatched_findings": [
+        "[FP] lang/php/src-php-02/sign_doc.php:3 unknown"
+      ]
+    },
+    {
+      "name": "python",
+      "cases": 7,
+      "labels_total": 8,
+      "labels_must": 8,
+      "labels_ambiguous": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "duplicates": 0,
+      "precision": {
+        "value": 1,
+        "low": 0.6456695649333126,
+        "high": 1,
+        "num": 7,
+        "den": 7
+      },
+      "recall": {
+        "value": 0.875,
+        "low": 0.5291118177871464,
+        "high": 0.9775825085499433,
+        "num": 7,
+        "den": 8
+      },
+      "f1": 0.9333333333333333,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.5614970317550454,
+        "num": 0,
+        "den": 3
+      },
+      "use_accuracy": {
+        "value": 0.5714285714285714,
+        "low": 0.25045836452765724,
+        "high": 0.8417801447485302,
+        "num": 4,
+        "den": 7
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.3543304350666874,
+        "num": 0,
+        "den": 7
+      },
+      "honest_unknown": {
+        "value": 0.42857142857142855,
+        "low": 0.15821985525146975,
+        "high": 0.7495416354723428,
+        "num": 3,
+        "den": 7
+      },
+      "params_accuracy": {
+        "value": 0.5714285714285714,
+        "low": 0.25045836452765724,
+        "high": 0.8417801447485302,
+        "num": 4,
+        "den": 7
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0
+    },
+    {
+      "name": "ruby",
+      "cases": 7,
+      "labels_total": 5,
+      "labels_must": 5,
+      "labels_ambiguous": 0,
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "duplicates": 0,
+      "precision": {
+        "value": 0.8,
+        "low": 0.3755346297625254,
+        "high": 0.9637758913675699,
+        "num": 4,
+        "den": 5
+      },
+      "recall": {
+        "value": 0.8,
+        "low": 0.3755346297625254,
+        "high": 0.9637758913675699,
+        "num": 4,
+        "den": 5
+      },
+      "f1": 0.8000000000000002,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.4898908364545973,
+        "num": 0,
+        "den": 4
+      },
+      "use_accuracy": {
+        "value": 1,
+        "low": 0.5101091635454027,
+        "high": 1,
+        "num": 4,
+        "den": 4
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.4898908364545973,
+        "num": 0,
+        "den": 4
+      },
+      "honest_unknown": {
+        "value": 0,
+        "low": 0,
+        "high": 0.6576197724933468,
+        "num": 0,
+        "den": 2
+      },
+      "params_accuracy": {
+        "value": 0.75,
+        "low": 0.30064184258240184,
+        "high": 0.9544127391902995,
+        "num": 3,
+        "den": 4
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0,
+      "unmatched_findings": [
+        "[FP] lang/ruby/src-rb-06/tls_opts.rb:6 P-256"
+      ]
+    },
+    {
+      "name": "rust",
+      "cases": 7,
+      "labels_total": 6,
+      "labels_must": 6,
+      "labels_ambiguous": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": {
+        "value": 1,
+        "low": 0.6096657120978346,
+        "high": 1,
+        "num": 6,
+        "den": 6
+      },
+      "recall": {
+        "value": 1,
+        "low": 0.6096657120978346,
+        "high": 1,
+        "num": 6,
+        "den": 6
+      },
+      "f1": 1,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.5614970317550454,
+        "num": 0,
+        "den": 3
+      },
+      "use_accuracy": {
+        "value": 0.5,
+        "low": 0.18761630648265054,
+        "high": 0.8123836935173494,
+        "num": 3,
+        "den": 6
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.3903342879021653,
+        "num": 0,
+        "den": 6
+      },
+      "honest_unknown": {
+        "value": 0.75,
+        "low": 0.30064184258240184,
+        "high": 0.9544127391902995,
+        "num": 3,
+        "den": 4
+      },
+      "params_accuracy": {
+        "value": 0.6666666666666666,
+        "low": 0.2999933151383919,
+        "high": 0.9032285888942194,
+        "num": 4,
+        "den": 6
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0
+    }
+  ],
+  "infra": [
+    {
+      "name": "config",
+      "cases": 19,
+      "labels_total": 21,
+      "labels_must": 20,
+      "labels_ambiguous": 0,
+      "tp": 16,
+      "fp": 3,
+      "fn": 4,
+      "duplicates": 0,
+      "precision": {
+        "value": 0.8421052631578947,
+        "low": 0.6243452472967093,
+        "high": 0.9447952836146585,
+        "num": 16,
+        "den": 19
+      },
+      "recall": {
+        "value": 0.8,
+        "low": 0.5839825677481064,
+        "high": 0.919342337420202,
+        "num": 16,
+        "den": 20
+      },
+      "f1": 0.8205128205128205,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.5614970317550454,
+        "num": 0,
+        "den": 3
+      },
+      "use_accuracy": {
+        "value": 0.875,
+        "low": 0.639771727342413,
+        "high": 0.9650225122567595,
+        "num": 14,
+        "den": 16
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.1936076805344365,
+        "num": 0,
+        "den": 16
+      },
+      "honest_unknown": {
+        "value": 0.14285714285714285,
+        "low": 0.04009392127146494,
+        "high": 0.3994137949697035,
+        "num": 2,
+        "den": 14
+      },
+      "params_accuracy": {
+        "value": 0.375,
+        "low": 0.18481232558863633,
+        "high": 0.6135895945449727,
+        "num": 6,
+        "den": 16
+      },
+      "posture_accuracy": {
+        "value": 0.5625,
+        "low": 0.331785563988119,
+        "high": 0.7690134759450765,
+        "num": 9,
+        "den": 16
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 2,
+      "inventory_fn": 1,
+      "unmatched_findings": [
+        "[FP] config/k8s/cfg-k8s-02/secret-tls.yaml:6 TLS",
+        "[FP] config/nginx/cfg-nginx-04/nginx-rsakt.conf:4 TLS",
+        "[FP] config/ssh/cfg-sshd-01/sshd_config:4 SHA-1"
+      ]
+    },
+    {
+      "name": "deps",
+      "cases": 7,
+      "labels_total": 1,
+      "labels_must": 1,
+      "labels_ambiguous": 0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": {
+        "value": 1,
+        "low": 0.20654931437723745,
+        "high": 1,
+        "num": 1,
+        "den": 1
+      },
+      "recall": {
+        "value": 1,
+        "low": 0.20654931437723745,
+        "high": 1,
+        "num": 1,
+        "den": 1
+      },
+      "f1": 1,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "use_accuracy": {
+        "value": 1,
+        "low": 0.20654931437723745,
+        "high": 1,
+        "num": 1,
+        "den": 1
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.7934506856227626,
+        "num": 0,
+        "den": 1
+      },
+      "honest_unknown": {
+        "value": 0,
+        "low": 0,
+        "high": 0.7934506856227626,
+        "num": 0,
+        "den": 1
+      },
+      "params_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0.7934506856227626,
+        "num": 0,
+        "den": 1
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 15,
+      "inventory_fn": 14
+    },
+    {
+      "name": "import",
+      "cases": 3,
+      "labels_total": 3,
+      "labels_must": 3,
+      "labels_ambiguous": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "duplicates": 0,
+      "precision": {
+        "value": 1,
+        "low": 0.34238022750665303,
+        "high": 1,
+        "num": 2,
+        "den": 2
+      },
+      "recall": {
+        "value": 0.6666666666666666,
+        "low": 0.2076596008020477,
+        "high": 0.9385080552796037,
+        "num": 2,
+        "den": 3
+      },
+      "f1": 0.8,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.7934506856227626,
+        "num": 0,
+        "den": 1
+      },
+      "use_accuracy": {
+        "value": 1,
+        "low": 0.34238022750665303,
+        "high": 1,
+        "num": 2,
+        "den": 2
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.6576197724933468,
+        "num": 0,
+        "den": 2
+      },
+      "honest_unknown": {
+        "value": 0,
+        "low": 0,
+        "high": 0.7934506856227626,
+        "num": 0,
+        "den": 1
+      },
+      "params_accuracy": {
+        "value": 1,
+        "low": 0.34238022750665303,
+        "high": 1,
+        "num": 2,
+        "den": 2
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 0
+    },
+    {
+      "name": "sql",
+      "cases": 4,
+      "labels_total": 1,
+      "labels_must": 1,
+      "labels_ambiguous": 0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": {
+        "value": 1,
+        "low": 0.20654931437723745,
+        "high": 1,
+        "num": 1,
+        "den": 1
+      },
+      "recall": {
+        "value": 1,
+        "low": 0.20654931437723745,
+        "high": 1,
+        "num": 1,
+        "den": 1
+      },
+      "f1": 1,
+      "hard_negative_rate": {
+        "value": 0,
+        "low": 0,
+        "high": 0.7934506856227626,
+        "num": 0,
+        "den": 1
+      },
+      "use_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0.7934506856227626,
+        "num": 0,
+        "den": 1
+      },
+      "false_certainty": {
+        "value": 0,
+        "low": 0,
+        "high": 0.7934506856227626,
+        "num": 0,
+        "den": 1
+      },
+      "honest_unknown": {
+        "value": 1,
+        "low": 0.20654931437723745,
+        "high": 1,
+        "num": 1,
+        "den": 1
+      },
+      "params_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0.7934506856227626,
+        "num": 0,
+        "den": 1
+      },
+      "posture_accuracy": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "coverage_honesty": {
+        "value": 0,
+        "low": 0,
+        "high": 0,
+        "num": 0,
+        "den": 0
+      },
+      "inventory_tp": 0,
+      "inventory_fp": 0,
+      "inventory_fn": 3,
+      "unmatched_findings": [
+        "[FP] sql/sql-02/device_keys.sql:3 unknown",
+        "[FP] sql/sql-03/client_certs.sql:4 unknown"
+      ]
+    }
+  ],
+  "keys": {
+    "name": "keys",
+    "cases": 6,
+    "labels_total": 4,
+    "labels_must": 4,
+    "labels_ambiguous": 0,
+    "tp": 2,
+    "fp": 2,
+    "fn": 2,
+    "duplicates": 0,
+    "precision": {
+      "value": 0.5,
+      "low": 0.15003898915214947,
+      "high": 0.8499610108478506,
+      "num": 2,
+      "den": 4
+    },
+    "recall": {
+      "value": 0.5,
+      "low": 0.15003898915214947,
+      "high": 0.8499610108478506,
+      "num": 2,
+      "den": 4
+    },
+    "f1": 0.5,
+    "hard_negative_rate": {
+      "value": 0,
+      "low": 0,
+      "high": 0.7934506856227626,
+      "num": 0,
+      "den": 1
+    },
+    "use_accuracy": {
+      "value": 0.5,
+      "low": 0.09453120573423074,
+      "high": 0.9054687942657693,
+      "num": 1,
+      "den": 2
+    },
+    "false_certainty": {
+      "value": 0.5,
+      "low": 0.09453120573423074,
+      "high": 0.9054687942657693,
+      "num": 1,
+      "den": 2
+    },
+    "honest_unknown": {
+      "value": 0,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "params_accuracy": {
+      "value": 0.5,
+      "low": 0.09453120573423074,
+      "high": 0.9054687942657693,
+      "num": 1,
+      "den": 2
+    },
+    "posture_accuracy": {
+      "value": 0,
+      "low": 0,
+      "high": 0,
+      "num": 0,
+      "den": 0
+    },
+    "coverage_honesty": {
+      "value": 1,
+      "low": 0.20654931437723745,
+      "high": 1,
+      "num": 1,
+      "den": 1
+    },
+    "inventory_tp": 0,
+    "inventory_fp": 0,
+    "inventory_fn": 0,
+    "unmatched_findings": [
+      "[FP] keys/key-jwk-ec/signing.jwk:1 ECDSA",
+      "[FP] keys/key-p256-ca/ca.crt:1 ECDSA"
+    ]
+  },
+  "canary_hits": 0
+}

@@ -1,0 +1,22 @@
+2026-12-26 08:31:33.493 UTC [4312] LOG:  starting PostgreSQL 18.3 (Ubuntu 18.3-1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-14ubuntu1) 15.2.0, 64-bit
+2026-12-26 08:31:33.493 UTC [4312] LOG:  listening on IPv4 address "127.0.0.1", port 18432
+2026-12-26 08:31:33.494 UTC [4312] LOG:  listening on Unix socket "/lab/pgs/.s.PGSQL.18432"
+2026-12-26 08:31:33.496 UTC [4322] LOG:  database system was shut down at 2026-12-26 08:31:33 UTC
+2026-12-26 08:31:33.499 UTC [4312] LOG:  database system is ready to accept connections
+2026-12-26 08:31:33.755 UTC [4374] LOG:  could not accept SSL connection: no suitable key share
+2026-12-26 08:31:33.809 UTC [4312] LOG:  received SIGHUP, reloading configuration files
+2026-12-26 08:31:33.809 UTC [4312] LOG:  parameter "ssl_groups" changed to "X25519MLKEM768:X25519:prime256v1"
+2026-12-26 08:31:35.028 UTC [4312] LOG:  received SIGHUP, reloading configuration files
+2026-12-26 08:31:35.029 UTC [4312] LOG:  parameter "ssl_groups" changed to "X25519MLKEM768/X25519:prime256v1:secp384r1"
+2026-12-26 08:31:36.281 UTC [4312] LOG:  received SIGHUP, reloading configuration files
+2026-12-26 08:31:36.282 UTC [4312] LOG:  parameter "ssl_groups" changed to "X25519MLKEM76"
+2026-12-26 08:31:36.282 UTC [4312] LOG:  could not set group names specified in ssl_groups: No valid groups found
+2026-12-26 08:31:36.282 UTC [4312] HINT:  Ensure that each group name is spelled correctly and supported by the installed version of OpenSSL.
+2026-12-26 08:31:36.282 UTC [4312] LOG:  SSL configuration was not reloaded
+2026-12-26 08:31:37.501 UTC [4312] LOG:  received fast shutdown request
+2026-12-26 08:31:37.502 UTC [4312] LOG:  aborting any active transactions
+2026-12-26 08:31:37.507 UTC [4312] LOG:  background worker "logical replication launcher" (PID 4325) exited with exit code 1
+2026-12-26 08:31:37.507 UTC [4320] LOG:  shutting down
+2026-12-26 08:31:37.507 UTC [4320] LOG:  checkpoint starting: shutdown immediate
+2026-12-26 08:31:37.512 UTC [4320] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.005 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1763D28, redo lsn=0/1763D28
+2026-12-26 08:31:37.526 UTC [4312] LOG:  database system is shut down

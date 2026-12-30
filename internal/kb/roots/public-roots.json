@@ -1,0 +1,928 @@
+{
+  "schema_version": "1.0.0",
+  "source": "Curated snapshot extracted from system Mozilla NSS / CCADB CA bundle (/etc/ssl/certs/ca-certificates.crt)",
+  "checked": "2026-12-26",
+  "note": "Offline public SPKI SHA-256 hashes only (no private keys, no runtime fetching). Unrecognised non-self-signed roots must be marked operational_deadline.scope = \"unknown\".",
+  "roots": [
+    {
+      "subject_cn": "Amazon Root CA 3",
+      "org": "Amazon",
+      "key_type": "EC-P256",
+      "spki_sha256": "36abc32656acfc645c61b71613c4bf21c787f5cabbee48348d58597803d7abc9",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "e-Szigno Root CA 2017",
+      "org": "Microsec Ltd.",
+      "key_type": "EC-P256",
+      "spki_sha256": "42431627ea76cc78697f915e3455b1b2ec82ff2f6380ee6423ef3c0840b7e631",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "GlobalSign",
+      "org": "GlobalSign",
+      "key_type": "EC-P256",
+      "spki_sha256": "08b3a6335fce5ef48f8f0e543986c07fd18a3b1226129f61864bbd5bdd1f1cc9",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "9Router MITM Root CA",
+      "org": "9Router",
+      "key_type": "RSA-2048",
+      "spki_sha256": "2b1e8cb4a2ec74fca6bde2be1ac2c5e23936830c7f621bcb45b39921c53acaa8",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "AC RAIZ FNMT-RCM SERVIDORES SEGUROS",
+      "org": "FNMT-RCM",
+      "key_type": "EC-P384",
+      "spki_sha256": "453b74809b69019627f2f843001db5950cdd1d45371053e7f3dfdbc3714113c6",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "ACCVRAIZ1",
+      "org": "ACCV",
+      "key_type": "RSA-4096",
+      "spki_sha256": "05570ae6eb0fceb4210e6db79486b7094caf200401e149b6677441b5f25e449b",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Actalis Authentication Root CA",
+      "org": "Actalis S.p.A.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "25d4913cf587097414d29d26f6c1b1942cd6d64eaf45d0fcf81526adba96d324",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Amazon Root CA 1",
+      "org": "Amazon",
+      "key_type": "RSA-2048",
+      "spki_sha256": "fbe3018031f9586bcbf41727e417b7d1c45c2f47f93be372a17b96b50757d5a2",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Amazon Root CA 2",
+      "org": "Amazon",
+      "key_type": "RSA-4096",
+      "spki_sha256": "7f4296fc5b6a4e3b35d3c369623e364ab1af381d8fa7121533c9d6c633ea2461",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Amazon Root CA 4",
+      "org": "Amazon",
+      "key_type": "EC-P384",
+      "spki_sha256": "f7ecded5c66047d28ed6466b543c40e0743abe81d109254dcf845d4c2c7853c5",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "ANF Secure Server Root CA",
+      "org": "ANF Autoridad de Certificacion",
+      "key_type": "RSA-4096",
+      "spki_sha256": "9a52ff6a3cb6e353a08567e0dc9c395b300d60a22292ab8c18c1656b2983ae90",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Atos TrustedRoot Root CA ECC TLS 2021",
+      "org": "Atos",
+      "key_type": "EC-P384",
+      "spki_sha256": "608963c78c455e6e34b072468ace0956cff18d34643f9f305b7162fa181979fc",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Atos TrustedRoot Root CA RSA TLS 2021",
+      "org": "Atos",
+      "key_type": "RSA-4096",
+      "spki_sha256": "f7ca77a610e3d42447240692dbd57cfd13cf042acd2062e6a62b87b9ed81c1a7",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Autoridad de Certificacion Firmaprofesional CIF A62634068",
+      "org": "",
+      "key_type": "RSA-4096",
+      "spki_sha256": "3b0d73b4be4a854adc3e51d7ef9fa48aefbb2cdd824d67bdc7d7d09a2abc2d43",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "BJCA Global Root CA1",
+      "org": "BEIJING CERTIFICATE AUTHORITY",
+      "key_type": "RSA-4096",
+      "spki_sha256": "ebc55f21e88d49ede81c0075ab08b3c73b81f0f33e37d7641a1d01b6e602dc9d",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "BJCA Global Root CA2",
+      "org": "BEIJING CERTIFICATE AUTHORITY",
+      "key_type": "EC-P384",
+      "spki_sha256": "cc94a5a0319ff77a4ccadd821c4c59674e44d52816cbd1dfe2c761370ad4d21c",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "CA Disig Root R2",
+      "org": "Disig a.s.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "702116ccd8bf23e16466f0e0dba0ed6a239a9c1cd6a8f5a66b39af3595020385",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Certainly Root E1",
+      "org": "Certainly",
+      "key_type": "EC-P384",
+      "spki_sha256": "1ef64625daa2e5d433d7449ae31a200d1025e0012a8fecfa70932f8b599b75dd",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Certainly Root R1",
+      "org": "Certainly",
+      "key_type": "RSA-4096",
+      "spki_sha256": "3f93f3fcf79d225d213eef6a4a3f5885cf84fe3d7a7a3c11553517688c0e2100",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "CERTSIGN SA",
+      "org": "CERTSIGN SA",
+      "key_type": "RSA-4096",
+      "spki_sha256": "cbad7b1d384849df0946b7ee8e7f5f7ce3aed876fda7bc9d30d8b16f29ff2c53",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Certum EC-384 CA",
+      "org": "Asseco Data Systems S.A.",
+      "key_type": "EC-P384",
+      "spki_sha256": "de7b6932e9c44582ce0de07abdab7eea90c75d6d2a07331df57bd5cb88553d13",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Certum Trusted Network CA",
+      "org": "Unizeto Technologies S.A.",
+      "key_type": "RSA-2048",
+      "spki_sha256": "aa2630a7b617b04d0a294bab7a8caaa5016e6dbe604837a83a85719fab667eb5",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Certum Trusted Network CA 2",
+      "org": "Unizeto Technologies S.A.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "6b3b57e9ec88d1bb3d01637ff33c7698b3c9758255e9f01ea9178f3e7f3b2b52",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Certum Trusted Root CA",
+      "org": "Asseco Data Systems S.A.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "681dc482c296c8402c6ebb20e68309a3bc846523ae34b984a84ee697a3312db7",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "CFCA EV ROOT",
+      "org": "China Financial Certification Authority",
+      "key_type": "RSA-4096",
+      "spki_sha256": "dd5ed1c090f9f448061baa94a6bb11017544e9eefaa20cc714ce6c633f5dc629",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "COMODO ECC Certification Authority",
+      "org": "COMODO CA Limited",
+      "key_type": "EC-P384",
+      "spki_sha256": "e7ca91bbfbb18788057b3a8070446ea5291160194102f7dcc3b9848c63cb9cd5",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "COMODO RSA Certification Authority",
+      "org": "COMODO CA Limited",
+      "key_type": "RSA-4096",
+      "spki_sha256": "82b5f84daf47a59c7ab521e4982aefa40a53406a3aec26039efa6b2e0e7244c1",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "D-TRUST BR Root CA 1 2020",
+      "org": "D-Trust GmbH",
+      "key_type": "EC-P384",
+      "spki_sha256": "603f76f28c9feba83ec751edb66c8d7523ea40fe49fe74427629f50dabbcf55a",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "D-TRUST BR Root CA 2 2023",
+      "org": "D-Trust GmbH",
+      "key_type": "RSA-4096",
+      "spki_sha256": "ac76f63a46e761b5acc3259705c920cb7f0563d248d8d180f934af68099a15f9",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "D-TRUST EV Root CA 1 2020",
+      "org": "D-Trust GmbH",
+      "key_type": "EC-P384",
+      "spki_sha256": "9d37e4a989eab3882d116052fc8b58446702cb593726e4604c3795940c7103e2",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "D-TRUST EV Root CA 2 2023",
+      "org": "D-Trust GmbH",
+      "key_type": "RSA-4096",
+      "spki_sha256": "e753cdd9f13413c7ca9cda82962f8c0ce5ed13d1657312954af5267eb2cb7c79",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "D-TRUST Root Class 3 CA 2 2009",
+      "org": "D-Trust GmbH",
+      "key_type": "RSA-2048",
+      "spki_sha256": "eca0f181402ce7a8652b31b4d036df247e3a30b7f41a50d91ec4f90b006b43a1",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "D-TRUST Root Class 3 CA 2 EV 2009",
+      "org": "D-Trust GmbH",
+      "key_type": "RSA-2048",
+      "spki_sha256": "ff342fb6c4c8bd30a4706f73489539f19e6e48cc05f46254654f6610dbc540e9",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "DigiCert Assured ID Root G2",
+      "org": "DigiCert Inc",
+      "key_type": "RSA-2048",
+      "spki_sha256": "f1c6ba670cfc88e4df52973cae420f0a089dd474144fe5806c420064e1591229",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "DigiCert Assured ID Root G3",
+      "org": "DigiCert Inc",
+      "key_type": "EC-P384",
+      "spki_sha256": "15eed339594b304f8cf847b477371d8d6fec61f4db2b01af589e7c53b35cae4c",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "DigiCert Global Root G2",
+      "org": "DigiCert Inc",
+      "key_type": "RSA-2048",
+      "spki_sha256": "8bb593a93be1d0e8a822bb887c547890c3e706aad2dab76254f97fb36b82fc26",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "DigiCert Global Root G3",
+      "org": "DigiCert Inc",
+      "key_type": "EC-P384",
+      "spki_sha256": "b94c198300cec5c057ad0727b70bbe91816992256439a7b32f4598119dda9c97",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "DigiCert TLS ECC P384 Root G5",
+      "org": "DigiCert",
+      "key_type": "EC-P384",
+      "spki_sha256": "a02fafa192c8cb81cb1341554f9c05b71cca2a890b0d1298d683647c961efbdf",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "DigiCert TLS RSA4096 Root G5",
+      "org": "DigiCert",
+      "key_type": "RSA-4096",
+      "spki_sha256": "6a97b51c8219e93e5dec64bad5806cdeb0f8355be47e757010b702456e01aafd",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "DigiCert Trusted Root G4",
+      "org": "DigiCert Inc",
+      "key_type": "RSA-4096",
+      "spki_sha256": "59df317bfa9f4f0ab7ca514d7772296aa2c765b87664d08b96e57399e364729c",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "e-Szigno TLS Root CA 2023",
+      "org": "Microsec Ltd.",
+      "key_type": "EC-P521",
+      "spki_sha256": "47487900a1beb9ee08ccbc1116a8ec55f454b638994319f051b984023ced6423",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "emSign Root CA - G1",
+      "org": "eMudhra Technologies Limited",
+      "key_type": "RSA-2048",
+      "spki_sha256": "376a1a7082a593dccc20d561d119e9ab8d30f11cc321d0a37fa41f0df284e01c",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "fatihca",
+      "org": "",
+      "key_type": "RSA-2048",
+      "spki_sha256": "a5929f3d197695d65c1bd5f583c19e827f543d1e04b01683cc91dea6914b8ecd",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "FNMT-RCM",
+      "org": "FNMT-RCM",
+      "key_type": "RSA-4096",
+      "spki_sha256": "2fc5667a4b9a2678ed6ac6ad25465fcbf6094bfcd9504097c7a8fa47ade5e888",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "GDCA TrustAUTH R5 ROOT",
+      "org": "GUANG DONG CERTIFICATE AUTHORITY CO.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "ceb19411c65052c757f941eb826c96941e4d08d096c7db7e7ea3c4f8c13f1a13",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "GlobalSign",
+      "org": "GlobalSign",
+      "key_type": "EC-P384",
+      "spki_sha256": "7e0ead76bb6819dc2f54511a84354f6e8b307b9dd82058ea6c004f01d9dda5df",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "GlobalSign",
+      "org": "GlobalSign",
+      "key_type": "RSA-2048",
+      "spki_sha256": "706bb1017c855c59169bad5c1781cf597f12d2cad2f63d1a4aa37493800ffb80",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "GlobalSign",
+      "org": "GlobalSign",
+      "key_type": "RSA-4096",
+      "spki_sha256": "682747f8ba621b87cdd3bc295ed5cabce722a1c0c0363d1d68b38928d2787f1e",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "GlobalSign Root E46",
+      "org": "GlobalSign nv-sa",
+      "key_type": "EC-P384",
+      "spki_sha256": "e04a022ce32f4ccf2c7f6046287b828a32a909f5e751447f83fd2c71f6fd8173",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "GlobalSign Root R46",
+      "org": "GlobalSign nv-sa",
+      "key_type": "RSA-4096",
+      "spki_sha256": "ae7f962cb9e6a7dbf7b833fb18fa9b71a89175df949c232b6a9ef7cb3df2bbfc",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Go Daddy Root Certificate Authority - G2",
+      "org": "GoDaddy.com",
+      "key_type": "RSA-2048",
+      "spki_sha256": "2a8f2d8af0eb123898f74c866ac3fa669054e23c17bc7a95bd0234192dc635d0",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "GTS Root R1",
+      "org": "Google Trust Services LLC",
+      "key_type": "RSA-4096",
+      "spki_sha256": "871a9194f4eed5b312ff40c84c1d524aed2f778bbff25f138cf81f680a7adc67",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "GTS Root R3",
+      "org": "Google Trust Services LLC",
+      "key_type": "EC-P384",
+      "spki_sha256": "4179edd981ef747477b49626408af43daa2ca7ab7f9e082c1060f84096774348",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "GTS Root R4",
+      "org": "Google Trust Services LLC",
+      "key_type": "EC-P384",
+      "spki_sha256": "9847e5653e5e9e847516e5cb818606aa7544a19be67fd7366d506988e8d84347",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "HARICA TLS ECC Root CA 2021",
+      "org": "Hellenic Academic and Research Institutions CA",
+      "key_type": "EC-P384",
+      "spki_sha256": "fc784300ec8df4d3d1bad763835182918d52a9ff0238bdf695a1cd9bdb98321c",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "HARICA TLS RSA Root CA 2021",
+      "org": "Hellenic Academic and Research Institutions CA",
+      "key_type": "RSA-4096",
+      "spki_sha256": "693c9aa6b245b3b0261637750863eadb6c248a16e52d6f4bc90c86bbf32d7042",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Hellenic Academic and Research Institutions ECC RootCA 2015",
+      "org": "Hellenic Academic and Research Institutions Cert. Authority",
+      "key_type": "EC-P384",
+      "spki_sha256": "bb52086d0639e8db332775ac8f4e8435d92ceb00f4e24f28fc0eabe240772e80",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Hellenic Academic and Research Institutions RootCA 2015",
+      "org": "Hellenic Academic and Research Institutions Cert. Authority",
+      "key_type": "RSA-4096",
+      "spki_sha256": "50cc86ba96db3263c79a43ead07553d9f56659e6907e72d8c026637a1cdc85dc",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "HiPKI Root CA - G1",
+      "org": "Chunghwa Telecom Co.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "79caaf5347e6e4a94c8e78a98496fc74020f809ede13f220fab6104c8ded329f",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Hongkong Post Root CA 3",
+      "org": "Hongkong Post",
+      "key_type": "RSA-4096",
+      "spki_sha256": "2541e53ba5b3b07acbe7097ac4a03e040c11cf7a6d4a67cb213d558b50167a06",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "IdenTrust Commercial Root CA 1",
+      "org": "IdenTrust",
+      "key_type": "RSA-4096",
+      "spki_sha256": "07e854f26a7cbd389927aa041bfef1b6cd21dd143818ad947dc655a9e587fe88",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "IdenTrust Public Sector Root CA 1",
+      "org": "IdenTrust",
+      "key_type": "RSA-4096",
+      "spki_sha256": "58dd61feb36ea7d258724371709149cb121337864cacb2d0999ad20739d06477",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "ISRG Root X1",
+      "org": "Internet Security Research Group",
+      "key_type": "RSA-4096",
+      "spki_sha256": "0b9fa5a59eed715c26c1020c711b4f6ec42d58b0015e14337a39dad301c5afc3",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "ISRG Root X2",
+      "org": "Internet Security Research Group",
+      "key_type": "EC-P384",
+      "spki_sha256": "762195c225586ee6c0237456e2107dc54f1efc21f61a792ebd515913cce68332",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Izenpe.com",
+      "org": "IZENPE S.A.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "952c2039c0243eb515dd73d83fc3643184874feb0862a9837731ed9b4742e17a",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Microsec e-Szigno Root CA 2009",
+      "org": "Microsec Ltd.",
+      "key_type": "RSA-2048",
+      "spki_sha256": "616167201433aea6c8e5e3070afcaf6749188f814bd1abb179ae8dad3abf26ec",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Microsoft ECC Root Certificate Authority 2017",
+      "org": "Microsoft Corporation",
+      "key_type": "EC-P384",
+      "spki_sha256": "35f53ce1264611e03340fe37e1ec7d4cc986c5613dca70fd04aa44545f2daf28",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Microsoft RSA Root Certificate Authority 2017",
+      "org": "Microsoft Corporation",
+      "key_type": "RSA-4096",
+      "spki_sha256": "b2f7298b52bf2c3cac4ddfe72de4d682ac58957595982f2b62301af597c699c5",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "NAVER Global Root Certification Authority",
+      "org": "NAVER BUSINESS PLATFORM Corp.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "786ffa578618c3b9a311175e50816f4dda0605c3869f296ebc5943bf09f4e904",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "NetLock Arany (Class Gold) F\u0151tan\u00fas\u00edtv\u00e1ny",
+      "org": "NetLock Kft.",
+      "key_type": "RSA-2048",
+      "spki_sha256": "f48badd7df6a06690d0ae31373b12855f8dedb14517f362a313101cc98cc6b35",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "OISTE Server Root ECC G1",
+      "org": "OISTE Foundation",
+      "key_type": "EC-P384",
+      "spki_sha256": "d439dd80f1e3bc5c9e5f13e8bff7a8887df9dc1c3e19d76af70c8f8d985eef22",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "OISTE Server Root RSA G1",
+      "org": "OISTE Foundation",
+      "key_type": "RSA-4096",
+      "spki_sha256": "b964e141d3a55cae180ea6a1a8d4a297de26f11833c673569d196fb533a98710",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "OISTE WISeKey Global Root GB CA",
+      "org": "WISeKey",
+      "key_type": "RSA-2048",
+      "spki_sha256": "149f2ee63b9a5e5803240a770dc991fc2e3445e62831c245a49bc4f1f738ff9c",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "OISTE WISeKey Global Root GC CA",
+      "org": "WISeKey",
+      "key_type": "EC-P384",
+      "spki_sha256": "fd371bea9755ff60c8828c849b8e5215de532d61b009855fa0ad630d90eef82e",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "QuoVadis Root CA 2 G3",
+      "org": "QuoVadis Limited",
+      "key_type": "RSA-4096",
+      "spki_sha256": "4a49edbd2f8f8230bd5592b313573fe1c172a45fa98011cc1eddbb36ade3fce5",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SECOM TLS ECC Root CA 2024",
+      "org": "SECOM Trust Systems Co.",
+      "key_type": "EC-P384",
+      "spki_sha256": "294679e0f97ffd474f19567b36382394e1b4960e030975e66353452034a3c5ea",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SECOM TLS RSA Root CA 2024",
+      "org": "SECOM Trust Systems Co.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "f0e0b6fbe8b74d4f82d8ed8f8bd6a3d083dc19db3d2cedb1061ccb76d848ee7d",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SECOM Trust Systems CO.",
+      "org": "SECOM Trust Systems CO.",
+      "key_type": "RSA-2048",
+      "spki_sha256": "3380709af3b096be3cc2a40548142c0a520028db09e2cb77ae2206616ab6cbb4",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Sectigo Public Server Authentication Root E46",
+      "org": "Sectigo Limited",
+      "key_type": "EC-P384",
+      "spki_sha256": "b0b56335468561f5bb9fa12d801784a633a572705d34f32b643445dfa8b005d1",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Sectigo Public Server Authentication Root R46",
+      "org": "Sectigo Limited",
+      "key_type": "RSA-4096",
+      "spki_sha256": "0e8bb18bbeefb381be21bfc1a206d317298462ad104855f04a0542699708d3d4",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SecureSign Root CA14",
+      "org": "Cybertrust Japan Co.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "581cc15821169694c39c2991b53e93ab945a42b076661774c2ecf38a3323acea",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SecureSign Root CA15",
+      "org": "Cybertrust Japan Co.",
+      "key_type": "EC-P384",
+      "spki_sha256": "f0011f92fcf9be36c7a5b36e7bc862ab20e94ef36fea8a561db0a8d7750c1f51",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Security Communication ECC RootCA1",
+      "org": "SECOM Trust Systems CO.",
+      "key_type": "EC-P384",
+      "spki_sha256": "3329bfa13b6007ab5fc3713f0acb289426e2fbc99cc5c110a914b139571600b6",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SSL.com EV Root Certification Authority ECC",
+      "org": "SSL Corporation",
+      "key_type": "EC-P384",
+      "spki_sha256": "348767cdad3bdd28b2b8dd5351aec30c68cec5cd69d276df3827dbc4f5806464",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SSL.com EV Root Certification Authority RSA R2",
+      "org": "SSL Corporation",
+      "key_type": "RSA-4096",
+      "spki_sha256": "7cd67c248f69d83fc2f9bb01dcb1f7ad67a363d046043796d0984c3a231f6bb0",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SSL.com Root Certification Authority ECC",
+      "org": "SSL Corporation",
+      "key_type": "EC-P384",
+      "spki_sha256": "a320f4d534d7be97c1ae8dd0499735bc895c323add2d388bfccf662c23d7f99a",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SSL.com Root Certification Authority RSA",
+      "org": "SSL Corporation",
+      "key_type": "RSA-4096",
+      "spki_sha256": "d1c45377ebdcd618cd1651dc2e02c21d751e5aa9fcd1b3431ff6ecf6a31348fa",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SSL.com TLS ECC Root CA 2022",
+      "org": "SSL Corporation",
+      "key_type": "EC-P384",
+      "spki_sha256": "1bf00d5c8f13c094dd17e00504cf0888850f12fd067fa1f92c0fdbf60b86e321",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SSL.com TLS RSA Root CA 2022",
+      "org": "SSL Corporation",
+      "key_type": "RSA-4096",
+      "spki_sha256": "2bcf553a66f570900ddd32ba6dfe1ecc06c9182d662dc1b60e1f7b767c2bdd54",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Starfield Root Certificate Authority - G2",
+      "org": "Starfield Technologies",
+      "key_type": "RSA-2048",
+      "spki_sha256": "808d68b3fab4884a5f971ace7d10550d7a95a163774f3ec36afffb213fbe4c74",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Starfield Services Root Certificate Authority - G2",
+      "org": "Starfield Technologies",
+      "key_type": "RSA-2048",
+      "spki_sha256": "2b071c59a0a0ae76b0eadb2bad23bad4580b69c3601b630c2eaf0613afa83f92",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SwissSign RSA TLS Root CA 2022 - 1",
+      "org": "SwissSign AG",
+      "key_type": "RSA-4096",
+      "spki_sha256": "ebc978ae0dd9e5822d6b19652596f620c93d7caefa952191cb050a632ca9005f",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "SZAFIR ROOT CA2",
+      "org": "Krajowa Izba Rozliczeniowa S.A.",
+      "key_type": "RSA-2048",
+      "spki_sha256": "6e364b6133deefdcbb21273c5f445a20afbc05038d5b021c0c2153039016345b",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "T-TeleSec GlobalRoot Class 2",
+      "org": "T-Systems Enterprise Services GmbH",
+      "key_type": "RSA-2048",
+      "spki_sha256": "6106c0e3a0a299831875127bd7d3cc1859803d511cac11eb6e0840dd166fc10e",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "T-TeleSec GlobalRoot Class 3",
+      "org": "T-Systems Enterprise Services GmbH",
+      "key_type": "RSA-2048",
+      "spki_sha256": "8d767764b3cbda08929d072a22a561f4dcdd1bc57d3cbddc948c47d2b47f9122",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Telekom Security TLS ECC Root 2020",
+      "org": "Deutsche Telekom Security GmbH",
+      "key_type": "EC-P384",
+      "spki_sha256": "eab0de5a46419010b01b2d55553fc111aa82b43d9395edfeaeaa8c76e6ad1995",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Telekom Security TLS RSA Root 2023",
+      "org": "Deutsche Telekom Security GmbH",
+      "key_type": "RSA-4096",
+      "spki_sha256": "0e05e9bb23869eb689dc56839dcec475a3ae75fa6b50bc5a4978360cbe673323",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Telia EC TLS Root CA v3",
+      "org": "Telia Company AB",
+      "key_type": "EC-P384",
+      "spki_sha256": "4c821d7d89adf08c1e951c92b841b4a3c18261b9ce426f337cc0e3805499ba0e",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Telia Root CA v2",
+      "org": "Telia Finland Oyj",
+      "key_type": "RSA-4096",
+      "spki_sha256": "c2b3c31a4a29850aa8f3cf472a1169ff71b416579f6a4482ec7744b83df988ac",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "Telia RSA TLS Root CA v3",
+      "org": "Telia Company AB",
+      "key_type": "RSA-4096",
+      "spki_sha256": "536cfdae8a6257bf14266c43285958d0f9b937e3068e2a215374170133a9ffcc",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "TrustAsia Global Root CA G3",
+      "org": "TrustAsia Technologies",
+      "key_type": "RSA-4096",
+      "spki_sha256": "8685ad850f7f56cd16943bcb70b434e7356e1b8bdc613406e2ea8de46092b636",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "TrustAsia Global Root CA G4",
+      "org": "TrustAsia Technologies",
+      "key_type": "EC-P384",
+      "spki_sha256": "07a2904d4bff9604ea1331ae990e9ffe331232e69ecb8a08cd49d8e34757db41",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "TrustAsia TLS ECC Root CA",
+      "org": "TrustAsia Technologies",
+      "key_type": "EC-P384",
+      "spki_sha256": "f4632e58701c0bd7dafc7e3831355ec433fc13777de286683e8ec50964df0452",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "TrustAsia TLS RSA Root CA",
+      "org": "TrustAsia Technologies",
+      "key_type": "RSA-4096",
+      "spki_sha256": "5628872e245fe66148b80badeac9c40f6252e642fa9595aece4b3e8a58b8fd46",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "TUBITAK Kamu SM SSL Kok Sertifikasi - Surum 1",
+      "org": "Turkiye Bilimsel ve Teknolojik Arastirma Kurumu - TUBITAK",
+      "key_type": "RSA-2048",
+      "spki_sha256": "55e00be277ceb0545299f24fd9f877e2acf32852db43ffcd29bca74b39b4c9fa",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "TunTrust Root CA",
+      "org": "Agence Nationale de Certification Electronique",
+      "key_type": "RSA-4096",
+      "spki_sha256": "c942262c0c7c0a95bb152b71c42556ddbe9a04fa8378373550d2b7ce27d952a3",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "TWCA CYBER Root CA",
+      "org": "TAIWAN-CA",
+      "key_type": "RSA-4096",
+      "spki_sha256": "06600b94c0318bb6967f0c7787cc8a1032a179c4e95e3c5760b32e290f7fec9b",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "TWCA Global Root CA",
+      "org": "TAIWAN-CA",
+      "key_type": "RSA-4096",
+      "spki_sha256": "c444b5b66ce5d71e1b5e40f27385c95cbfd24a05b56f70cac0992f0f50c3379c",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "TWCA Root Certification Authority",
+      "org": "TAIWAN-CA",
+      "key_type": "RSA-2048",
+      "spki_sha256": "92c46879626ef2cc1ecea50c72fb5e385844095f21cbf3b283cb82e6b9fc6a58",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "UCA Extended Validation Root",
+      "org": "UniTrust",
+      "key_type": "RSA-4096",
+      "spki_sha256": "5c41a73ab2c35dfcd771f6fd6e3e8fac9b469d386cadda56a95b646eb48cca34",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "UCA Global G2 Root",
+      "org": "UniTrust",
+      "key_type": "RSA-4096",
+      "spki_sha256": "1255cabe8152fa64df942f7a47417e29f96c1ce11bf8c84ecbe2815cc1280810",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "USERTrust ECC Certification Authority",
+      "org": "The USERTRUST Network",
+      "key_type": "EC-P384",
+      "spki_sha256": "2021917e98263945c859c43f1d73cb4139053c414fa03ca3bc7ee88614298f3b",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "USERTrust RSA Certification Authority",
+      "org": "The USERTRUST Network",
+      "key_type": "RSA-4096",
+      "spki_sha256": "c784333d20bcd742b9fdc3236f4e509b8937070e73067e254dd3bf9c45bf4dde",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "vTrus ECC Root CA",
+      "org": "iTrusChina Co.",
+      "key_type": "EC-P384",
+      "spki_sha256": "a246b822f96cfecc155156e5476957845492acf32187ec8a2ef12d89618d711d",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    },
+    {
+      "subject_cn": "vTrus Root CA",
+      "org": "iTrusChina Co.",
+      "key_type": "RSA-4096",
+      "spki_sha256": "e06647e52610160c3e83c42d22e39aa8750c584d6c24afaed54a61164742000a",
+      "trust_store": "Mozilla NSS / System CA bundle",
+      "checked": "2026-12-26"
+    }
+  ]
+}

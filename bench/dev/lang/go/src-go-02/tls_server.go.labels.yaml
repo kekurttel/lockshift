@@ -1,0 +1,40 @@
+case_id: src-go-02
+file: tls_server.go
+scope: prod
+labels:
+- id: go-02-1
+  span:
+  - 8
+  - 8
+  family: TLS
+  params:
+    version: '1.2'
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+- id: go-02-2
+  span:
+  - 9
+  - 12
+  family: X25519
+  params:
+    curve: X25519
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+- id: go-02-3
+  span:
+  - 14
+  - 14
+  family: RSA
+  params: unresolved
+  kind: cipher
+  role: configure
+  use: transport-kex
+  class: weak
+  must: true
+negatives: []

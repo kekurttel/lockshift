@@ -1,0 +1,13 @@
+case_id: cfg-apache-02
+file: vhost-comment.conf
+scope: docs
+labels: []
+negatives:
+- span:
+  - 2
+  - 2
+  why: commented out SSL directive
+- span:
+  - 3
+  - 3
+  why: commented out legacy cipher suite

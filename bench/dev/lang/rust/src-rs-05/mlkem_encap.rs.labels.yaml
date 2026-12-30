@@ -1,0 +1,17 @@
+case_id: src-rs-05
+file: mlkem_encap.rs
+scope: prod
+labels:
+- id: rs-05-1
+  span:
+  - 5
+  - 5
+  family: ML-KEM
+  params:
+    bits: 768
+  kind: key-generation
+  role: generate
+  use: unknown
+  class: pqc
+  must: true
+negatives: []

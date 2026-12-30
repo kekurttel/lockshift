@@ -1,0 +1,28 @@
+id: sg-csa
+name: "Singapore CSA Quantum-Safe Roadmap"
+jurisdiction: "SG"
+binding: false
+binding_status: advisory
+requires_paired_planning_profile: false
+planning_year_kex: 2031
+planning_year_sig: 2035
+planning_year_high_risk: 2031
+hybrid_stance: preferred
+default_tls_group: X25519MLKEM768
+alt_long_lived_tls_group: SecP384r1MLKEM1024
+pqc_sig_default: ML-DSA-65
+symmetric_floor_bits: 128
+hash_floor_bits: 256
+allow_slh_dsa: true
+allow_kpqc: false
+classical_stopgap: P-384
+related_laws: []
+freshness_warn_after_days: 45
+checked: "2026-12-26"
+sources:
+  - url: "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/"
+    title: "CSA Singapore Advisory AD-2026-020 (2026-12-04)"
+    source_kind: agency
+    checked: "2026-12-26"
+    confidence: official
+notes: "CII target end-2031; general 2035. Optional MAS financial critical-systems 2030 note is secondary."

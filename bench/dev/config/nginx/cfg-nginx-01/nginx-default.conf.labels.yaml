@@ -1,0 +1,18 @@
+case_id: cfg-nginx-01
+file: nginx-default.conf
+scope: prod
+posture: depends
+labels:
+- id: cfg-nginx-01-1
+  span:
+  - 6
+  - 6
+  family: TLS
+  params:
+    version: 1.2+
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+negatives: []

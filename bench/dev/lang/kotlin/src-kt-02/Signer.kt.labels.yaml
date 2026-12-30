@@ -1,0 +1,17 @@
+case_id: src-kt-02
+file: Signer.kt
+scope: prod
+labels:
+- id: kt-02-1
+  span:
+  - 7
+  - 7
+  family: Ed25519
+  params:
+    curve: Ed25519
+  kind: signature
+  role: sign
+  use: code-signing
+  class: quantum
+  must: true
+negatives: []

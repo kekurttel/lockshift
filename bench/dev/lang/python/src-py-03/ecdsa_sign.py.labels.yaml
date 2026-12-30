@@ -1,0 +1,29 @@
+case_id: src-py-03
+file: ecdsa_sign.py
+scope: prod
+labels:
+- id: py-03-1
+  span:
+  - 6
+  - 6
+  family: ECDSA
+  params:
+    curve: P-256
+  kind: key-generation
+  role: generate
+  use: document-signing
+  class: quantum
+  must: true
+- id: py-03-2
+  span:
+  - 7
+  - 7
+  family: ECDSA
+  params:
+    curve: P-256
+  kind: signature
+  role: sign
+  use: document-signing
+  class: quantum
+  must: true
+negatives: []

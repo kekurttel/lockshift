@@ -1,0 +1,17 @@
+case_id: sql-01
+file: encrypted_files.sql
+scope: prod
+labels:
+- id: sql-01-1
+  span:
+  - 4
+  - 4
+  family: RSA
+  params:
+    bits: 2048
+  kind: schema-column
+  role: store
+  use: data-encryption
+  class: quantum
+  must: true
+negatives: []

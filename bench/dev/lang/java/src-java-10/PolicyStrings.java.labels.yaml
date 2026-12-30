@@ -1,0 +1,13 @@
+case_id: src-java-10
+file: PolicyStrings.java
+scope: prod
+labels: []
+negatives:
+- span:
+  - 6
+  - 6
+  why: disabled algorithm deny-list
+- span:
+  - 7
+  - 7
+  why: API call inside help string literal

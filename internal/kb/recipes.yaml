@@ -1,0 +1,746 @@
+recipes:
+  - id: openssl-conf-hybrid
+    title: "System-wide openssl.cnf / OPENSSL_CONF"
+    section: "1.1"
+    min_versions: "OpenSSL 3.5.6+ (or 3.6.2+, or 4.x); upstream 3.5.0–3.5.5 and 3.6.0–3.6.1 suffer CVE-2026-2673 when DEFAULT is used in group lists (distro backport note: Ubuntu/Debian/RHEL may backport the fix without bumping upstream..."
+    rules: ["CFG-OPENSSL", "CFG-OSSL-DEFAULT-BUG", "CFG-CRYPTOPOL", "X-GROUPS-FLAT", "X-GROUPS-FATAL", "X-GROUPS-NOFALLBACK", "DEP-OSSL-EOL-WEAK"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://openssl-library.org/news/openssl-3.5-notes/"
+        title: "System-wide openssl.cnf / OPENSSL_CONF reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_groups_list/"
+        title: "System-wide openssl.cnf / OPENSSL_CONF reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://github.com/openssl/openssl/security/advisories/"
+        title: "System-wide openssl.cnf / OPENSSL_CONF reference"
+        source_kind: press
+        checked: "2026-12-26"
+        confidence: secondary
+  - id: nginx-tls-hybrid
+    title: "nginx TLS termination & upstream proxy"
+    section: "1.2"
+    min_versions: "nginx built against OpenSSL 3.5.6+ (or 3.6.2+ / 4.x); e.g. Ubuntu 26.04 LTS (nginx 1.28.3, OpenSSL 3.5.5 — confirm distro backport for CVE-2026-2673 via T2 probe if using DEFAULT), Debian 13 (OpenSSL 3.5), Alpine 3.22..."
+    rules: ["CFG-NGINX", "X-BASE-CONFIG", "X-GROUPS-FLAT", "X-GROUPS-FATAL", "X-GROUPS-NOFALLBACK"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://nginx.org/en/docs/http/ngx_http_ssl_module.html"
+        title: "nginx TLS termination & upstream proxy reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://blog.nginx.org/blog/pqc-support-in-nginx"
+        title: "nginx TLS termination & upstream proxy reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: go-tls-hybrid
+    title: "Go crypto/tls key exchange (the go line in go.mod decides the default)"
+    section: "1.3"
+    min_versions: "Go toolchain ≥ 1.24 for X25519MLKEM768 (default on), ≥ 1.26 for SecP256r1MLKEM768 and SecP384r1MLKEM1024, ≥ 1.27 for opt-in pure MLKEM1024 and tlsdemote256ecc behavior. Critical: the main module's go.mod go line MUST ..."
+    rules: ["GO-TLS-GROUPS-OFF", "GO-TLS-GROUPS-ON", "GO-TLS-MAX12", "GO-TLS-OLD-WEAK", "GO-TLS-RSAKT", "GO-TLS-GODEBUG"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://go.dev/doc/go1.24#cryptotls"
+        title: "Go crypto/tls key exchange (the go line in go.mod decides the default) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://go.dev/doc/go1.27"
+        title: "Go crypto/tls key exchange (the go line in go.mod decides the default) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: go-app-mlkem-hpke
+    title: "Go application-level crypto/mlkem & crypto/hpke"
+    section: "1.4"
+    min_versions: "Go ≥ 1.24 for crypto/mlkem; Go ≥ 1.27 for stdlib crypto/hpke hybrid KEMs (MLKEM768X25519, MLKEM768P256, MLKEM1024P384, MLKEM768, MLKEM1024). Standards note (CR-03): base HPKE is finalized RFC 9180, whereas the hybrid ..."
+    rules: ["GO-RSA-ENC", "GO-RSA-DEC", "GO-ECDH-GEN", "GO-ECDH-KEX", "GO-NACL-ENC", "GO-HPKE-ENC", "GO-MLKEM-PQC"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://go.dev/doc/go1.27"
+        title: "Go application-level crypto/mlkem & crypto/hpke reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://datatracker.ietf.org/doc/draft-ietf-hpke-pq/"
+        title: "Go application-level crypto/mlkem & crypto/hpke reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf"
+        title: "Go application-level crypto/mlkem & crypto/hpke reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: ssh-kex-hybrid
+    title: "OpenSSH & sshd_config / ssh_config key exchange"
+    section: "1.5"
+    min_versions: "OpenSSH ≥ 9.0 for sntrup761x25519-sha512@openssh.com (the unqualified RFC 9941 name sntrup761x25519-sha512 arrived later — always check ssh -Q kex!), ≥ 9.9 for mlkem768x25519-sha256, ≥ 10.0 to prefer mlkem768x25519-sh..."
+    rules: ["CFG-SSHD", "CFG-SSH", "GO-SSH-KEX", "PY-SSH-KEX", "JS-SSH-KEX", "C-SSH-KEX", "RS-SSH-KEX", "RB-SSH-KEX"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.openssh.org/pq.html"
+        title: "OpenSSH & sshd_config / ssh_config key exchange reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://www.rfc-editor.org/rfc/rfc9941.html"
+        title: "OpenSSH & sshd_config / ssh_config key exchange reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: ssh-host-user-keys
+    title: "OpenSSH host keys & user keys (ssh-mldsa44-ed25519)"
+    section: "1.6"
+    min_versions: "OpenSSH ≥ 10.4 (tested on 10.6p2) for experimental ssh-mldsa44-ed25519 and ssh-mldsa44-ed25519-cert. Note: still experimental/off-by-default as a host key on many distros; most older clients and Git hosting platforms ..."
+    rules: ["CFG-SSHD", "KEY-OPENSSH", "KEY-SSH-PUB", "KEY-PUTTY", "SH-KEYGEN"]
+    honest_outcome: "wait and monitor"
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.openssh.org/txt/release-10.4"
+        title: "OpenSSH host keys & user keys (ssh-mldsa44-ed25519) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: ssh-git-commit-signing
+    title: "Git commit signing with SSH (ssh-mldsa44-ed25519)"
+    section: "1.7"
+    min_versions: "OpenSSH ≥ 10.4 (ssh-keygen -Y sign / verify) and Git configured with gpg.format = ssh (git ≥ 2.34). Note: remote platforms (GitHub, GitLab) must support ssh-mldsa44-ed25519 in user allowed-signers before they will sho..."
+    rules: ["KEY-OPENSSH", "KEY-SSH-PUB", "CI-SIGN", "SH-KEYGEN"]
+    honest_outcome: "wait and monitor"
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.openssh.org/txt/release-10.4"
+        title: "Git commit signing with SSH (ssh-mldsa44-ed25519) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: jwt-jws-jwe-migration
+    title: "JWT / JWS / JWE (cookie & header limits, short TTL, server-side sessions)"
+    section: "1.8"
+    min_versions: "- JWS ML-DSA-44/65/87 (AKP key type, RFC 9964): verify exact library support! Checked 2026-12-26: npm jose 6.3.1+ supports ML-DSA-; PyJWT 2.15.1 and golang-jwt 5.4.0 do not yet."
+    rules: ["GO-JWT-TOK", "GO-JWE-ENC", "PY-JWT-TOK", "PY-JWE-ENC", "JS-JWT-TOK", "JS-JWE-ENC", "JV-JWT-TOK", "JV-JWE-ENC", "CS-JWT-TOK", "CS-JWE-ENC", "RS-JWT-TOK", "PHP-JWT-TOK", "RB-JWT-TOK", "KEY-JWK", "X-JWT-NONE", "SQL-TOKEN"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.rfc-editor.org/rfc/rfc9964.html"
+        title: "JWT / JWS / JWE (cookie & header limits, short TTL, server-side sessions) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: apache-tls-hybrid
+    title: "Apache httpd (mod_ssl)"
+    section: "2.1"
+    min_versions: "Apache httpd 2.4.60+ (tested 2.4.66 on Ubuntu 26.04) built against OpenSSL 3.5.6+ (or 3.6.2+ / 4.x). Check httpd -V / ldd on mod_ssl.so."
+    rules: ["CFG-APACHE", "X-GROUPS-FLAT", "X-GROUPS-FATAL", "X-GROUPS-NOFALLBACK"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslopensslconfcmd"
+        title: "Apache httpd (mod_ssl) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: haproxy-tls-hybrid
+    title: "HAProxy"
+    section: "2.2"
+    min_versions: "HAProxy 3.2+ (tested 3.2.9 on Ubuntu 26.04) built against OpenSSL 3.5.6+ (or 3.6.2+ / 4.x). Check haproxy -vv."
+    rules: ["CFG-HAPROXY", "X-GROUPS-FLAT", "X-GROUPS-FATAL", "X-GROUPS-NOFALLBACK"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.haproxy.org/3.2/configuration.html"
+        title: "HAProxy reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: caddy-tls-hybrid
+    title: "Caddy"
+    section: "2.3"
+    min_versions: "Caddy 2.10+ (compiled with Go ≥ 1.24; Caddy 2.11+ recommended for Go 1.26+ SecP384r1MLKEM1024). Verify with caddy version and go version -m $(command -v caddy) | head -n 5."
+    rules: ["CFG-CADDY", "GO-TLS-GROUPS-OFF", "GO-TLS-MAX12"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://caddyserver.com/docs/caddyfile/directives/tls"
+        title: "Caddy reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: traefik-tls-hybrid
+    title: "Traefik"
+    section: "2.4"
+    min_versions: "Traefik 3.4+ compiled with Go ≥ 1.24 (Go ≥ 1.26 for SecP384r1MLKEM1024). Check go version -m $(command -v traefik)."
+    rules: ["CFG-TRAEFIK", "GO-TLS-GROUPS-OFF", "GO-TLS-MAX12"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://doc.traefik.io/traefik/https/tls/#tls-options"
+        title: "Traefik reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: envoy-tls-hybrid
+    title: "Envoy proxy"
+    section: "2.5"
+    min_versions: "Modern Envoy with BoringSSL supporting X25519MLKEM768 (exact first Envoy release enabling it by default: unverified — check KB & run probe on your exact version). Note: compliance_policies: [FIPS_140_2] / FIPS_140_3 f..."
+    rules: ["CFG-ENVOY"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/transport_sockets/tls/v3/common.proto"
+        title: "Envoy proxy reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: cloud-aws-alb-cloudfront
+    title: "AWS ALB/NLB & CloudFront"
+    section: "2.6"
+    min_versions: "- ALB/NLB: managed TLS policy ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (hybrid + TLS 1.2 fallback), ELBSecurityPolicy-TLS13-1-3-PQ-2025-09 (TLS 1.3 strict), or ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09. (Note:..."
+    rules: ["IAC-AWS-ELB-POLICY", "IAC-AWS-CF"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+        title: "AWS ALB/NLB & CloudFront reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-viewer-protocols-ciphers.html"
+        title: "AWS ALB/NLB & CloudFront reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: cloud-cdn-lb-other
+    title: "Cloudflare, GCP Cloud LB, Azure Front Door / App Gateway"
+    section: "2.7"
+    min_versions: "- Cloudflare: TLS 1.3 enabled (hybrid X25519MLKEM768 on by default client-to-edge; automatic origin probing edge-to-origin)."
+    rules: ["IAC-GCP", "IAC-AZURE", "NET-TLS-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/"
+        title: "Cloudflare, GCP Cloud LB, Azure Front Door / App Gateway reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://cloud.google.com/load-balancing/docs/ssl-policies-concepts"
+        title: "Cloudflare, GCP Cloud LB, Azure Front Door / App Gateway reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://learn.microsoft.com/en-us/azure/frontdoor/end-to-end-tls"
+        title: "Cloudflare, GCP Cloud LB, Azure Front Door / App Gateway reference"
+        source_kind: press
+        checked: "2026-12-26"
+        confidence: secondary
+  - id: node-tls-pqc
+    title: "Node.js"
+    section: "3.1"
+    min_versions: "Node.js 24.x (e.g., 24.13+, 24.24.0 lab-verified with OpenSSL 3.5.10) or patched 22.x (exact first Node 22 patch moving to OpenSSL 3.5 is unverified — confirm runtime via node -p process.versions.openssl!). Node 20.x ..."
+    rules: ["JS-TLS-GROUPS-OFF", "JS-TLS-MAX12", "JS-TLS-OLD-WEAK", "JS-RSA-*", "JS-ECDH-KEX", "JS-MLKEM-PQC", "JS-MLDSA-PQC"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://nodejs.org/api/tls.html"
+        title: "Node.js reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: python-tls-pqc
+    title: "Python (ssl & cryptography)"
+    section: "3.2"
+    min_versions: "Python's ssl module follows the system-linked OpenSSL (must be ≥ 3.5.6, 3.6.2+, or 4.x) — note python:3.13-slim-bookworm ships OpenSSL 3.0 = classical only! Python 3.15+ adds SSLContext.set_groups(). Separately, crypt..."
+    rules: ["PY-TLS-GROUPS-OFF", "PY-TLS-GROUPS-ON", "PY-TLS-MAX12", "PY-TLS-OLD-WEAK", "DOCKER-BASE", "X-BASE-CONFIG", "PY-HPKE-ENC", "PY-MLKEM-PQC", "PY-MLDSA-PQC"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.python.org/3/library/ssl.html"
+        title: "Python (ssl & cryptography) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://cryptography.io/en/latest/changelog/"
+        title: "Python (ssl & cryptography) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: java-kotlin-tls-pqc
+    title: "Java / Kotlin (JDK)"
+    section: "3.3"
+    min_versions: "- JDK 27 (JEP 527): hybrid TLS (X25519MLKEM768, etc.) on by default."
+    rules: ["JV-TLS-GROUPS-OFF", "JV-TLS-GROUPS-ON", "JV-TLS-MAX12", "JV-TLS-OLD-WEAK", "CFG-JAVASEC", "JV-MLKEM-PQC", "JV-MLDSA-PQC"]
+    honest_outcome: "wait and monitor"
+    checked: "2026-12-26"
+    sources:
+      - url: "https://openjdk.org/jeps/527"
+        title: "Java / Kotlin (JDK) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: dotnet-tls-pqc
+    title: "C# / .NET"
+    section: "3.4"
+    min_versions: ".NET 10 for native PQC APIs (MLKem, MLDsa, SlhDsa, CompositeMLDsa). For TLS (SslStream / Kestrel), group negotiation is delegated to the OS:"
+    rules: ["CS-TLS-MAX12", "CS-TLS-OLD-WEAK", "CS-TLS-DEFAULT", "CS-MLKEM-PQC", "CS-MLDSA-PQC"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://devblogs.microsoft.com/dotnet/post-quantum-cryptography-in-dotnet/"
+        title: "C# / .NET reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-elliptic-curves"
+        title: "C# / .NET reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: rust-tls-pqc
+    title: "Rust (rustls & OpenSSL crate)"
+    section: "3.5"
+    min_versions: "rustls ≥ 0.23.27 with default aws-lc-rs crypto provider (enables X25519MLKEM768 by default). (Versions < 0.23.27 needed feature prefer-post-quantum.) Trap: ring provider has NO ML-KEM!"
+    rules: ["RS-TLS-GROUPS-OFF", "RS-TLS-GROUPS-ON", "RS-MLKEM-PQC", "RS-MLDSA-PQC", "DEP-CARGO-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.rs/rustls/latest/rustls/"
+        title: "Rust (rustls & OpenSSL crate) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: c-cpp-tls-pqc
+    title: "C / C++ (OpenSSL, BoringSSL/AWS-LC, wolfSSL, mbedTLS, GnuTLS)"
+    section: "3.6"
+    min_versions: "OpenSSL ≥ 3.5.6 (or 3.6.2+ / 4.x) for SSL_CTX_set1_groups_list tiered syntax and EVP_PKEY_encapsulate/decapsulate. For BoringSSL, AWS-LC, wolfSSL, mbedTLS, and GnuTLS: verify exact linked library gate in your KB/vendo..."
+    rules: ["C-TLS-GROUPS-OFF", "C-TLS-GROUPS-ON", "C-TLS-MAX12", "C-TLS-OLD-WEAK", "C-TLS-RSAKT", "C-MLKEM-PQC", "C-MLDSA-PQC"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_groups_list/"
+        title: "C / C++ (OpenSSL, BoringSSL/AWS-LC, wolfSSL, mbedTLS, GnuTLS) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: php-tls-pqc
+    title: "PHP"
+    section: "3.7"
+    min_versions: "PHP (8.3–8.5+) linked against system OpenSSL ≥ 3.5.6 (check php -r 'echo OPENSSL_VERSION_TEXT, \"\\n\";'). For native PHP PQC APIs (ML-KEM/ML-DSA userland): wait and monitor."
+    rules: ["PHP-TLS-*", "PHP-SIG-SHA1-WEAK", "PHP-PKEY-GEN", "PHP-RSA-ENC", "DOCKER-BASE"]
+    honest_outcome: "wait and monitor"
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.php.net/manual/en/context.ssl.php"
+        title: "PHP reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: ruby-tls-pqc
+    title: "Ruby (openssl gem)"
+    section: "3.8"
+    min_versions: "Ruby openssl gem ≥ 4.1 (adds PKey#encapsulate/decapsulate & generate_key(\"ML-DSA-65\")) linked against system OpenSSL ≥ 3.5.6 (or 3.6.2+ / 4.x). Check ruby -ropenssl -e 'puts OpenSSL::OPENSSL_LIBRARY_VERSION, OpenSSL::..."
+    rules: ["RB-TLS-GROUPS-OFF", "RB-TLS-GROUPS-ON", "RB-MLKEM-PQC", "RB-RSA-*", "RB-ECDH-KEX"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://github.com/ruby/openssl"
+        title: "Ruby (openssl gem) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: postgres-tls-hybrid
+    title: "PostgreSQL key exchange (ssl_groups, off by default in 18+)"
+    section: "4.1"
+    min_versions: "PostgreSQL 18+ (or 19.0) linked against OpenSSL ≥ 3.5.6 (or 3.6.2+ / 4.x) for ssl_groups. PostgreSQL ≤ 17 has only single-curve ssl_ecdh_curve (cannot offer hybrid + classical fallback cleanly!)."
+    rules: ["CFG-PG", "CFG-PG-GROUPS-DEFAULT-OFF", "X-GROUPS-FLAT", "NET-STARTTLS-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.postgresql.org/docs/18/runtime-config-connection.html#GUC-SSL-GROUPS"
+        title: "PostgreSQL key exchange (ssl_groups, off by default in 18+) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: mysql-mariadb-tls-hybrid
+    title: "MySQL & MariaDB"
+    section: "4.2"
+    min_versions: "- MySQL 26.x (26.7+/26.10 manual) linked against OpenSSL ≥ 3.5.0 (3.5.6+ recommended) exposes tls_kex, force_pqc, plus channel-specific variants (admin_tls_kex, replication_tls_kex, group_replication_tls_kex, mysqlx_t..."
+    rules: ["CFG-MYSQL", "NET-STARTTLS-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://dev.mysql.com/doc/"
+        title: "MySQL & MariaDB reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://mariadb.com/kb/en/"
+        title: "MySQL & MariaDB reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: redis-tls-hybrid
+    title: "Redis / Valkey"
+    section: "4.3"
+    min_versions: "Redis 8.x (tested 8.0.5 on Ubuntu 26.04) or Valkey linked against OpenSSL ≥ 3.5.6 (or 3.6.2+ / 4.x). Redis inherits OPENSSL_CONF (lab-measured!)."
+    rules: ["CFG-OPENSSL", "NET-CLEARTEXT", "NET-TLS-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://redis.io/docs/latest/operate/oss_and_stack/management/security/encryption/"
+        title: "Redis / Valkey reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: kafka-tls-hybrid
+    title: "Apache Kafka"
+    section: "4.4"
+    min_versions: "Kafka brokers/Java clients depend on the JDK (JDK 27 JEP 527, or verified JDK 25 Oct 2026 update — see java-kotlin-tls-pqc). Native librdkafka clients depend on linked OpenSSL ≥ 3.5.6."
+    rules: ["JV-TLS-GROUPS-OFF", "JV-TLS-MAX12", "CFG-JAVASEC", "NET-TLS-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://openjdk.org/jeps/527"
+        title: "Apache Kafka reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://kafka.apache.org/documentation/#security_ssl"
+        title: "Apache Kafka reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: rabbitmq-tls-hybrid
+    title: "RabbitMQ"
+    section: "4.5"
+    min_versions: "RabbitMQ 4.x (4.2+ observed in managed PQC rollouts) running on Erlang/OTP compiled against OpenSSL ≥ 3.5.6 (3.6.2+ / 4.x)."
+    rules: ["CFG-OPENSSL", "NET-TLS-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.rabbitmq.com/docs/ssl"
+        title: "RabbitMQ reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://www.cloudamqp.com/blog/"
+        title: "RabbitMQ reference"
+        source_kind: press
+        checked: "2026-12-26"
+        confidence: secondary
+  - id: postfix-tls-hybrid
+    title: "Postfix key exchange (tls_eecdh_auto_curves)"
+    section: "5.1"
+    min_versions: "Postfix 3.10+ (tested 3.10.6 on Ubuntu 26.04) or 3.11+ (updated defaults) linked against OpenSSL ≥ 3.5.6 (or 3.6.2+ / 4.x; 3.5.0–3.5.5 hits CVE-2026-2673 when DEFAULT is interpolated!)."
+    rules: ["CFG-POSTFIX", "CFG-OSSL-DEFAULT-BUG", "X-GROUPS-FLAT", "NET-STARTTLS-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.postfix.org/postconf.5.html#tls_eecdh_auto_curves"
+        title: "Postfix key exchange (tls_eecdh_auto_curves) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: mail-starttls-dovecot
+    title: "STARTTLS & Dovecot (IMAP/POP3)"
+    section: "5.2"
+    min_versions: "Dovecot 2.4+ (note config syntax changes from 2.3 — e.g. ssl_server_cert_file!) linked against OpenSSL ≥ 3.5.6 (or 3.6.2+ / 4.x)."
+    rules: ["CFG-DOVECOT", "NET-STARTTLS-*", "NET-CLEARTEXT"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://doc.dovecot.org/main/core/config/ssl.html"
+        title: "STARTTLS & Dovecot (IMAP/POP3) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: mail-smime-pqc
+    title: "S/MIME (CMS)"
+    section: "5.3"
+    min_versions: "Depends on mail client support for CMS KEMRecipientInfo (RFC 9629), CMS ML-KEM (RFC 9936, finalized 2026), and composite ML-DSA (RFC 10082, finalized 2026-11). Most mainstream MUAs (Outlook, Apple Mail, Thunderbird) d..."
+    rules: ["CERT-KEY", "CERT-P256-CA", "CS-CMS-SIG", "CS-CMS-ENC", "SH-SIGN"]
+    honest_outcome: "wait and monitor"
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.rfc-editor.org/info/rfc9882"
+        title: "RFC 9882: ML-DSA Signature Algorithm in CMS"
+        source_kind: standards-body
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://www.rfc-editor.org/info/rfc9936"
+        title: "RFC 9936: ML-KEM in CMS"
+        source_kind: standards-body
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://www.rfc-editor.org/info/rfc10082"
+        title: "RFC 10082: Composite ML-DSA in CMS"
+        source_kind: standards-body
+        checked: "2026-12-26"
+        confidence: official
+  - id: mail-openpgp-pqc
+    title: "OpenPGP (RFC 9980; GnuPG's own draft format differs)"
+    section: "5.4"
+    min_versions: "Implementations supporting RFC 9980 (published June 2026, extending RFC 9580 v6 keys) — e.g., Sequoia PGP / supporting libraries. Interop trap: GnuPG uses its own Kyber packet (algorithm ID 8) which is NOT RFC 9980 (I..."
+    rules: ["KEY-PGP", "GO-PGP-ENC", "GO-PGP-SIG", "JS-PGP-ENC", "CI-SIGN", "SH-KEYGEN"]
+    honest_outcome: "wait and monitor"
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.rfc-editor.org/rfc/rfc9980.html"
+        title: "OpenPGP (RFC 9980; GnuPG's own draft format differs) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: vpn-wireguard-psk
+    title: "WireGuard (PSK mitigation vs wait and monitor)"
+    section: "6.1"
+    min_versions: "Any WireGuard implementation (wg genpsk). WireGuard protocol itself is non-agile and hardcoded to X25519."
+    rules: ["CFG-WG", "CFG-WG-KEX", "KEY-WG"]
+    honest_outcome: "wait and monitor"
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.wireguard.com/protocol/"
+        title: "WireGuard (PSK mitigation vs wait and monitor) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: vpn-ipsec-strongswan
+    title: "IPsec / IKEv2 (strongSwan)"
+    section: "6.2"
+    min_versions: "strongSwan ≥ 6.0.0 (tested 6.0.4 on Ubuntu 26.04; ≥ 6.0.2 includes supported PQ methods by default) supporting RFC 9370 (multiple key exchanges) and RFC 9242 (IKE_INTERMEDIATE), plus a crypto plugin providing ML-KEM (..."
+    rules: ["CFG-STRONGSWAN"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.strongswan.org/docs/latest/config/IKEv2CipherSuites.html"
+        title: "IPsec / IKEv2 (strongSwan) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://www.rfc-editor.org/rfc/rfc9370.html"
+        title: "IPsec / IKEv2 (strongSwan) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: vpn-openvpn-hybrid
+    title: "OpenVPN"
+    section: "6.3"
+    min_versions: "OpenVPN ≥ 2.7.0 (present in Ubuntu 26.04 lab) linked against OpenSSL ≥ 3.5.6 (or 3.6.2+ / 4.x)."
+    rules: ["CFG-OPENVPN", "KEY-PEM-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://openvpn.net/community-resources/reference-manual-for-openvpn-2-7/"
+        title: "OpenVPN reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: data-envelope-rewrap
+    title: "Envelope encryption & re-wrapping RSA-OAEP DEKs"
+    section: "7.1"
+    min_versions: "Target library supporting hybrid KEM / HPKE (e.g., Go ≥ 1.27 crypto/hpke, Python cryptography ≥ 47, OpenSSL ≥ 3.5.6) or symmetric AES-256 key-wrapping inside a KMS/HSM (AES-KW / AES-GCM-SIV)."
+    rules: ["GO-RSA-ENC", "GO-RSA-DEC", "PY-RSA-ENC", "JS-RSA-ENC", "JV-RSA-ENC", "CS-RSA-ENC", "C-RSA-ENC", "RS-RSA-ENC", "PHP-RSA-ENC", "RB-RSA-ENC", "SQL-WRAPPED"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf"
+        title: "Envelope encryption & re-wrapping RSA-OAEP DEKs reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: data-kms-pqc
+    title: "Cloud KMS & Vault (AWS KMS, GCP Cloud KMS, Azure Key Vault, HashiCorp Vault)"
+    section: "7.2"
+    min_versions: "- AWS KMS: native ML_DSA_44/65/87 (key_usage = \"SIGN_VERIFY\") and ML_KEM_512/768/1024 (requires key_usage = \"ENCAPSULATE_DECAPSULATE\" — cannot be used with Encrypt/Decrypt or S3 SSE-KMS!). Use 768 or 1024, NEVER 512 d..."
+    rules: ["IAC-AWS-KMS", "IAC-GCP", "IAC-AZURE", "GO-KMS-GEN", "IMP-AWS-KMS", "IMP-VAULT"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-concepts.html"
+        title: "Cloud KMS & Vault (AWS KMS, GCP Cloud KMS, Azure Key Vault, HashiCorp Vault) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://developer.hashicorp.com/vault/docs/secrets/transit"
+        title: "Cloud KMS & Vault (AWS KMS, GCP Cloud KMS, Azure Key Vault, HashiCorp Vault) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://cloud.google.com/kms/docs"
+        title: "Cloud KMS & Vault (AWS KMS, GCP Cloud KMS, Azure Key Vault, HashiCorp Vault) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys"
+        title: "Cloud KMS & Vault (AWS KMS, GCP Cloud KMS, Azure Key Vault, HashiCorp Vault) reference"
+        source_kind: press
+        checked: "2026-12-26"
+        confidence: secondary
+  - id: data-age-pq
+    title: "age file encryption (-pq hybrid mlkem768x25519)"
+    section: "7.3"
+    min_versions: "age ≥ 1.3.0 (age-keygen -pq opt-in hybrid mlkem768x25519 + age-inspect); age 1.4.0 is available (whether 1.4.0 switches age-keygen to hybrid by default is unverified — check release notes or pass -pq explicitly!). (fi..."
+    rules: ["KEY-AGE", "GO-AGE-ENC", "SH-KEYGEN"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://github.com/FiloSottile/age/releases"
+        title: "age file encryption (-pq hybrid mlkem768x25519) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: data-backups-pqc
+    title: "Backups & long-term archives"
+    section: "7.4"
+    min_versions: "Backup tool supporting symmetric AES-256/ChaCha20-Poly1305 (e.g., restic, borg, kopia) or client-side hybrid wrapper (age >= 1.3.0 -pq / data-age-pq)."
+    rules: ["KEY-AGE", "KEY-PGP", "IAC-AWS-KMS", "SQL-WRAPPED"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://github.com/FiloSottile/age/releases"
+        title: "Backups & long-term archives reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: sig-packages-containers
+    title: "Packages & containers (cosign / Sigstore, GPG, RPM/DEB)"
+    section: "8.1"
+    min_versions: "Depends on ecosystem! As of 2026-12-26, mainstream Sigstore / cosign keyless signs with ECDSA P-256 short-lived Fulcio certs anchored in Rekor transparency log; RPM/DEB/npm/PyPI signing ecosystems are actively migrati..."
+    rules: ["CI-SIGN", "CI-KEYS", "SH-SIGN", "KEY-COSIGN", "KEY-PGP"]
+    honest_outcome: "wait and monitor"
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.sigstore.dev/"
+        title: "Packages & containers (cosign / Sigstore, GPG, RPM/DEB) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: sig-firmware-hashbased
+    title: "Firmware & long-lived roots of trust (LMS/XMSS vs SLH-DSA)"
+    section: "8.2"
+    min_versions: "- LMS / HSS or XMSS (NIST SP 800-208): requires HSM / dedicated hardware with strictly monotonic, non-clonable state counter. Approved by CNSA 2.0 for firmware signing!"
+    rules: ["CERT-KEY", "SH-SIGN", "CI-SIGN", "C-SIG", "C-VER"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf"
+        title: "Firmware & long-lived roots of trust (LMS/XMSS vs SLH-DSA) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://csrc.nist.gov/pubs/fips/205/final"
+        title: "Firmware & long-lived roots of trust (LMS/XMSS vs SLH-DSA) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: sig-documents-ltv
+    title: "Documents & long-term validation (PAdES / CAdES / XAdES + RFC 3161)"
+    section: "8.3"
+    min_versions: "ETSI/ISO document signing profiles (PAdES, CAdES, XAdES) adopting PQC / composite CMS (RFC 10082) + RFC 3161 trusted timestamps (TSA). Most PDF viewers (Acrobat, Preview, LibreOffice) and qualified trust service provi..."
+    rules: ["CERT-KEY", "CS-CMS-SIG", "JV-SAML-TOK", "SH-SIGN"]
+    honest_outcome: "wait and monitor"
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.rfc-editor.org/rfc/rfc3161.html"
+        title: "Documents & long-term validation (PAdES / CAdES / XAdES + RFC 3161) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: pki-internal-ca-pqc
+    title: "Internal / private CA (ML-DSA-65/87, composite X.509)"
+    section: "9.1"
+    min_versions: "Controlled private trust stores where both servers and clients support ML-DSA / composite X.509 (OpenSSL ≥ 3.5.0, Go ≥ 1.27 for crypto/mldsa — verify TLS wire support on your exact server/client pair first!). NOT for ..."
+    rules: ["CERT-KEY", "CERT-P256-CA", "CERT-LONG", "CERT-PQC", "GO-X509-CERT", "PY-X509-CERT", "CS-X509-CERT", "STORE-TRUST"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://csrc.nist.gov/pubs/fips/204/final"
+        title: "Internal / private CA (ML-DSA-65/87, composite X.509) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: pki-exit-p256-ca
+    title: "Leaving P-256 CA chains (browser dates in February and March 2027)"
+    section: "9.2"
+    min_versions: "Public WebPKI operational deadline (NOT quantum-dependent!):"
+    rules: ["CERT-P256-CA", "CERT-KEY", "STORE-TRUST", "NET-TLS-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        title: "Leaving P-256 CA chains (browser dates in February and March 2027) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
+        title: "Leaving P-256 CA chains (browser dates in February and March 2027) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: pki-acme-automation
+    title: "ACME certificate automation"
+    section: "9.3"
+    min_versions: "Modern ACME client (certbot, lego, acme.sh, caddy, cert-manager) supporting --key-type ecdsa --elliptic-curve secp384r1 (or rsa --rsa-key-size 3072)."
+    rules: ["K8S-CERTMGR", "SH-KEYGEN", "CERT-LONG", "CERT-P256-CA"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.rfc-editor.org/rfc/rfc8555.html"
+        title: "ACME certificate automation reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://eff-certbot.readthedocs.io/"
+        title: "ACME certificate automation reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: pki-cert-pinning
+    title: "Exiting static certificate / SPKI pinning"
+    section: "9.4"
+    min_versions: "App release cycle reaching mobile/CLI/IoT clients before CA/key rotation (pki-exit-p256-ca or future PQC cert migration)."
+    rules: ["CERT-KEY", "JV-TLS-*", "NET-TLS-*"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://owasp.org/www-community/controls/Certificate_and_Public_Key_Pinning"
+        title: "Exiting static certificate / SPKI pinning reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: pki-hsm-readiness
+    title: "Hardware Security Modules (HSMs)"
+    section: "9.5"
+    min_versions: "Vendor-specific PKCS#11 v3.2 / firmware release supporting ML-KEM, ML-DSA, and/or SP 800-208 LMS/XMSS."
+    rules: ["STORE-P12", "STORE-JKS", "CERT-KEY"]
+    honest_outcome: "ask vendor"
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.oasis-open.org/pkcs11/pkcs11-base/v3.2/"
+        title: "Hardware Security Modules (HSMs) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: k8s-certmanager-ingress-secrets
+    title: "Kubernetes (cert-manager, Ingress, Secrets)"
+    section: "10.1"
+    min_versions: "- cert-manager: v1.22+ shifts ECDSA default toward P-384 and adds alpha ML-DSA support behind feature gate --feature-gates=MLDSAPrivateKeys=true (internal/SelfSigned issuers only — verify Ingress controller parsing!)."
+    rules: ["K8S-CERTMGR", "K8S-INGRESS", "K8S-SECRET", "K8S-FLAGS", "K8S-SA", "IMP-K8S"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://cert-manager.io/docs/reference/api-docs/#cert-manager.io/v1.CertificatePrivateKey"
+        title: "Kubernetes (cert-manager, Ingress, Secrets) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://kubernetes.io/docs/concepts/configuration/secret/"
+        title: "Kubernetes (cert-manager, Ingress, Secrets) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: terraform-iac-pqc
+    title: "Terraform / OpenTofu (state files can hold private keys)"
+    section: "10.2"
+    min_versions: "Current AWS / GCP / Azure / TLS providers supporting -PQ- ALB policies (cloud-aws-alb-cloudfront), KMS SYMMETRIC_DEFAULT / ML_DSA_ / ML_KEM_ (data-kms-pqc), and ecdsa_curve = \"P384\"."
+    rules: ["IAC-AWS-ELB-POLICY", "IAC-AWS-CF", "IAC-AWS-KMS", "IAC-AWS-CERT", "IAC-GCP", "IAC-AZURE", "IAC-TF-TLS"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://developer.hashicorp.com/terraform/language/state/sensitive-data"
+        title: "Terraform / OpenTofu (state files can hold private keys) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key"
+        title: "Terraform / OpenTofu (state files can hold private keys) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+  - id: mesh-istio-envoy
+    title: "Service mesh (Istio / Envoy / ztunnel)"
+    section: "10.3"
+    min_versions: "- Istio ≥ 1.32: X25519MLKEM768 on by default for mesh/gateway TLS (and ztunnel Ambient mode from 1.32.2+)."
+    rules: ["CFG-ENVOY", "K8S-INGRESS"]
+    checked: "2026-12-26"
+    sources:
+      - url: "https://istio.io/latest/docs/reference/config/istio.mesh.v1alpha1/"
+        title: "Service mesh (Istio / Envoy / ztunnel) reference"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://www.cncf.io/blog/"
+        title: "Service mesh (Istio / Envoy / ztunnel) reference"
+        source_kind: press
+        checked: "2026-12-26"
+        confidence: secondary

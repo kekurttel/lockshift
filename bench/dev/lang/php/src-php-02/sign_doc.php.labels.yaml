@@ -1,0 +1,16 @@
+case_id: src-php-02
+file: sign_doc.php
+scope: prod
+labels:
+- id: php-02-1
+  span:
+  - 3
+  - 3
+  family: RSA
+  params: unresolved
+  kind: signature
+  role: sign
+  use: document-signing
+  class: quantum
+  must: true
+negatives: []

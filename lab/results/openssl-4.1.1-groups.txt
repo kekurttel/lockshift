@@ -1,0 +1,146 @@
+# OpenSSL 4.1.1 Group Syntax & Handshake Proof
+Date: 2026-12-26T11:55:07Z
+Host: Linux 7.3.9-1-cachyos x86_64 GNU/Linux
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+built on: Tue Dec  1 17:47:39 2026 UTC
+platform: linux-x86_64
+options:  bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+OPENSSLDIR: "/etc/ssl"
+MODULESDIR: "/usr/lib/ossl-modules"
+Seeding source: os-specific
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+
+## Helper test function
+Client T2 sends groups 'X25519:X25519MLKEM768' with key_share ONLY for X25519 (via '*X25519:X25519MLKEM768').
+
+================================================================
+CASE: default (no -groups) | s_server -groups ''
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2013 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2013 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 860 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 914 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: flat colon X25519MLKEM768:X25519 | s_server -groups 'X25519MLKEM768:X25519'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 840 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 841 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 842 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 914 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: flat colon 3-group | s_server -groups 'X25519MLKEM768:X25519:prime256v1'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1918 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 843 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 844 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1920 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 842 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 914 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: tiered slash no-space | s_server -groups 'X25519MLKEM768/X25519'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2013 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2013 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 840 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 914 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: tiered slash spaced | s_server -groups 'X25519MLKEM768 / X25519'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2012 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2012 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1918 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 840 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 914 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: tiered optional ? | s_server -groups '?X25519MLKEM768 / ?X25519'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1918 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2012 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2013 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1920 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 841 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 913 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: tiered optional+keyshare ?* | s_server -groups '?*X25519MLKEM768 / ?*X25519'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2013 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2013 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 842 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 914 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: tiered full recommended | s_server -groups '?*X25519MLKEM768 / ?*X25519:?secp256r1:?secp384r1'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1918 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2012 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2012 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1918 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 846 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 914 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: DEFAULT alone | s_server -groups 'DEFAULT'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1918 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2011 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2011 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 858 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 915 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: flat DEFAULT (X25519MLKEM768:DEFAULT) | s_server -groups 'X25519MLKEM768:DEFAULT'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2011 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2011 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 859 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 913 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: tiered DEFAULT (?X25519MLKEM768/DEFAULT) | s_server -groups '?X25519MLKEM768/DEFAULT'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2012 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2012 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1920 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 859 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 913 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: strict PQ-only | s_server -groups 'X25519MLKEM768'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1919 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2013 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 2012 bytes and written 1954 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Negotiated TLS1.3 group: X25519MLKEM768 | SSL handshake has read 1920 bytes and written 1601 bytes |   Inner Content Type = Alert (21)
+  classical-only     | HRR=0 |  | Negotiated TLS1.3 group NID: 0 | SSL handshake has read 7 bytes and written 345 bytes |           slhdsa_shake_256f (0x09180608A2D177F0000:error:0A000410:SSL routines:ssl3_read_bytes:tls alert handshake failure:ssl/record/rec_layer_s3.c:921:SSL alert number 40
+  tls12              | HRR=0 |  |  | SSL handshake has read 7 bytes and written 211 bytes | 80C0F039FF7E0000:error:0A000410:SSL routines:ssl3_read_bytes:tls alert handshake failure:ssl/record/rec_layer_s3.c:921:SSL alert number 40
+================================================================
+CASE: classical-only | s_server -groups 'X25519:prime256v1'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 831 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 830 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 832 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 |  | Negotiated TLS1.3 group NID: 0 | SSL handshake has read 7 bytes and written 1521 bytes |           TLS 1.380904AF6D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:tls alert handshake failure:ssl/record/rec_layer_s3.c:921:SSL alert number 40
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 831 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 915 bytes and written 304 bytes |   Content Type = Alert (21)
+================================================================
+CASE: bad group without ? | s_server -groups 'X25519MLKEM76:X25519'
+SERVER FAILED TO START:
+Call to SSL_CONF_cmd(-groups, X25519MLKEM76:X25519) failed
+================================================================
+CASE: bad group WITH ? | s_server -groups '?X25519MLKEM76:X25519'
+  default            | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 831 bytes and written 1663 bytes |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 831 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  T2-plain-x25519    | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 832 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 |  | Negotiated TLS1.3 group NID: 0 | SSL handshake has read 7 bytes and written 1521 bytes |           TLS 1.380505269B97F0000:error:0A000410:SSL routines:ssl3_read_bytes:tls alert handshake failure:ssl/record/rec_layer_s3.c:921:SSL alert number 40
+  classical-only     | HRR=0 | New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 832 bytes and written 425 bytes |   Inner Content Type = Alert (21)
+  tls12              | HRR=0 | New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 | Peer Temp Key: X25519, 253 bits | SSL handshake has read 914 bytes and written 304 bytes |   Content Type = Alert (21)
+
+## Also test OPENSSL_CONF system_default Groups=...
+OPENSSL_CONF Groups='X25519MLKEM768:X25519':
+  default            | HRR=0 | Negotiated TLS1.3 group: X25519MLKEM768 |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | Peer Temp Key: X25519, 253 bits |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | Negotiated TLS1.3 group: X25519MLKEM768 |   Inner Content Type = Alert (21)
+OPENSSL_CONF Groups='?X25519MLKEM768 / ?X25519':
+  default            | HRR=0 | Negotiated TLS1.3 group: X25519MLKEM768 |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | Negotiated TLS1.3 group: X25519MLKEM768 |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | Negotiated TLS1.3 group: X25519MLKEM768 |   Inner Content Type = Alert (21)
+OPENSSL_CONF Groups='X25519':
+  default            | HRR=0 | Peer Temp Key: X25519, 253 bits |   Inner Content Type = Alert (21)
+  T2-star-x25519     | HRR=0 | Peer Temp Key: X25519, 253 bits |   Inner Content Type = Alert (21)
+  hybrid-only        | HRR=0 | Negotiated TLS1.3 group NID: 0 |           TLS 1.380300BA43E7F0000:error:0A000410:SSL routines:ssl3_read_bytes:tls alert handshake failure:ssl/record/rec_layer_s3.c:921:SSL alert number 40

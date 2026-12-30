@@ -1,0 +1,192 @@
+# Instrument R (lab/verify/probe) Verification Against Local Servers
+# Date: 2026-12-26T12:00:08Z
+# Go: go version go1.27.5 linux/amd64
+# Node: v24.24.0 (OpenSSL 3.5.10)
+# Python: Python 3.14.10 (OpenSSL OpenSSL 3.5.10 1 Dec 2026)
+# OpenSSL: OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+
+=== SERVER: Go 1.27.5 (go 1.27 in go.mod, default) ===
+target=127.0.0.1:18501 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1301 group=4588
+  T2 : HRR 4588 (X25519MLKEM768(4588))
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 4588 (X25519MLKEM768(4588))
+  T4 : supported=[4587,4589] (4587=SH TLS1.3 cipher=0x1301 group=4587, 4589=SH TLS1.3 cipher=0x1301 group=4589, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1301 group=29
+  T6 : SH TLS1.3 cipher=0x1301 group=29
+  T8 : alert 40
+  VERDICT: hybrid-preferred
+
+=== SERVER: Go 1.27.5 (go 1.23 in go.mod, default) ===
+target=127.0.0.1:18502 bytes(T1=1395 T5=215 T6=1395)
+  T1 : alert 40
+  T2 : SH TLS1.3 cipher=0x1301 group=29
+  T3a: HRR 24 (secp384r1(24))
+  T3b: HRR 24 (secp384r1(24))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1301 group=29
+  T6 : SH TLS1.3 cipher=0x1301 group=29
+  T8 : alert 40
+  VERDICT: classical-only
+
+=== SERVER: Go 1.27.5 (go 1.27, CurvePreferences=[X25519MLKEM768]) ===
+target=127.0.0.1:18503 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1301 group=4588
+  T2 : HRR 4588 (X25519MLKEM768(4588))
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 4588 (X25519MLKEM768(4588))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : alert 40
+  T6 : alert 40
+  T8 : alert 40
+  VERDICT: hybrid-only
+
+=== SERVER: Node v24.24.0 (OpenSSL 3.5.10, default unset) ===
+target=127.0.0.1:18511 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1302 group=4588
+  T2 : HRR 4588 (X25519MLKEM768(4588))
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 4588 (X25519MLKEM768(4588))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1302 group=29
+  T6 : SH TLS1.3 cipher=0x1302 group=29
+  T8 : alert 40
+  VERDICT: hybrid-preferred
+
+=== SERVER: Node v24.24.0 (OpenSSL 3.5.10, flat X25519MLKEM768:X25519) ===
+target=127.0.0.1:18512 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1302 group=4588
+  T2 : SH TLS1.3 cipher=0x1302 group=29
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 4588 (X25519MLKEM768(4588))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1302 group=29
+  T6 : SH TLS1.3 cipher=0x1302 group=29
+  T8 : alert 40
+  VERDICT: hybrid-supported
+
+=== SERVER: Node v24.24.0 (OpenSSL 3.5.10, tiered X25519MLKEM768/X25519) ===
+target=127.0.0.1:18513 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1302 group=4588
+  T2 : HRR 4588 (X25519MLKEM768(4588))
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 4588 (X25519MLKEM768(4588))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1302 group=29
+  T6 : SH TLS1.3 cipher=0x1302 group=29
+  T8 : alert 40
+  VERDICT: hybrid-preferred
+
+=== SERVER: Node v24.24.0 (OpenSSL 3.5.10, strict X25519MLKEM768) ===
+target=127.0.0.1:18514 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1302 group=4588
+  T2 : HRR 4588 (X25519MLKEM768(4588))
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 4588 (X25519MLKEM768(4588))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : alert 40
+  T6 : alert 40
+  T8 : alert 40
+  VERDICT: hybrid-only
+
+=== SERVER: Node v24.24.0 (OpenSSL 3.5.10, classical X25519) ===
+target=127.0.0.1:18515 bytes(T1=1395 T5=215 T6=1395)
+  T1 : alert 40
+  T2 : SH TLS1.3 cipher=0x1302 group=29
+  T3a: HRR 29 (X25519(29))
+  T3b: HRR 29 (X25519(29))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1302 group=29
+  T6 : SH TLS1.3 cipher=0x1302 group=29
+  T8 : alert 40
+  VERDICT: classical-only
+
+=== SERVER: OpenSSL 4.1.1 s_server (default) ===
+target=127.0.0.1:18521 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1302 group=4588
+  T2 : HRR 4588 (X25519MLKEM768(4588))
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 4587 (SecP256r1MLKEM768(4587))
+  T4 : supported=[4587] (4587=SH TLS1.3 cipher=0x1302 group=4587, 4589=alert 40, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1302 group=29
+  T6 : SH TLS1.3 cipher=0x1302 group=29
+  T8 : alert 40
+  VERDICT: hybrid-preferred
+
+=== SERVER: OpenSSL 4.1.1 s_server (flat X25519MLKEM768:X25519) ===
+target=127.0.0.1:18522 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1302 group=4588
+  T2 : SH TLS1.3 cipher=0x1302 group=29
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 29 (X25519(29))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1302 group=29
+  T6 : SH TLS1.3 cipher=0x1302 group=29
+  T8 : alert 40
+  VERDICT: hybrid-supported
+
+=== SERVER: OpenSSL 4.1.1 s_server (tiered ?*X25519MLKEM768 / ?*X25519) ===
+target=127.0.0.1:18523 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1302 group=4588
+  T2 : HRR 4588 (X25519MLKEM768(4588))
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 4588 (X25519MLKEM768(4588))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1302 group=29
+  T6 : SH TLS1.3 cipher=0x1302 group=29
+  T8 : alert 40
+  VERDICT: hybrid-preferred
+
+=== SERVER: OpenSSL 4.1.1 s_server (strict X25519MLKEM768) ===
+target=127.0.0.1:18524 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1302 group=4588
+  T2 : HRR 4588 (X25519MLKEM768(4588))
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 4588 (X25519MLKEM768(4588))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : alert 40
+  T6 : alert 40
+  T8 : alert 40
+  VERDICT: hybrid-only
+
+=== SERVER: OpenSSL 4.1.1 s_server (classical X25519) ===
+target=127.0.0.1:18525 bytes(T1=1395 T5=215 T6=1395)
+  T1 : alert 40
+  T2 : SH TLS1.3 cipher=0x1302 group=29
+  T3a: HRR 29 (X25519(29))
+  T3b: HRR 29 (X25519(29))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1302 group=29
+  T6 : SH TLS1.3 cipher=0x1302 group=29
+  T8 : alert 40
+  VERDICT: classical-only
+
+=== SERVER: OpenSSL 4.1.1 s_server (CNSA SecP384r1MLKEM1024) ===
+target=127.0.0.1:18526 bytes(T1=1395 T5=215 T6=1395)
+  T1 : alert 40
+  T2 : alert 40
+  T3a: HRR 4589 (SecP384r1MLKEM1024(4589))
+  T3b: HRR 4589 (SecP384r1MLKEM1024(4589))
+  T4 : supported=[4589] (4587=alert 40, 4589=SH TLS1.3 cipher=0x1302 group=4589, 514=alert 40)
+  T5 : alert 40
+  T6 : alert 40
+  T8 : alert 40
+  VERDICT: unknown
+
+=== SERVER: Python 3.14.10 (OpenSSL 3.5.10, default) ===
+target=127.0.0.1:18531 bytes(T1=1395 T5=215 T6=1395)
+  T1 : SH TLS1.3 cipher=0x1302 group=4588
+  T2 : HRR 4588 (X25519MLKEM768(4588))
+  T3a: HRR 4588 (X25519MLKEM768(4588))
+  T3b: HRR 4588 (X25519MLKEM768(4588))
+  T4 : supported=[none] (4587=alert 40, 4589=alert 40, 514=alert 40)
+  T5 : SH TLS1.3 cipher=0x1302 group=29
+  T6 : SH TLS1.3 cipher=0x1302 group=29
+  T8 : alert 40
+  VERDICT: hybrid-preferred
+
+=== Python 3.14.10 SSLContext group API check ===
+has set_groups: False | has set_ecdh_curve: True
+set_ecdh_curve 'X25519MLKEM768' ERR: ValueError("unknown elliptic curve name 'X25519MLKEM768'")
+set_ecdh_curve 'X25519MLKEM768:X25519' ERR: ValueError("unknown elliptic curve name 'X25519MLKEM768:X25519'")
+set_ecdh_curve 'X25519MLKEM768/X25519' ERR: ValueError("unknown elliptic curve name 'X25519MLKEM768/X25519'")

@@ -1,0 +1,9 @@
+case_id: src-rs-09
+file: local_rsa.rs
+scope: prod
+labels: []
+negatives:
+- span:
+  - 1
+  - 1
+  why: local Rust struct named RSA

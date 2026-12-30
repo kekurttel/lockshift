@@ -1,0 +1,17 @@
+case_id: cfg-docker-01
+file: Dockerfile.bookworm
+scope: prod
+posture: off-version
+labels:
+- id: cfg-docker-01-1
+  span:
+  - 1
+  - 1
+  family: TLS
+  params: unresolved
+  kind: iac-policy
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+negatives: []

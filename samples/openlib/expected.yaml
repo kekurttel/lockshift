@@ -1,0 +1,34 @@
+# DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY
+# Expected planted items for samples/openlib (spec/14-test-plan.md §7.2).
+sample: openlib
+path: community
+banner: "DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY"
+items:
+  - id: O1
+    file: src/lib.rs
+    rule: RS-ECDH-KEX
+    expected_use: unknown
+    before: "x25519_dalek public API (use stays unknown: your users decide)"
+    after: "add v0x02 envelope format, readers first then writers"
+  - id: O2
+    file: src/lib.rs
+    rule: RS-ED25519-SIG
+    expected_use: unknown
+    before: "ed25519_dalek public API (use stays unknown: your users decide)"
+    after: "add v0x02 signature format, verifiers first then signers"
+  - id: O3
+    file: .github/workflows/release.yml
+    rule: CI-SIGN
+    expected_use: code-signing
+    before: "cosign sign + gpg --detach-sign"
+    after: "separate release-signing step (wait and monitor for PQC Sigstore/OpenPGP v6)"
+  - id: O4
+    file: STATUS.md
+    rule: none
+    before: "redacted STATUS report"
+    after: "contains counts, coverage, and date; zero local machine paths"
+  - id: O5
+    file: ci-regression
+    rule: PY-RSA-GEN
+    before: "PR adding a new RSA call against baseline"
+    after: "lockshift ci exits 1"

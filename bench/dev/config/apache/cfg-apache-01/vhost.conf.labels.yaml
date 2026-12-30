@@ -1,0 +1,18 @@
+case_id: cfg-apache-01
+file: vhost.conf
+scope: prod
+posture: off-explicit
+labels:
+- id: cfg-apache-01-1
+  span:
+  - 5
+  - 5
+  family: X25519
+  params:
+    curve: X25519
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+negatives: []

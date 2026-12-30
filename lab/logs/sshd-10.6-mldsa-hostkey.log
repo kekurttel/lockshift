@@ -1,0 +1,229 @@
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 18022 on 127.0.0.1.
+Bind to port 18022 on 127.0.0.1 failed: Address already in use.
+Cannot bind any address.
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 18022 on 127.0.0.1.
+Server listening on 127.0.0.1 port 18022.
+debug1: Forked child 13645.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 8 out 8 newsock 8 config_s 9/10
+server_accept_loop: startup pipe 0 (fd=9): read Connection reset by peer
+debug1: child_close: enter
+debug1: child_reap: preauth child 13645 for connection from 127.0.0.1 to 127.0.0.1 exited with status 1 (early)
+srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1.000 seconds for penalty: connections without attempting authentication
+debug1: Forked child 13648.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 8 out 8 newsock 8 config_s 9/10
+server_accept_loop: startup pipe 0 (fd=9): read Connection reset by peer
+debug1: child_close: enter
+debug1: child_reap: preauth child 13648 for connection from 127.0.0.1 to 127.0.0.1 exited with status 1 (early)
+debug1: srclimit_penalise: inactive penalty for ipv4 127.0.0.1/32 already exists, 0 seconds remaining
+debug1: Forked child 13651.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 8 out 8 newsock 8 config_s 9/10
+server_accept_loop: startup pipe 0 (fd=9): read Connection reset by peer
+debug1: child_close: enter
+debug1: child_reap: preauth child 13651 for connection from 127.0.0.1 to 127.0.0.1 exited with status 1 (early)
+debug1: srclimit_penalise: inactive penalty for ipv4 127.0.0.1/32 already exists, 1 seconds remaining
+Received signal 15; terminating.
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 18022 on 127.0.0.1.
+Server listening on 127.0.0.1 port 18022.
+debug1: Forked child 13941.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 8 out 8 newsock 8 config_s 9/10
+debug1: sshd-session version OpenSSH_10.6, OpenSSL 4.0.3 29 Sep 2026
+debug1: network sockets: 8, 8
+Connection from 127.0.0.1 port 58600 on 127.0.0.1 port 18022 rdomain ""
+debug1: mm_answer_state: config len 183
+debug1: sshd-auth version OpenSSH_10.6, OpenSSL 4.0.3 29 Sep 2026 [preauth]
+debug1: permanently_set_uid: 993/65534 [preauth]
+debug1: list_hostkey_types: ssh-mldsa44-ed25519,ssh-ed25519 [preauth]
+debug1: Local version string SSH-2.0-OpenSSH_10.6p2 Ubuntu-1ubuntu2 [preauth]
+debug1: Remote protocol version 2.0, remote software version OpenSSH_10.6p2 Ubuntu-1ubuntu2 [preauth]
+debug1: compat_banner: match: OpenSSH_10.6p2 Ubuntu-1ubuntu2 pat OpenSSH* compat 0x04000000 [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: mlkem768x25519-sha256 [preauth]
+debug1: kex: host key algorithm: ssh-ed25519 [preauth]
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: expecting SSH2_MSG_KEX_ECDH_INIT [preauth]
+debug1: SSH2_MSG_KEX_ECDH_INIT received [preauth]
+debug1: mm_answer_sign: hostkey ssh-ed25519 index 1
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3 [preauth]
+debug1: rekey out after 134217728 blocks [preauth]
+debug1: SSH2_MSG_NEWKEYS sent [preauth]
+debug1: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: expecting SSH2_MSG_NEWKEYS [preauth]
+debug1: ssh_packet_read_poll2: resetting read seqnr 3 [preauth]
+debug1: SSH2_MSG_NEWKEYS received [preauth]
+debug1: rekey in after 134217728 blocks [preauth]
+debug1: KEX done [preauth]
+debug1: SSH2_MSG_EXT_INFO received [preauth]
+debug1: kex_ext_info_check_ver: ext-info-in-auth@openssh.com=<0> [preauth]
+debug1: userauth-request for user root service ssh-connection method none [preauth]
+debug1: attempt 0 failures 0 [preauth]
+debug1: kex_server_update_ext_info: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: userauth-request for user root service ssh-connection method publickey [preauth]
+debug1: attempt 1 failures 0 [preauth]
+debug1: userauth_pubkey: publickey test pkalg ssh-mldsa44-ed25519 pkblob MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A [preauth]
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: trying public key file /lab/k/auth
+debug1: fd 9 clearing O_NONBLOCK
+debug1: /lab/k/auth:1: matching key found: MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A
+debug1: /lab/k/auth:1: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Accepted key MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A found at /lab/k/auth:1
+debug1: restore_uid: 0/0
+Postponed publickey for root from 127.0.0.1 port 58600 ssh2 [preauth]
+debug1: userauth-request for user root service ssh-connection method publickey-hostbound-v00@openssh.com [preauth]
+debug1: attempt 2 failures 0 [preauth]
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: trying public key file /lab/k/auth
+debug1: fd 9 clearing O_NONBLOCK
+debug1: /lab/k/auth:1: matching key found: MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A
+debug1: /lab/k/auth:1: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Accepted key MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A found at /lab/k/auth:1
+debug1: restore_uid: 0/0
+debug1: auth_activate_options: setting new authentication options
+Accepted publickey for root from 127.0.0.1 port 58600 ssh2: MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A
+debug1: monitor_child_preauth: user root authenticated by privileged process
+debug1: auth_activate_options: setting new authentication options [preauth]
+debug1: monitor_read_log: child log fd closed
+debug1: child_close: enter (forcing)
+User child is on pid 13943
+debug1: SELinux support disabled
+debug1: permanently_set_uid: 0/0
+debug1: rekey in after 134217728 blocks
+debug1: rekey out after 134217728 blocks
+debug1: ssh_packet_set_postauth: called
+debug1: active: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+debug1: Entering interactive session for SSH2.
+debug1: server_init_dispatch
+debug1: server_input_channel_open: ctype session rchan 0 win 2097152 max 32768
+debug1: input_session_request
+debug1: channel 0: new session [server-session] (inactive timeout: 0.000000)
+debug1: session_new: session 0
+debug1: session_open: channel 0
+debug1: session_open: session 0: link with channel 0
+debug1: server_input_channel_open: confirm session
+debug1: server_input_global_request: rtype no-more-sessions@openssh.com want_reply 0
+debug1: server_input_channel_req: channel 0 request exec reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req exec
+Starting session: command for root from 127.0.0.1 port 58600 id 0
+debug1: permanently_set_uid: 0/0
+debug1: Received SIGCHLD.
+debug1: session_by_pid: pid 13944
+debug1: session_exit_message: session 0 channel 0 pid 13944 exit 0
+debug1: session_exit_message: release channel 0
+Received disconnect from 127.0.0.1 port 58600:11: disconnected by user
+Disconnected from user root 127.0.0.1 port 58600
+debug1: do_cleanup
+debug1: mm_reap: child exited with status 255
+debug1: do_cleanup
+debug1: audit_event: unhandled event 12
+debug1: Forked child 13947.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 8 out 8 newsock 8 config_s 9/10
+debug1: sshd-session version OpenSSH_10.6, OpenSSL 4.0.3 29 Sep 2026
+debug1: network sockets: 8, 8
+Connection from 127.0.0.1 port 58602 on 127.0.0.1 port 18022 rdomain ""
+debug1: mm_answer_state: config len 183
+debug1: sshd-auth version OpenSSH_10.6, OpenSSL 4.0.3 29 Sep 2026 [preauth]
+debug1: permanently_set_uid: 993/65534 [preauth]
+debug1: list_hostkey_types: ssh-mldsa44-ed25519,ssh-ed25519 [preauth]
+debug1: Local version string SSH-2.0-OpenSSH_10.6p2 Ubuntu-1ubuntu2 [preauth]
+debug1: Remote protocol version 2.0, remote software version OpenSSH_10.6p2 Ubuntu-1ubuntu2 [preauth]
+debug1: compat_banner: match: OpenSSH_10.6p2 Ubuntu-1ubuntu2 pat OpenSSH* compat 0x04000000 [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: mlkem768x25519-sha256 [preauth]
+debug1: kex: host key algorithm: ssh-mldsa44-ed25519 [preauth]
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: expecting SSH2_MSG_KEX_ECDH_INIT [preauth]
+debug1: SSH2_MSG_KEX_ECDH_INIT received [preauth]
+debug1: mm_answer_sign: hostkey ssh-mldsa44-ed25519 index 0
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3 [preauth]
+debug1: rekey out after 134217728 blocks [preauth]
+debug1: SSH2_MSG_NEWKEYS sent [preauth]
+debug1: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: expecting SSH2_MSG_NEWKEYS [preauth]
+debug1: ssh_packet_read_poll2: resetting read seqnr 3 [preauth]
+debug1: SSH2_MSG_NEWKEYS received [preauth]
+debug1: rekey in after 134217728 blocks [preauth]
+debug1: KEX done [preauth]
+debug1: SSH2_MSG_EXT_INFO received [preauth]
+debug1: kex_ext_info_check_ver: ext-info-in-auth@openssh.com=<0> [preauth]
+debug1: userauth-request for user root service ssh-connection method none [preauth]
+debug1: attempt 0 failures 0 [preauth]
+debug1: kex_server_update_ext_info: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: userauth-request for user root service ssh-connection method publickey [preauth]
+debug1: attempt 1 failures 0 [preauth]
+debug1: userauth_pubkey: publickey test pkalg ssh-mldsa44-ed25519 pkblob MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A [preauth]
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: trying public key file /lab/k/auth
+debug1: fd 9 clearing O_NONBLOCK
+debug1: /lab/k/auth:1: matching key found: MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A
+debug1: /lab/k/auth:1: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Accepted key MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A found at /lab/k/auth:1
+debug1: restore_uid: 0/0
+Postponed publickey for root from 127.0.0.1 port 58602 ssh2 [preauth]
+debug1: userauth-request for user root service ssh-connection method publickey-hostbound-v00@openssh.com [preauth]
+debug1: attempt 2 failures 0 [preauth]
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: trying public key file /lab/k/auth
+debug1: fd 9 clearing O_NONBLOCK
+debug1: /lab/k/auth:1: matching key found: MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A
+debug1: /lab/k/auth:1: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Accepted key MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A found at /lab/k/auth:1
+debug1: restore_uid: 0/0
+debug1: auth_activate_options: setting new authentication options
+Accepted publickey for root from 127.0.0.1 port 58602 ssh2: MLDSA44-ED25519 SHA256:tmO3+vyRO+bmc+V/Tl5h6w5l30R4ECNsPW5Bh7x0y0A
+debug1: monitor_child_preauth: user root authenticated by privileged process
+debug1: auth_activate_options: setting new authentication options [preauth]
+debug1: monitor_read_log: child log fd closed
+debug1: child_close: enter (forcing)
+User child is on pid 13949
+debug1: SELinux support disabled
+debug1: permanently_set_uid: 0/0
+debug1: rekey in after 134217728 blocks
+debug1: rekey out after 134217728 blocks
+debug1: ssh_packet_set_postauth: called
+debug1: active: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+debug1: Entering interactive session for SSH2.
+debug1: server_init_dispatch
+debug1: server_input_channel_open: ctype session rchan 0 win 2097152 max 32768
+debug1: input_session_request
+debug1: channel 0: new session [server-session] (inactive timeout: 0.000000)
+debug1: session_new: session 0
+debug1: session_open: channel 0
+debug1: session_open: session 0: link with channel 0
+debug1: server_input_channel_open: confirm session
+debug1: server_input_global_request: rtype no-more-sessions@openssh.com want_reply 0
+debug1: server_input_channel_req: channel 0 request exec reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req exec
+Starting session: command for root from 127.0.0.1 port 58602 id 0
+debug1: permanently_set_uid: 0/0
+debug1: Received SIGCHLD.
+debug1: session_by_pid: pid 13950
+debug1: session_exit_message: session 0 channel 0 pid 13950 exit 0
+debug1: session_exit_message: release channel 0
+Received disconnect from 127.0.0.1 port 58602:11: disconnected by user
+Disconnected from user root 127.0.0.1 port 58602
+debug1: do_cleanup
+debug1: mm_reap: child exited with status 255
+debug1: do_cleanup
+debug1: audit_event: unhandled event 12
+Received signal 15; terminating.

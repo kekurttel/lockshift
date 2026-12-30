@@ -1,0 +1,13 @@
+case_id: src-rs-10
+file: comments.rs
+scope: test
+labels: []
+negatives:
+- span:
+  - 2
+  - 2
+  why: disabled algorithm list
+- span:
+  - 5
+  - 5
+  why: crypto call inside comment

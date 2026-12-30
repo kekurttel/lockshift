@@ -1,0 +1,17 @@
+case_id: imp-sarif-01
+file: scan.sarif
+scope: prod
+labels:
+- id: imp-sarif-01-1
+  span:
+  - 8
+  - 8
+  family: RSA
+  params:
+    bits: 1024
+  kind: key-pair
+  role: import
+  use: unknown
+  class: weak
+  must: true
+negatives: []

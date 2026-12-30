@@ -1,0 +1,16 @@
+# Go 1.27.5 Key, Ciphertext, Cert, and JWT Sizes
+# Date: 2026-12-26T11:58:06Z
+# go version go1.27.5 linux/amd64
+
+## Output of lab/go-tests/sizes/main.go
+ML-KEM-768 ek 1184 ct 1088
+ML-KEM-1024 ek 1568 ct 1568
+RSA-2048   spki=294 pkcs8=1219 certsig=256 root=770 inter=811 leaf=837 leaf+inter=1648 leafPEM=1188 jwt=628 jwtsig=342
+RSA-3072   spki=422 pkcs8=1793 certsig=384 root=1026 inter=1067 leaf=1093 leaf+inter=2160 leafPEM=1537 jwt=798 jwtsig=512
+RSA-4096   spki=550 pkcs8=2374 certsig=512 root=1282 inter=1323 leaf=1349 leaf+inter=2672 leafPEM=1883 jwt=969 jwtsig=683
+P-256      spki=91 pkcs8=138 certsig=72 root=374 inter=415 leaf=442 leaf+inter=857 leafPEM=656 jwt=372 jwtsig=86
+P-384      spki=120 pkcs8=185 certsig=103 root=434 inter=475 leaf=502 leaf+inter=977 leafPEM=737 jwt=414 jwtsig=128
+Ed25519    spki=44 pkcs8=48 certsig=64 root=309 inter=351 leaf=377 leaf+inter=728 leafPEM=566 jwt=375 jwtsig=86
+ML-DSA-44  spki=1334 pkcs8=54 certsig=2420 root=3970 inter=4011 leaf=4037 leaf+inter=8048 leafPEM=5523 jwt=3519 jwtsig=3227
+ML-DSA-65  spki=1974 pkcs8=54 certsig=3309 root=5499 inter=5540 leaf=5566 leaf+inter=11106 leafPEM=7594 jwt=4704 jwtsig=4412
+ML-DSA-87  spki=2614 pkcs8=54 certsig=4627 root=7457 inter=7498 leaf=7524 leaf+inter=15022 leafPEM=10243 jwt=6462 jwtsig=6170

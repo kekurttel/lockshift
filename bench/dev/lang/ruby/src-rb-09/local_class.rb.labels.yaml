@@ -1,0 +1,9 @@
+case_id: src-rb-09
+file: local_class.rb
+scope: prod
+labels: []
+negatives:
+- span:
+  - 1
+  - 1
+  why: local Ruby class named RSA

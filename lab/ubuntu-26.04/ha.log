@@ -1,0 +1,5 @@
+[NOTICE]   (413) : haproxy version is 3.2.9-1ubuntu2
+[NOTICE]   (413) : path to executable is /usr/sbin/haproxy
+[ALERT]    (413) : Proxy 'f': unable to set SSL curves list to 'X25519MLKEM76' for bind '127.0.0.1:18445' at [ha2.cfg:10].
+Proxy 'f': unable to set SSL curves list to 'X25519MLKEM76' for bind '127.0.0.1:18445' at [ha2.cfg:10].
+[ALERT]    (413) : Fatal errors found in configuration.

@@ -1,0 +1,29 @@
+case_id: imp-kms-01
+file: aws-kms-keys.json
+scope: prod
+labels:
+- id: imp-kms-01-1
+  span:
+  - 5
+  - 5
+  family: RSA
+  params:
+    bits: 2048
+  kind: public-key-encryption
+  role: import
+  use: data-encryption
+  class: quantum
+  must: true
+- id: imp-kms-01-2
+  span:
+  - 10
+  - 10
+  family: ECDSA
+  params:
+    curve: P-256
+  kind: signature
+  role: import
+  use: unknown
+  class: quantum
+  must: true
+negatives: []

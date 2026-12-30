@@ -1,0 +1,117 @@
+# OpenSSL 4.1.1 Wire-level HRR Proof (-msg)
+# Date: 2026-12-26T11:57:09Z
+# Host: Linux lab-host 7.3.9-1-cachyos #1 SMP PREEMPT_DYNAMIC Wed, 16 Dec 2026 13:00:43 +0000 x86_64 GNU/Linux
+# OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+
+## Note: HRR detection uses ClientHello message count AND ServerHello random magic (cf 21 ad 74 e5 9a 61 11 be 1d 8c 02 1e 65 b8 91 c2 a2 11 16 7a bb 8c 5e 07 9e 09 e2 c8 a8 33 9c).
+
+=== CASE: flat_colon (-groups 'X25519MLKEM768:X25519') ===
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 854 bytes and written 407 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 854 bytes and written 407 bytes 
+  T2_star_mlkem (client '*X25519MLKEM768:X25519'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1931 bytes and written 1591 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 855 bytes and written 405 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1932 bytes and written 1583 bytes 
+
+=== CASE: tiered_slash (-groups 'X25519MLKEM768/X25519') ===
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2025 bytes and written 1918 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2024 bytes and written 1918 bytes 
+  T2_star_mlkem (client '*X25519MLKEM768:X25519'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1931 bytes and written 1591 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 854 bytes and written 405 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1932 bytes and written 1583 bytes 
+
+=== CASE: tiered_opt (-groups '?X25519MLKEM768 / ?X25519') ===
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2026 bytes and written 1918 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2025 bytes and written 1918 bytes 
+  T2_star_mlkem (client '*X25519MLKEM768:X25519'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1931 bytes and written 1591 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 854 bytes and written 405 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1933 bytes and written 1583 bytes 
+
+=== CASE: tiered_opt_star (-groups '?*X25519MLKEM768 / ?*X25519') ===
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2025 bytes and written 1918 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2025 bytes and written 1918 bytes 
+  T2_star_mlkem (client '*X25519MLKEM768:X25519'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1932 bytes and written 1591 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 854 bytes and written 405 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1933 bytes and written 1583 bytes 
+
+=== CASE: default_kw (-groups 'DEFAULT') ===
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2026 bytes and written 1918 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2026 bytes and written 1918 bytes 
+  T2_star_mlkem (client '*X25519MLKEM768:X25519'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1933 bytes and written 1591 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 871 bytes and written 405 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1932 bytes and written 1583 bytes 
+
+=== CASE: flat_default (-groups 'X25519MLKEM768:DEFAULT') ===
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2026 bytes and written 1918 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2024 bytes and written 1918 bytes 
+  T2_star_mlkem (client '*X25519MLKEM768:X25519'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1932 bytes and written 1591 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 873 bytes and written 405 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1932 bytes and written 1583 bytes 
+
+=== CASE: tiered_default (-groups '?X25519MLKEM768/DEFAULT') ===
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2024 bytes and written 1918 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 2024 bytes and written 1918 bytes 
+  T2_star_mlkem (client '*X25519MLKEM768:X25519'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1933 bytes and written 1591 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 873 bytes and written 405 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1932 bytes and written 1583 bytes 
+
+=== CASE: classical_first_flat (-groups 'X25519:X25519MLKEM768') ===
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 843 bytes and written 407 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 845 bytes and written 407 bytes 
+  T2_star_mlkem (client '*X25519MLKEM768:X25519'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1942 bytes and written 1591 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 844 bytes and written 405 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1942 bytes and written 1583 bytes 
+
+=== CASE: classical_first_tiered (-groups 'X25519/X25519MLKEM768') ===
+  T2_star (client '*X25519:X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 843 bytes and written 407 bytes 
+  T2_plain (client 'X25519:X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 845 bytes and written 407 bytes 
+  T2_star_mlkem (client '*X25519MLKEM768:X25519'): ClientHello_msgs=2 HRR_magic=1 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 937 bytes and written 1918 bytes 
+  classical_only (client 'X25519'): ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits  | SSL handshake has read 843 bytes and written 405 bytes 
+  hybrid_only (client 'X25519MLKEM768'): ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768  | SSL handshake has read 1942 bytes and written 1583 bytes 
+
+=== OpenSSL 4.1.1 raw -msg trace: flat_colon vs tiered_slash on T2_star ===
+--- s_server -groups 'X25519MLKEM768:X25519' ---
+>>> TLS 1.0, RecordHeader [length 0005]
+>>> TLS 1.3, Handshake [length 0142], ClientHello
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, Handshake [length 007a], ServerHello
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, ChangeCipherSpec [length 0001]
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 0010], EncryptedExtensions
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 01c6], Certificate
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 006f], CertificateVerify
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 0034], Finished
+>>> TLS 1.2, RecordHeader [length 0005]
+>>> TLS 1.3, ChangeCipherSpec [length 0001]
+>>> TLS 1.2, RecordHeader [length 0005]
+>>> TLS 1.2, InnerContent [length 0001]
+--- s_server -groups 'X25519MLKEM768/X25519' ---
+>>> TLS 1.0, RecordHeader [length 0005]
+>>> TLS 1.3, Handshake [length 0142], ClientHello
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, Handshake [length 0058], ServerHello
+>>> TLS 1.2, RecordHeader [length 0005]
+>>> TLS 1.3, ChangeCipherSpec [length 0001]
+>>> TLS 1.2, RecordHeader [length 0005]
+>>> TLS 1.3, Handshake [length 05e2], ClientHello
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, ChangeCipherSpec [length 0001]
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, Handshake [length 04ba], ServerHello
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 0006], EncryptedExtensions
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 01c6], Certificate
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 006e], CertificateVerify
+<<< TLS 1.2, RecordHeader [length 0005]

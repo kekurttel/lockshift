@@ -1,0 +1,17 @@
+case_id: src-php-01
+file: keygen.php
+scope: prod
+labels:
+- id: php-01-1
+  span:
+  - 3
+  - 5
+  family: RSA
+  params:
+    bits: 2048
+  kind: key-generation
+  role: generate
+  use: data-encryption
+  class: quantum
+  must: true
+negatives: []

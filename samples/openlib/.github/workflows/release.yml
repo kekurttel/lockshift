@@ -1,0 +1,21 @@
+# DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY
+name: Release Artifacts
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  sign-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+      - name: Build release archive
+        run: echo "placeholder build step"
+      - name: Sign container image with cosign
+        run: cosign sign --yes ghcr.io/example/openlib-crypt:${{ github.ref_name }}
+      - name: Detach-sign tarball with GPG
+        run: gpg --detach-sign --armor dist/openlib-crypt.tar.gz

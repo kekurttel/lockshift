@@ -1,0 +1,15 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": { "driver": { "name": "example-scanner" } },
+      "results": [
+        {
+          "ruleId": "crypto/weak-rsa-1024",
+          "message": { "text": "RSA-1024 key detected" },
+          "locations": [{ "physicalLocation": { "artifactLocation": { "uri": "app.py" }, "region": { "startLine": 12 } } }]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+case_id: src-java-02
+file: DocumentSigner.java
+scope: prod
+labels:
+- id: java-02-1
+  span:
+  - 8
+  - 8
+  family: ECDSA
+  params: unresolved
+  kind: signature
+  role: sign
+  use: document-signing
+  class: quantum
+  must: true
+negatives: []

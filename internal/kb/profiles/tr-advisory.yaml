@@ -1,0 +1,27 @@
+id: tr-advisory
+name: "Turkey TÜBİTAK BİLGEM Technical Advisory"
+jurisdiction: "TR"
+binding: false
+binding_status: advisory
+requires_paired_planning_profile: true
+planning_year_kex: null
+planning_year_sig: null
+hybrid_stance: preferred
+default_tls_group: X25519MLKEM768
+alt_long_lived_tls_group: SecP384r1MLKEM1024
+pqc_sig_default: ML-DSA-65
+symmetric_floor_bits: 256
+hash_floor_bits: 256
+allow_slh_dsa: true
+allow_kpqc: false
+classical_stopgap: P-384
+related_laws: []
+freshness_warn_after_days: 45
+checked: "2026-12-26"
+sources:
+  - url: "https://bilgem.tubitak.gov.tr/"
+    title: "TÜBİTAK BİLGEM (undated technical note hub; absence of binding deadline verified 2026-12-26)"
+    source_kind: agency
+    checked: "2026-12-26"
+    confidence: secondary
+notes: "no official text found (resmî metin bulunamadı) for any binding Turkish PQC migration deadline across kamusm.gov.tr, bddk.org.tr, usom.gov.tr, siberguvenlik.gov.tr, kvkk.gov.tr, resmigazete.gov.tr, btk.gov.tr, tcmb.gov.tr, and spk.gov.tr. Must be paired with another planning profile (e.g. baseline-nist) to supply planning year Z."

@@ -1,0 +1,18 @@
+case_id: cfg-nginx-03
+file: nginx-tiered.conf
+scope: prod
+posture: 'on'
+labels:
+- id: cfg-nginx-03-1
+  span:
+  - 5
+  - 5
+  family: ML-KEM
+  params:
+    bits: 768
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: pqc
+  must: true
+negatives: []

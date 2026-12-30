@@ -1,0 +1,198 @@
+name: "Lockshift PQC Migration Gate"
+description: "Run Lockshift static cryptographic inventory, CI gate, SARIF export, and optional snapshot diff/drift summary without executing target repository code."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Target repository directory to scan (relative to workspace)."
+    required: false
+    default: "."
+  fail-on:
+    description: "Comma-separated gate conditions for `lockshift ci`: broken,now,expired,new."
+    required: false
+    default: "broken,expired,new"
+  baseline:
+    description: "Optional baseline JSON path for `lockshift ci`."
+    required: false
+    default: ""
+  scope:
+    description: "Scan scope: prod or all."
+    required: false
+    default: "prod"
+  sarif-output:
+    description: "Output path for generated SARIF report."
+    required: false
+    default: "lockshift.sarif"
+  binary:
+    description: "Optional path to a pre-built lockshift binary. When omitted, builds lockshift from this action's own source (never from the target repository)."
+    required: false
+    default: ""
+  diff-old:
+    description: "Optional path to previous inventory/probe JSON snapshot to append a Markdown diff summary to GITHUB_STEP_SUMMARY."
+    required: false
+    default: ""
+  diff-new:
+    description: "Optional path to current inventory/probe JSON snapshot to append a Markdown diff summary to GITHUB_STEP_SUMMARY."
+    required: false
+    default: ""
+  fail-on-regression:
+    description: "Fail the action when diff-old/diff-new reports regressions (true|false)."
+    required: false
+    default: "false"
+  drift-config:
+    description: "Optional server config path (e.g. nginx.conf) for config-vs-live drift summary."
+    required: false
+    default: ""
+  drift-probe:
+    description: "Optional live probe JSON path for config-vs-live drift summary."
+    required: false
+    default: ""
+
+outputs:
+  sarif-file:
+    description: "Path to the generated SARIF report."
+    value: ${{ steps.run.outputs.sarif_file }}
+  exit-code:
+    description: "Exit code returned by `lockshift ci`."
+    value: ${{ steps.run.outputs.exit_code }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Go (when building action from source)
+      if: ${{ inputs.binary == '' }}
+      uses: actions/setup-go@v5
+      with:
+        go-version-file: ${{ github.action_path }}/go.mod
+        cache: false
+
+    - name: Resolve Lockshift binary
+      id: bin
+      shell: bash
+      env:
+        INPUT_BINARY: ${{ inputs.binary }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        if [[ -n "$INPUT_BINARY" ]]; then
+          if [[ ! -x "$INPUT_BINARY" ]]; then
+            echo "::error::Pre-built lockshift binary is missing or not executable: $INPUT_BINARY"
+            exit 2
+          fi
+          BIN="$INPUT_BINARY"
+        else
+          BIN="${RUNNER_TEMP}/lockshift-action-bin"
+          CGO_ENABLED=0 go -C "$ACTION_PATH" build -trimpath -ldflags "-s -w" -o "$BIN" ./cmd/lockshift
+        fi
+        echo "path=$BIN" >> "$GITHUB_OUTPUT"
+
+    - name: Run Lockshift CI gate and SARIF export
+      id: run
+      shell: bash
+      env:
+        LOCKSHIFT_BIN: ${{ steps.bin.outputs.path }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_SCOPE: ${{ inputs.scope }}
+        INPUT_SARIF_OUTPUT: ${{ inputs.sarif-output }}
+      run: |
+        set -euo pipefail
+        if [[ "$INPUT_SCOPE" != "prod" && "$INPUT_SCOPE" != "all" ]]; then
+          echo "::error::Invalid scope '$INPUT_SCOPE' (expected prod or all)"
+          exit 2
+        fi
+        ARGS=(--workspace "$INPUT_PATH" --scope "$INPUT_SCOPE" ci --fail-on "$INPUT_FAIL_ON")
+        if [[ -n "$INPUT_BASELINE" ]]; then
+          ARGS+=(--baseline "$INPUT_BASELINE")
+        fi
+
+        # Run SARIF export without failing before summary steps complete.
+        mkdir -p "$(dirname "$INPUT_SARIF_OUTPUT")"
+        set +e
+        "$LOCKSHIFT_BIN" "${ARGS[@]}" --format sarif > "$INPUT_SARIF_OUTPUT"
+        SARIF_CODE=$?
+        set -e
+
+        echo "sarif_file=$INPUT_SARIF_OUTPUT" >> "$GITHUB_OUTPUT"
+        echo "exit_code=$SARIF_CODE" >> "$GITHUB_OUTPUT"
+
+        if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+          {
+            echo "## Lockshift CI Gate"
+            echo ""
+            echo "- Scope: \`$INPUT_SCOPE\`"
+            echo "- Fail-on: \`$INPUT_FAIL_ON\`"
+            echo "- SARIF: \`$INPUT_SARIF_OUTPUT\`"
+            echo "- Exit code: \`$SARIF_CODE\`"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+        if [[ "$SARIF_CODE" -ne 0 ]]; then
+          echo "::warning::lockshift ci exited with code $SARIF_CODE"
+        fi
+
+    - name: Append optional snapshot diff summary
+      id: diff
+      if: ${{ inputs.diff-old != '' && inputs.diff-new != '' }}
+      shell: bash
+      env:
+        LOCKSHIFT_BIN: ${{ steps.bin.outputs.path }}
+        DIFF_OLD: ${{ inputs.diff-old }}
+        DIFF_NEW: ${{ inputs.diff-new }}
+        FAIL_ON_REG: ${{ inputs.fail-on-regression }}
+      run: |
+        set -euo pipefail
+        DIFF_ARGS=(diff "$DIFF_OLD" "$DIFF_NEW" --format md)
+        if [[ "$FAIL_ON_REG" == "true" ]]; then
+          DIFF_ARGS+=(--fail-on-regression)
+        fi
+        set +e
+        SUMMARY_MD="$("$LOCKSHIFT_BIN" "${DIFF_ARGS[@]}")"
+        DIFF_CODE=$?
+        set -e
+        if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+          printf '%s\n\n' "$SUMMARY_MD" >> "$GITHUB_STEP_SUMMARY"
+        else
+          printf '%s\n' "$SUMMARY_MD"
+        fi
+        echo "exit_code=$DIFF_CODE" >> "$GITHUB_OUTPUT"
+
+    - name: Append optional config-vs-live drift summary
+      if: ${{ inputs.drift-config != '' && inputs.drift-probe != '' }}
+      shell: bash
+      env:
+        LOCKSHIFT_BIN: ${{ steps.bin.outputs.path }}
+        DRIFT_CONFIG: ${{ inputs.drift-config }}
+        DRIFT_PROBE: ${{ inputs.drift-probe }}
+      run: |
+        set -euo pipefail
+        set +e
+        DRIFT_MD="$("$LOCKSHIFT_BIN" drift --config "$DRIFT_CONFIG" --probe "$DRIFT_PROBE" --format md)"
+        DRIFT_CODE=$?
+        set -e
+        if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+          printf '%s\n\n' "$DRIFT_MD" >> "$GITHUB_STEP_SUMMARY"
+        else
+          printf '%s\n' "$DRIFT_MD"
+        fi
+        if [[ "$DRIFT_CODE" -eq 2 ]]; then
+          exit 2
+        fi
+
+    - name: Enforce gate exit code
+      shell: bash
+      env:
+        CI_CODE: ${{ steps.run.outputs.exit_code }}
+        DIFF_CODE: ${{ steps.diff.outputs.exit_code }}
+      run: |
+        set -euo pipefail
+        if [[ "${CI_CODE:-0}" -ne 0 ]]; then
+          exit "$CI_CODE"
+        fi
+        if [[ -n "${DIFF_CODE:-}" && "$DIFF_CODE" -ne 0 ]]; then
+          exit "$DIFF_CODE"
+        fi

@@ -1,0 +1,398 @@
+version_gates:
+  - component: openssl
+    on_min: "3.5.0"
+    opt_min: "3.0.0"
+    off_below: "3.0.0"
+    default_group: "X25519MLKEM768"
+    cve_ranges:
+      - id: "CVE-2026-2673"
+        min_inclusive: "3.5.0"
+        max_inclusive: "3.5.5"
+        fixed_in: "3.5.6"
+        note: "DEFAULT keyword flattens preference tiers (skips HRR)"
+      - id: "CVE-2026-2673"
+        min_inclusive: "3.6.0"
+        max_inclusive: "3.6.1"
+        fixed_in: "3.6.2"
+        note: "DEFAULT keyword flattens preference tiers (skips HRR)"
+    eol_below: "3.0.0"
+    note: "OpenSSL >= 3.5.0 enables X25519MLKEM768 by default; 3.0-3.4 requires oqs-provider (experimental)."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://openssl-library.org/news/openssl-3.5-notes/"
+        title: "OpenSSL 3.5 release notes"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://nvd.nist.gov/vuln/detail/CVE-2026-2673"
+        title: "NVD entry for CVE-2026-2673"
+        source_kind: standards-body
+        checked: "2026-12-26"
+        confidence: official
+
+  - component: go
+    on_min: "1.24.0"
+    off_below: "1.24.0"
+    default_group: "X25519MLKEM768"
+    milestones:
+      - min: "1.26.0"
+        feature: "SecP256r1MLKEM768, SecP384r1MLKEM1024"
+      - min: "1.27.0"
+        feature: "MLKEM1024 opt-in, crypto/mlkem, crypto/mldsa, crypto/hpke PQ KEMs"
+    note: "go.mod go line governs GODEBUG defaults; go 1.23 stays classical even with Go 1.27.5 toolchain."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://go.dev/doc/go1.27"
+        title: "Go 1.27 Release Notes"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://go.dev/doc/go1.24#cryptotls"
+        title: "Go 1.24 Release Notes — crypto/tls"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - component: nodejs
+    on_min: "24.5.0"
+    opt_min: "22.20.0"
+    off_below: "22.0.0"
+    default_group: "X25519MLKEM768"
+    unknown_ranges:
+      - min_inclusive: "22.0.0"
+        max_inclusive: "22.19.99"
+        note: "Early Node 22.x patch releases differ; check process.versions.openssl."
+      - min_inclusive: "24.0.0"
+        max_inclusive: "24.4.99"
+        note: "Early Node 24.x patch releases differ; check process.versions.openssl."
+    note: "Node 20 bundles OpenSSL 3.0 (classical-only). Node 22.22+/24.5+ bundle OpenSSL 3.5+; distro builds link system OpenSSL."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://nodejs.org/en/about/previous-releases"
+        title: "Node.js previous releases"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: secondary
+
+  - component: python-cryptography
+    on_min: "46.0.0"
+    off_below: "46.0.0"
+    note: "cryptography wheels bundle OpenSSL (46: 3.5, 47: 4.0) for primitives; Python ssl module always follows system OpenSSL."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://cryptography.io/en/latest/changelog/"
+        title: "pyca/cryptography changelog"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - component: jdk
+    on_min: "27.0.0"
+    off_below: "22.0.0"
+    default_group: "X25519MLKEM768"
+    unknown_ranges:
+      - min_inclusive: "22.0.0"
+        max_inclusive: "26.99.99"
+        note: "JDK 24 has JEP 496/497 primitives; JDK 25 hybrid TLS backport patch gate unverified."
+    note: "JDK 27 (JEP 527) enables hybrid TLS 1.3 X25519MLKEM768; JDK <= 21 lacks hybrid TLS group."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://openjdk.org/jeps/527"
+        title: "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://openjdk.org/jeps/496"
+        title: "JEP 496: Quantum-Resistant Module-Lattice-Based Key Encapsulation Mechanism"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - component: dotnet
+    on_min: "10.0.0"
+    off_below: "10.0.0"
+    note: "Linux follows OpenSSL >= 3.5; Windows Schannel hybrid ships off and requires policy/Enable-TlsEccCurve. .NET 10 adds MLKem/MLDsa/SlhDsa."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dotnet/standard/security/"
+        title: ".NET security documentation"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - component: rustls
+    on_min: "0.23.27"
+    opt_min: "0.23.0"
+    off_below: "0.23.0"
+    default_group: "X25519MLKEM768"
+    note: "rustls >= 0.23.27 with default aws-lc-rs provider prefers X25519MLKEM768. ring provider has no ML-KEM."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.rs/rustls/latest/rustls/"
+        title: "rustls crate documentation"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - component: openssh
+    on_min: "9.0.0"
+    opt_min: "8.5.0"
+    off_below: "8.5.0"
+    default_group: "mlkem768x25519-sha256"
+    milestones:
+      - min: "9.0.0"
+        feature: "sntrup761x25519-sha512@openssh.com default"
+      - min: "9.9.0"
+        feature: "adds mlkem768x25519-sha256"
+      - min: "10.0.0"
+        feature: "prefers mlkem768x25519-sha256"
+      - min: "10.4.0"
+        feature: "experimental ssh-mldsa44-ed25519@openssh.com"
+      - min: "10.6.0"
+        feature: "un-suffixed ssh-mldsa44-ed25519"
+    note: "RFC 4253 §7.1: client first mutually supported KEX wins."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.openssh.org/pq.html"
+        title: "OpenSSH Post-Quantum Cryptography"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://www.openssh.com/txt/release-10.6"
+        title: "OpenSSH 10.6 release notes"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - component: strongswan
+    on_min: "6.0.2"
+    opt_min: "6.0.0"
+    off_below: "6.0.0"
+    default_group: "x25519-ke1_mlkem768"
+    milestones:
+      - min: "6.2.0"
+        feature: "ML-DSA and composite keys/signatures"
+    note: "Hybrid only when keN_mlkem* appears in both proposals and esp_proposals."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://github.com/strongswan/strongswan/releases/tag/6.2.0"
+        title: "strongSwan 6.2.0 release notes"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - component: x-crypto-ssh
+    on_min: "0.31.0"
+    off_below: "0.31.0"
+    default_group: "mlkem768x25519-sha256"
+    note: "Offers mlkem768x25519-sha256 first when built with Go >= 1.24."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://go.dev/doc/go1.24#cryptotls"
+        title: "Go 1.24 release notes"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - component: age
+    opt_min: "1.3.0"
+    off_below: "1.3.0"
+    unverified_on: true
+    note: "age 1.3 adds -pq mlkem768x25519 stanza; 1.4.0 default-on tag not directly opened (unverified)."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://github.com/FiloSottile/age/releases/tag/v1.4.0"
+        title: "age v1.4.0 release tag (secondary)"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: secondary
+
+  - component: gnutls
+    unverified_on: true
+    note: "GnuTLS 3.8.8/3.8.9 adds ML-KEM/ML-DSA; exact default-on priority gate unverified — return unknown."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.gnutls.org/news.html"
+        title: "GnuTLS news and releases"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: unverified
+
+  - component: wolfssl
+    unverified_on: true
+    note: "wolfSSL 5.7.4+ adds ML-KEM behind compile flags; exact default-on gate unverified — return unknown."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.wolfssl.com/docs/release-notes/"
+        title: "wolfSSL release notes"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: unverified
+
+  - component: boringssl
+    unverified_on: true
+    note: "BoringSSL is rolling/unversioned; pin exact commit before declaring on/off."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://github.com/aws/aws-lc/releases"
+        title: "AWS-LC releases"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: unverified
+
+  - component: aws-lc
+    unverified_on: true
+    note: "AWS-LC FIPS 3.0+ includes ML-KEM; exact CMVP cert scope unverified — return unknown."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://github.com/aws/aws-lc/releases"
+        title: "AWS-LC releases"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: unverified
+
+distro_openssl_map:
+  - distro: debian
+    codename: bookworm
+    release: "12"
+    openssl_series: "3.0"
+    hybrid_default: false
+    checked: "2026-12-26"
+    sources:
+      - url: "https://packages.debian.org/bookworm/openssl"
+        title: "Debian 12 (bookworm) openssl package"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - distro: debian
+    codename: trixie
+    release: "13"
+    openssl_series: "3.5"
+    hybrid_default: true
+    checked: "2026-12-26"
+    sources:
+      - url: "https://packages.debian.org/trixie/openssl"
+        title: "Debian 13 (trixie) openssl package"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - distro: ubuntu
+    codename: jammy
+    release: "22.04"
+    openssl_series: "3.0"
+    hybrid_default: false
+    checked: "2026-12-26"
+    sources:
+      - url: "https://packages.ubuntu.com/jammy/openssl"
+        title: "Ubuntu 22.04 (jammy) openssl package"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - distro: ubuntu
+    codename: noble
+    release: "24.04"
+    openssl_series: "3.0"
+    hybrid_default: false
+    checked: "2026-12-26"
+    sources:
+      - url: "https://packages.ubuntu.com/noble/openssl"
+        title: "Ubuntu 24.04 (noble) openssl package"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - distro: ubuntu
+    codename: resolute
+    release: "26.04"
+    openssl_series: "3.5"
+    hybrid_default: true
+    note: "Ubuntu 26.04 ships OpenSSL 3.5.5; verify CVE-2026-2673 backport with T2 probe if using DEFAULT."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://packages.ubuntu.com/resolute/openssl"
+        title: "Ubuntu 26.04 openssl package"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - distro: alpine
+    codename: ""
+    release: "3.22"
+    openssl_series: "3.5"
+    hybrid_default: true
+    checked: "2026-12-26"
+    sources:
+      - url: "https://pkgs.alpinelinux.org/packages?name=openssl&branch=v3.22"
+        title: "Alpine 3.22 openssl package"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - distro: alpine
+    codename: ""
+    release: "3.23"
+    openssl_series: "3.5"
+    hybrid_default: true
+    checked: "2026-12-26"
+    sources:
+      - url: "https://pkgs.alpinelinux.org/packages?name=openssl&branch=v3.23"
+        title: "Alpine 3.23 openssl package"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - distro: alpine
+    codename: ""
+    release: "3.24"
+    openssl_series: "3.5"
+    hybrid_default: true
+    checked: "2026-12-26"
+    sources:
+      - url: "https://pkgs.alpinelinux.org/packages?name=openssl&branch=v3.24"
+        title: "Alpine 3.24 openssl package"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - distro: rhel
+    codename: ""
+    release: "9.8"
+    openssl_series: "3.5"
+    hybrid_default: false
+    note: "Requires crypto policy DEFAULT:PQ in addition to OpenSSL 3.5."
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/"
+        title: "RHEL 9 documentation"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - distro: rhel
+    codename: ""
+    release: "10.1"
+    openssl_series: "3.5"
+    hybrid_default: true
+    checked: "2026-12-26"
+    sources:
+      - url: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/"
+        title: "RHEL 10 documentation"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - distro: sles
+    codename: ""
+    release: "16"
+    openssl_series: "3.5"
+    hybrid_default: true
+    checked: "2026-12-26"
+    sources:
+      - url: "https://documentation.suse.com/sles/16-GA/"
+        title: "SLES 16 documentation"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official

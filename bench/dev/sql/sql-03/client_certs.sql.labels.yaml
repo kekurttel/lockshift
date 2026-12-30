@@ -1,0 +1,27 @@
+case_id: sql-03
+file: client_certs.sql
+scope: prod
+labels:
+- id: sql-03-1
+  span:
+  - 3
+  - 3
+  family: TLS
+  params: unresolved
+  kind: schema-column
+  role: store
+  use: transport-auth
+  class: inventory
+  must: true
+- id: sql-03-2
+  span:
+  - 4
+  - 4
+  family: RSA
+  params: unresolved
+  kind: schema-column
+  role: store
+  use: token
+  class: inventory
+  must: true
+negatives: []

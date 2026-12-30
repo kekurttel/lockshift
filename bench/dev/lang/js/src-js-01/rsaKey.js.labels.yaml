@@ -1,0 +1,17 @@
+case_id: src-js-01
+file: rsaKey.js
+scope: prod
+labels:
+- id: js-01-1
+  span:
+  - 4
+  - 5
+  family: RSA
+  params:
+    bits: 2048
+  kind: key-generation
+  role: generate
+  use: unknown
+  class: quantum
+  must: true
+negatives: []

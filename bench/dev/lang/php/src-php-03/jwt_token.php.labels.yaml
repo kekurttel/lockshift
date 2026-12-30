@@ -1,0 +1,16 @@
+case_id: src-php-03
+file: jwt_token.php
+scope: prod
+labels:
+- id: php-03-1
+  span:
+  - 5
+  - 5
+  family: RSA
+  params: unresolved
+  kind: jwt
+  role: sign
+  use: token
+  class: quantum
+  must: true
+negatives: []

@@ -1,0 +1,16 @@
+case_id: dep-gomod-02
+file: go.mod
+scope: prod
+labels:
+- id: dep-gomod-02-1
+  span:
+  - 6
+  - 6
+  family: ML-KEM
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+negatives: []

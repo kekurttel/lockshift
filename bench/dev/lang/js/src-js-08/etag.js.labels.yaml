@@ -1,0 +1,9 @@
+case_id: src-js-08
+file: etag.js
+scope: prod
+labels: []
+negatives:
+- span:
+  - 4
+  - 4
+  why: MD5 used as cache ETag

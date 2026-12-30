@@ -1,0 +1,38 @@
+case_id: dep-py-01
+file: requirements.txt
+scope: prod
+labels:
+- id: dep-py-01-1
+  span:
+  - 1
+  - 1
+  family: TLS
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+- id: dep-py-01-2
+  span:
+  - 2
+  - 2
+  family: RSA
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+- id: dep-py-01-3
+  span:
+  - 4
+  - 4
+  family: ECDH
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+negatives: []

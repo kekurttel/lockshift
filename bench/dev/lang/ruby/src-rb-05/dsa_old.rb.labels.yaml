@@ -1,0 +1,17 @@
+case_id: src-rb-05
+file: dsa_old.rb
+scope: prod
+labels:
+- id: rb-05-1
+  span:
+  - 4
+  - 4
+  family: DSA
+  params:
+    bits: 1024
+  kind: key-generation
+  role: generate
+  use: unknown
+  class: weak
+  must: true
+negatives: []

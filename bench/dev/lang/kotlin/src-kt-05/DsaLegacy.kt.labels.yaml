@@ -1,0 +1,17 @@
+case_id: src-kt-05
+file: DsaLegacy.kt
+scope: prod
+labels:
+- id: kt-05-1
+  span:
+  - 7
+  - 8
+  family: DSA
+  params:
+    bits: 2048
+  kind: key-generation
+  role: generate
+  use: unknown
+  class: weak
+  must: true
+negatives: []

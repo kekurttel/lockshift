@@ -1,0 +1,9 @@
+case_id: sql-05
+file: cache_entries.sql
+scope: prod
+labels: []
+negatives:
+- span:
+  - 3
+  - 3
+  why: MD5 ETag column, not cryptographic security

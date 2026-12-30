@@ -1,0 +1,27 @@
+case_id: dep-java-01
+file: pom.xml
+scope: prod
+labels:
+- id: dep-java-01-1
+  span:
+  - 5
+  - 5
+  family: RSA
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+- id: dep-java-01-2
+  span:
+  - 10
+  - 10
+  family: RSA
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+negatives: []

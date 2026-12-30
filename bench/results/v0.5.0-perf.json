@@ -1,0 +1,46 @@
+{
+  "version": "v0.5.0",
+  "date": "2026-12-26",
+  "hardware": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "logical_cores": 12,
+    "ram_bytes": 24954105856,
+    "ram_gib": 23.24,
+    "os": "Linux 7.3.9-1-cachyos (x86_64)",
+    "go_version": "go version go1.27.5 linux/amd64"
+  },
+  "binary": {
+    "cgo_enabled": false,
+    "build_flags": "-trimpath -buildvcs=false",
+    "size_bytes": 20061117,
+    "size_mib": 19.13
+  },
+  "repo_100k": {
+    "files": 100,
+    "lines": 100000,
+    "runs": 5,
+    "runs_ms": [
+      625.21,
+      626.2,
+      658.3,
+      680.63,
+      676.34
+    ],
+    "median_ms": 658.3,
+    "median_seconds": 0.658
+  },
+  "single_file_2mib": {
+    "file": "large.py",
+    "size_bytes": 2097152,
+    "runs": 5,
+    "runs_ms": [
+      225.52,
+      240.25,
+      187.53,
+      183.87,
+      184.6
+    ],
+    "median_ms": 187.53,
+    "median_seconds": 0.188
+  }
+}

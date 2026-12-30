@@ -1,0 +1,13 @@
+case_id: src-js-09
+file: localNames.ts
+scope: prod
+labels: []
+negatives:
+- span:
+  - 1
+  - 1
+  why: local class named RSA unrelated to crypto
+- span:
+  - 8
+  - 8
+  why: disabled algorithm list

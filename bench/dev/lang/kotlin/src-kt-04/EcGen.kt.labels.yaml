@@ -1,0 +1,17 @@
+case_id: src-kt-04
+file: EcGen.kt
+scope: prod
+labels:
+- id: kt-04-1
+  span:
+  - 8
+  - 9
+  family: ECDSA
+  params:
+    curve: P-384
+  kind: key-generation
+  role: generate
+  use: unknown
+  class: quantum
+  must: true
+negatives: []

@@ -1,0 +1,84 @@
+2026/12/26 08:29:54 [notice] 23226#23226: using the "epoll" event method
+2026/12/26 08:29:54 [notice] 23226#23226: nginx/1.28.3 (Ubuntu)
+2026/12/26 08:29:54 [notice] 23226#23226: OS: Linux 6.18.44-fc-v5705
+2026/12/26 08:29:54 [notice] 23226#23226: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/12/26 08:29:54 [notice] 23227#23227: start worker processes
+2026/12/26 08:29:54 [notice] 23227#23227: start worker process 23229
+2026/12/26 08:29:56 [notice] 23227#23227: signal 15 (SIGTERM) received from 23222, exiting
+2026/12/26 08:29:56 [notice] 23229#23229: exiting
+2026/12/26 08:29:56 [notice] 23229#23229: exit
+2026/12/26 08:29:56 [notice] 23227#23227: signal 17 (SIGCHLD) received from 23229
+2026/12/26 08:29:56 [notice] 23227#23227: worker process 23229 exited with code 0
+2026/12/26 08:29:56 [notice] 23227#23227: exit
+2026/12/26 08:29:56 [notice] 23494#23494: using the "epoll" event method
+2026/12/26 08:29:56 [notice] 23494#23494: nginx/1.28.3 (Ubuntu)
+2026/12/26 08:29:56 [notice] 23494#23494: OS: Linux 6.18.44-fc-v5705
+2026/12/26 08:29:56 [notice] 23494#23494: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/12/26 08:29:56 [notice] 23495#23495: start worker processes
+2026/12/26 08:29:56 [notice] 23495#23495: start worker process 23497
+2026/12/26 08:29:58 [notice] 23495#23495: signal 15 (SIGTERM) received from 23222, exiting
+2026/12/26 08:29:58 [notice] 23497#23497: exiting
+2026/12/26 08:29:58 [notice] 23497#23497: exit
+2026/12/26 08:29:58 [notice] 23495#23495: signal 17 (SIGCHLD) received from 23497
+2026/12/26 08:29:58 [notice] 23495#23495: worker process 23497 exited with code 0
+2026/12/26 08:29:58 [notice] 23495#23495: exit
+2026/12/26 08:29:58 [notice] 23703#23703: using the "epoll" event method
+2026/12/26 08:29:58 [notice] 23703#23703: nginx/1.28.3 (Ubuntu)
+2026/12/26 08:29:58 [notice] 23703#23703: OS: Linux 6.18.44-fc-v5705
+2026/12/26 08:29:58 [notice] 23703#23703: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/12/26 08:29:58 [notice] 23704#23704: start worker processes
+2026/12/26 08:29:58 [notice] 23704#23704: start worker process 23706
+2026/12/26 08:30:00 [notice] 23704#23704: signal 15 (SIGTERM) received from 23222, exiting
+2026/12/26 08:30:00 [notice] 23706#23706: exiting
+2026/12/26 08:30:00 [notice] 23706#23706: exit
+2026/12/26 08:30:00 [notice] 23704#23704: signal 17 (SIGCHLD) received from 23706
+2026/12/26 08:30:00 [notice] 23704#23704: worker process 23706 exited with code 0
+2026/12/26 08:30:00 [notice] 23704#23704: exit
+2026/12/26 08:30:01 [notice] 24096#24096: using the "epoll" event method
+2026/12/26 08:30:01 [notice] 24096#24096: nginx/1.28.3 (Ubuntu)
+2026/12/26 08:30:01 [notice] 24096#24096: OS: Linux 6.18.44-fc-v5705
+2026/12/26 08:30:01 [notice] 24096#24096: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/12/26 08:30:01 [notice] 24102#24102: start worker processes
+2026/12/26 08:30:01 [notice] 24102#24102: start worker process 24105
+2026/12/26 08:30:03 [notice] 24102#24102: signal 15 (SIGTERM) received from 23222, exiting
+2026/12/26 08:30:03 [notice] 24105#24105: exiting
+2026/12/26 08:30:03 [notice] 24105#24105: exit
+2026/12/26 08:30:03 [notice] 24102#24102: signal 17 (SIGCHLD) received from 24105
+2026/12/26 08:30:03 [notice] 24102#24102: worker process 24105 exited with code 0
+2026/12/26 08:30:03 [notice] 24102#24102: exit
+2026/12/26 08:30:03 [notice] 24499#24499: using the "epoll" event method
+2026/12/26 08:30:03 [notice] 24499#24499: nginx/1.28.3 (Ubuntu)
+2026/12/26 08:30:03 [notice] 24499#24499: OS: Linux 6.18.44-fc-v5705
+2026/12/26 08:30:03 [notice] 24499#24499: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/12/26 08:30:03 [notice] 24500#24500: start worker processes
+2026/12/26 08:30:03 [notice] 24500#24500: start worker process 24502
+2026/12/26 08:30:05 [notice] 24500#24500: signal 15 (SIGTERM) received from 23222, exiting
+2026/12/26 08:30:05 [notice] 24502#24502: exiting
+2026/12/26 08:30:05 [notice] 24502#24502: exit
+2026/12/26 08:30:05 [notice] 24500#24500: signal 17 (SIGCHLD) received from 24502
+2026/12/26 08:30:05 [notice] 24500#24500: worker process 24502 exited with code 0
+2026/12/26 08:30:05 [notice] 24500#24500: exit
+2026/12/26 08:30:05 [notice] 24822#24822: using the "epoll" event method
+2026/12/26 08:30:05 [notice] 24822#24822: nginx/1.28.3 (Ubuntu)
+2026/12/26 08:30:05 [notice] 24822#24822: OS: Linux 6.18.44-fc-v5705
+2026/12/26 08:30:05 [notice] 24822#24822: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/12/26 08:30:05 [notice] 24823#24823: start worker processes
+2026/12/26 08:30:05 [notice] 24823#24823: start worker process 24825
+2026/12/26 08:30:07 [notice] 24823#24823: signal 15 (SIGTERM) received from 23222, exiting
+2026/12/26 08:30:07 [notice] 24825#24825: exiting
+2026/12/26 08:30:07 [notice] 24825#24825: exit
+2026/12/26 08:30:07 [notice] 24823#24823: signal 17 (SIGCHLD) received from 24825
+2026/12/26 08:30:07 [notice] 24823#24823: worker process 24825 exited with code 0
+2026/12/26 08:30:07 [notice] 24823#24823: exit
+2026/12/26 08:30:08 [notice] 25088#25088: using the "epoll" event method
+2026/12/26 08:30:08 [notice] 25088#25088: nginx/1.28.3 (Ubuntu)
+2026/12/26 08:30:08 [notice] 25088#25088: OS: Linux 6.18.44-fc-v5705
+2026/12/26 08:30:08 [notice] 25088#25088: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/12/26 08:30:08 [notice] 25094#25094: start worker processes
+2026/12/26 08:30:08 [notice] 25094#25094: start worker process 25095
+2026/12/26 08:30:10 [notice] 25094#25094: signal 15 (SIGTERM) received from 23222, exiting
+2026/12/26 08:30:10 [notice] 25095#25095: exiting
+2026/12/26 08:30:10 [notice] 25095#25095: exit
+2026/12/26 08:30:10 [notice] 25094#25094: signal 17 (SIGCHLD) received from 25095
+2026/12/26 08:30:10 [notice] 25094#25094: worker process 25095 exited with code 0
+2026/12/26 08:30:10 [notice] 25094#25094: exit

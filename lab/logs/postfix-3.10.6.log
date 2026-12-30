@@ -1,0 +1,46 @@
+Dec 26 08:34:55 vm postfix/master[14132]: daemon started -- version 3.10.6, configuration /lab/pf
+Dec 26 08:34:56 vm postfix/smtpd[14150]: warning: dict_nis_init: NIS domain name not set - NIS lookups disabled
+Dec 26 08:34:56 vm postfix/smtpd[14150]: connect from localhost[127.0.0.1]
+Dec 26 08:34:56 vm postfix/smtpd[14150]: Anonymous TLS connection established from localhost[127.0.0.1]: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+Dec 26 08:34:56 vm postfix/smtpd[14150]: NOQUEUE: lost connection after STARTTLS from localhost[127.0.0.1]
+Dec 26 08:34:56 vm postfix/smtpd[14150]: disconnect from localhost[127.0.0.1] ehlo=1 starttls=1 commands=2
+Dec 26 08:34:56 vm postfix/smtpd[14150]: connect from localhost[127.0.0.1]
+Dec 26 08:34:56 vm postfix/smtpd[14150]: SSL_accept error from localhost[127.0.0.1]: -1
+Dec 26 08:34:56 vm postfix/smtpd[14150]: warning: TLS library problem: error:0A000065:SSL routines::no suitable key share:../ssl/statem/extensions.c:1408:
+Dec 26 08:34:56 vm postfix/smtpd[14150]: NOQUEUE: lost connection after STARTTLS from localhost[127.0.0.1]
+Dec 26 08:34:56 vm postfix/smtpd[14150]: disconnect from localhost[127.0.0.1] ehlo=1 starttls=0/1 commands=1/2
+Dec 26 08:34:56 vm postfix/smtpd[14150]: connect from localhost[127.0.0.1]
+Dec 26 08:34:56 vm postfix/smtpd[14150]: Anonymous TLS connection established from localhost[127.0.0.1]: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+Dec 26 08:34:56 vm postfix/smtpd[14150]: NOQUEUE: lost connection after STARTTLS from localhost[127.0.0.1]
+Dec 26 08:34:56 vm postfix/smtpd[14150]: disconnect from localhost[127.0.0.1] ehlo=1 starttls=1 commands=2
+Dec 26 08:34:56 vm postfix/postfix-script[14171]: stopping the Postfix mail system
+Dec 26 08:35:00 vm postfix/master[14278]: daemon started -- version 3.10.6, configuration /lab/pf
+Dec 26 08:35:01 vm postfix/smtpd[14288]: warning: dict_nis_init: NIS domain name not set - NIS lookups disabled
+Dec 26 08:35:01 vm postfix/smtpd[14288]: connect from localhost[127.0.0.1]
+Dec 26 08:35:01 vm postfix/smtpd[14288]: Anonymous TLS connection established from localhost[127.0.0.1]: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange X25519MLKEM768 server-signature ECDSA (secp384r1) server-digest SHA384
+Dec 26 08:35:01 vm postfix/smtpd[14288]: NOQUEUE: lost connection after STARTTLS from localhost[127.0.0.1]
+Dec 26 08:35:01 vm postfix/smtpd[14288]: disconnect from localhost[127.0.0.1] ehlo=1 starttls=1 commands=2
+Dec 26 08:35:01 vm postfix/smtpd[14288]: connect from localhost[127.0.0.1]
+Dec 26 08:35:01 vm postfix/smtpd[14288]: Anonymous TLS connection established from localhost[127.0.0.1]: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange X25519MLKEM768 server-signature ECDSA (secp384r1) server-digest SHA384
+Dec 26 08:35:01 vm postfix/smtpd[14288]: NOQUEUE: lost connection after STARTTLS from localhost[127.0.0.1]
+Dec 26 08:35:01 vm postfix/smtpd[14288]: disconnect from localhost[127.0.0.1] ehlo=1 starttls=1 commands=2
+Dec 26 08:35:01 vm postfix/smtpd[14288]: connect from localhost[127.0.0.1]
+Dec 26 08:35:01 vm postfix/smtpd[14288]: Anonymous TLS connection established from localhost[127.0.0.1]: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+Dec 26 08:35:01 vm postfix/smtpd[14288]: NOQUEUE: lost connection after STARTTLS from localhost[127.0.0.1]
+Dec 26 08:35:01 vm postfix/smtpd[14288]: disconnect from localhost[127.0.0.1] ehlo=1 starttls=1 commands=2
+Dec 26 08:35:01 vm postfix/postfix-script[14309]: stopping the Postfix mail system
+Dec 26 08:35:04 vm postfix/master[14416]: daemon started -- version 3.10.6, configuration /lab/pf
+Dec 26 08:35:05 vm postfix/smtpd[14426]: warning: dict_nis_init: NIS domain name not set - NIS lookups disabled
+Dec 26 08:35:05 vm postfix/smtpd[14426]: connect from localhost[127.0.0.1]
+Dec 26 08:35:05 vm postfix/smtpd[14426]: Anonymous TLS connection established from localhost[127.0.0.1]: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange X25519MLKEM768 server-signature ECDSA (secp384r1) server-digest SHA384
+Dec 26 08:35:05 vm postfix/smtpd[14426]: NOQUEUE: lost connection after STARTTLS from localhost[127.0.0.1]
+Dec 26 08:35:05 vm postfix/smtpd[14426]: disconnect from localhost[127.0.0.1] ehlo=1 starttls=1 commands=2
+Dec 26 08:35:05 vm postfix/smtpd[14426]: connect from localhost[127.0.0.1]
+Dec 26 08:35:05 vm postfix/smtpd[14426]: Anonymous TLS connection established from localhost[127.0.0.1]: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange X25519MLKEM768 server-signature ECDSA (secp384r1) server-digest SHA384
+Dec 26 08:35:05 vm postfix/smtpd[14426]: NOQUEUE: lost connection after STARTTLS from localhost[127.0.0.1]
+Dec 26 08:35:05 vm postfix/smtpd[14426]: disconnect from localhost[127.0.0.1] ehlo=1 starttls=1 commands=2
+Dec 26 08:35:05 vm postfix/smtpd[14426]: connect from localhost[127.0.0.1]
+Dec 26 08:35:05 vm postfix/smtpd[14426]: Anonymous TLS connection established from localhost[127.0.0.1]: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+Dec 26 08:35:05 vm postfix/smtpd[14426]: NOQUEUE: lost connection after STARTTLS from localhost[127.0.0.1]
+Dec 26 08:35:05 vm postfix/smtpd[14426]: disconnect from localhost[127.0.0.1] ehlo=1 starttls=1 commands=2
+Dec 26 08:35:05 vm postfix/postfix-script[14447]: stopping the Postfix mail system

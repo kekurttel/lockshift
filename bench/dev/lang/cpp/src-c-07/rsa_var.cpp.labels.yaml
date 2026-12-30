@@ -1,0 +1,16 @@
+case_id: src-c-07
+file: rsa_var.cpp
+scope: prod
+labels:
+- id: c-07-1
+  span:
+  - 5
+  - 5
+  family: RSA
+  params: unresolved
+  kind: key-generation
+  role: generate
+  use: unknown
+  class: quantum
+  must: true
+negatives: []

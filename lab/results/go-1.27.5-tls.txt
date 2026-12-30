@@ -1,0 +1,44 @@
+# Go 1.27.5 crypto/tls Hybrid, Compat, ML-DSA Cert Chain & Handshake Benchmark
+# Date: 2026-12-26T11:59:16Z
+# go version go1.27.5 linux/amd64
+# Host: Linux lab-host 7.3.9-1-cachyos #1 SMP PREEMPT_DYNAMIC Wed, 16 Dec 2026 13:00:43 +0000 x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU(s):                                  12
+On-line CPU(s) list:                     0-11
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450HX
+
+=== RUN   TestGoTLSMatrix
+    main_test.go:112: P-384 cert sizes: leafDER=446 caDER=416 totalChainDER=862 pkcs8DER=185
+=== CurvePreferences & Hybrid Matrix (P-384 cert) ===
+default / default                            curve=X25519MLKEM768         hrr=false ver=0x0304 cliErr=<nil> srvErr=<nil>
+srv pinned X25519,P256 / default cli         curve=X25519                 hrr=true  ver=0x0304 cliErr=<nil> srvErr=<nil>
+srv hybrid+classic / default cli             curve=X25519MLKEM768         hrr=false ver=0x0304 cliErr=<nil> srvErr=<nil>
+srv hybrid+classic / classic cli             curve=X25519                 hrr=false ver=0x0304 cliErr=<nil> srvErr=<nil>
+srv hybrid-only / classic cli                curve=CurveID(0)             hrr=false ver=0x0000 cliErr=remote error: tls: handshake failure srvErr=tls: no key exchanges supported by both client and server
+srv default / classic cli                    curve=X25519                 hrr=false ver=0x0304 cliErr=<nil> srvErr=<nil>
+srv default / tls12 cli                      curve=CurveP384              hrr=false ver=0x0303 cliErr=<nil> srvErr=<nil>
+srv MLKEM1024 / cli MLKEM1024                curve=MLKEM1024              hrr=false ver=0x0304 cliErr=<nil> srvErr=<nil>
+srv SecP384r1MLKEM1024 / default cli         curve=SecP384r1MLKEM1024     hrr=true  ver=0x0304 cliErr=<nil> srvErr=<nil>
+srv SecP384r1MLKEM1024 / same cli            curve=SecP384r1MLKEM1024     hrr=false ver=0x0304 cliErr=<nil> srvErr=<nil>
+srv SecP256r1MLKEM768 / default cli          curve=SecP256r1MLKEM768      hrr=true  ver=0x0304 cliErr=<nil> srvErr=<nil>
+srv X25519MLKEM768 / cli P256MLKEM768        curve=CurveID(0)             hrr=false ver=0x0000 cliErr=remote error: tls: handshake failure srvErr=tls: no key exchanges supported by both client and server
+
+=== HANDOVER §6.8: ML-DSA Certificate Chains in Go 1.27.5 crypto/tls ===
+    main_test.go:148: ML-DSA-44 cert sizes: leafDER=3986 caDER=3959 totalChainDER=7945 pkcs8DER=54
+ML-DSA-44 cert / default cli                 curve=X25519MLKEM768         hrr=false ver=0x0304 cliErr=<nil> srvErr=<nil>
+    main_test.go:148: ML-DSA-65 cert sizes: leafDER=5515 caDER=5488 totalChainDER=11003 pkcs8DER=54
+ML-DSA-65 cert / default cli                 curve=X25519MLKEM768         hrr=false ver=0x0304 cliErr=<nil> srvErr=<nil>
+    main_test.go:148: ML-DSA-87 cert sizes: leafDER=7473 caDER=7446 totalChainDER=14919 pkcs8DER=54
+ML-DSA-87 cert / default cli                 curve=X25519MLKEM768         hrr=false ver=0x0304 cliErr=<nil> srvErr=<nil>
+    main_test.go:154: P384CA-MLDSA65leaf cert sizes: leafDER=2313 caDER=441 totalChainDER=2754 pkcs8DER=54
+P384 CA + ML-DSA-65 leaf / default cli       curve=X25519MLKEM768         hrr=false ver=0x0304 cliErr=<nil> srvErr=<nil>
+--- PASS: TestGoTLSMatrix (0.12s)
+PASS
+ok  	gotlstest	0.123s
+
+=== go.mod 'go 1.23' compatibility test (compiled with Go 1.27.5) ===
+# gotls123
+# [gotls123]
+./main_test.go:44:84: tls.ConnectionState.CurveID requires go1.25 or later (module is go1.23)
+./main_test.go:44:96: tls.ConnectionState.HelloRetryRequest requires go1.26 or later (module is go1.23)
+FAIL	gotls123 [build failed]

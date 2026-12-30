@@ -1,0 +1,13 @@
+case_id: src-c-10
+file: comment_only.c
+scope: test
+labels: []
+negatives:
+- span:
+  - 1
+  - 1
+  why: crypto names in comment
+- span:
+  - 2
+  - 2
+  why: OpenSSL disabled cipher string

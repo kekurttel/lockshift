@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1424'/%3E%3Cpath d='M11 13v-2.5a5 5 0 0 1 10 0V13' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3Crect x='7' y='13' width='16' height='5.4' rx='1.6' fill='%23fff'/%3E%3Crect x='10' y='19.6' width='16' height='5.4' rx='1.6' fill='%2314b8a6'/%3E%3C/svg%3E">
+  <title>Lockshift</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" id="skip-link">Skip to main content</a>
+
+  <div class="frame">
+    <aside class="rail" id="rail">
+      <a class="brand" href="#overview" id="brand" aria-label="Lockshift">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="bm-shackle" d="M10.5 14v-3.5a5.5 5.5 0 0 1 11 0V14"/>
+          <rect class="bm-top" x="6" y="14" width="17" height="6" rx="1.8"/>
+          <rect class="bm-low" x="9" y="21.5" width="17" height="6" rx="1.8"/>
+        </svg>
+        <span class="brand-name">Lockshift</span>
+      </a>
+      <nav id="side-nav"><ul class="nav-list" id="nav-list"></ul></nav>
+      <div class="rail-foot">
+        <button type="button" class="rail-link" id="btn-open-onboarding"></button>
+        <div class="rail-ws">
+          <span class="rail-ws-name" id="ws-name"></span>
+          <span class="rail-ws-path" id="ws-path"></span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <header class="topbar">
+        <span class="top-brand" aria-hidden="true">Lockshift</span>
+        <span class="facts" id="facts"></span>
+        <div class="top-tools">
+          <div class="segmented" role="group" id="lang-switch">
+            <button type="button" class="seg-btn" id="btn-lang-en" aria-pressed="true" lang="en" title="English">EN</button>
+            <button type="button" class="seg-btn" id="btn-lang-tr" aria-pressed="false" lang="tr" title="Türkçe">TR</button>
+          </div>
+          <button type="button" class="tool-btn" id="btn-theme">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7"/><path class="half" d="M10 3a7 7 0 0 1 0 14z"/></svg>
+          </button>
+          <button type="button" class="tool-btn" id="btn-help"><span aria-hidden="true">?</span></button>
+        </div>
+      </header>
+      <div class="banner-stack" id="banner-stack"></div>
+      <main id="main-content" class="main" tabindex="-1">
+        <div id="view-root"></div>
+      </main>
+      <footer class="foot" id="app-footer"></footer>
+    </div>
+  </div>
+
+  <nav class="tabbar" id="tabbar"></nav>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button type="button" class="tool-btn" id="modal-close"><span aria-hidden="true">×</span></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="/assets/i18n.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

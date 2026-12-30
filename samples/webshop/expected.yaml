@@ -1,0 +1,85 @@
+# DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY
+# Expected planted items for samples/webshop (spec/14-test-plan.md §7.1).
+sample: webshop
+path: solo
+banner: "DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY"
+items:
+  - id: W1
+    file: Dockerfile
+    rule: DOCKER-BASE
+    before: "off-version (debian:12 / bookworm ships OpenSSL 3.0)"
+    after: "debian:13 / trixie (OpenSSL 3.5+) enables hybrid default"
+  - id: W1b
+    file: nginx/nginx.conf
+    rule: X-BASE-CONFIG
+    before: "depends on base OpenSSL (off-version on bookworm)"
+    after: "hybrid-preferred when OpenSSL >= 3.5"
+  - id: W2
+    file: nginx/conf.d/legacy.conf
+    rule: CFG-NGINX-GROUPS-OFF
+    recipe: nginx-tls-hybrid
+    before: "classical-only (ssl_ecdh_curve X25519:prime256v1)"
+    after: "hybrid-preferred (X25519MLKEM768 / X25519:P-256)"
+  - id: W3
+    file: api/go.mod
+    rule: GO-TLS-GODEBUG
+    recipe: go-tls-hybrid
+    before: "go 1.23 disables X25519MLKEM768 even on Go 1.27.5"
+    after: "go 1.24+ enables X25519MLKEM768 (IANA 4588)"
+  - id: W3b
+    file: api/main.go
+    rule: GO-TLS-MAX12
+    recipe: go-tls-hybrid
+    before: "MaxVersion: tls.VersionTLS12"
+    after: "TLS 1.3 allowed (MaxVersion cap removed)"
+  - id: W4
+    file: front/server.js
+    rule: JS-TLS-GROUPS-OFF
+    recipe: node-tls-pqc
+    before: "classical-only (ecdhCurve: 'X25519')"
+    after: "hybrid-preferred (tiered '/')"
+  - id: W5
+    file: worker/wrap.py
+    rule: PY-RSA-ENC
+    expected_use: data-encryption
+    before: "RSA-OAEP DEK wrap (U5)"
+    after: "guidance / hybrid envelope re-wrap"
+  - id: W6
+    file: db/schema.sql
+    rule: SQL-WRAPPED
+    recipe: sql-column-widen
+    before: "BINARY(256) (too small for ML-KEM-768 1,088 B ciphertext)"
+    after: "VARBINARY(4096)"
+  - id: W7
+    file: api/main.go
+    rule: GO-JWT-TOK
+    before: "RS256 cookie JWT (guidance only; ML-DSA-65 ~4.4 KB > 4,096 B cookie)"
+    after: "unchanged — advice only"
+  - id: W7b
+    file: front/server.js
+    rule: JS-JWT-TOK
+    before: "RS256 cookie JWT (guidance only)"
+    after: "unchanged — advice only"
+  - id: W8
+    file: ops/sshd_config
+    rule: CFG-SSHD-GROUPS-OFF
+    recipe: ssh-kex-hybrid
+    before: "KexAlgorithms curve25519-sha256"
+    after: "KexAlgorithms ^mlkem768x25519-sha256,curve25519-sha256,ecdh-sha256-nistp256"
+  - id: W10
+    file: db/postgresql.conf
+    rule: CFG-PG-GROUPS-DEFAULT-OFF
+    recipe: postgres-tls-hybrid
+    before: "ssl = on without ssl_groups (defaults to classical)"
+    after: "ssl_groups = 'X25519MLKEM768 / X25519:prime256v1'"
+  - id: W11
+    file: worker/wrap.py
+    rule: none
+    before: "MD5 ETag (usedforsecurity=False) and prose in docs/notes.md"
+    after: "0 findings"
+  - id: W12
+    file: api/main.go
+    rule: GO-ECDH-KEX
+    expected_use: unknown
+    before: "mix() helper without caller stays use=unknown"
+    after: "ranked once answered in workspace.yaml"

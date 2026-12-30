@@ -1,0 +1,14 @@
+2026-12-26 08:33:52.570 UTC [13298] LOG:  starting PostgreSQL 19.0 (Ubuntu 19.0-2) on x86_64-pc-linux-gnu, compiled by x86_64-linux-gnu-gcc (Ubuntu 16.2.0-6ubuntu1) 16.2.0, 64-bit
+2026-12-26 08:33:52.570 UTC [13298] LOG:  listening on IPv4 address "127.0.0.1", port 18432
+2026-12-26 08:33:52.571 UTC [13298] LOG:  listening on Unix socket "/lab/pgs/.s.PGSQL.18432"
+2026-12-26 08:33:52.573 UTC [13303] LOG:  database system was shut down at 2026-12-26 08:33:52 UTC
+2026-12-26 08:33:52.575 UTC [13298] LOG:  database system is ready to accept connections
+2026-12-26 08:33:52.785 UTC [13333] LOG:  could not accept SSL connection: no suitable key share
+2026-12-26 08:33:52.820 UTC [13298] LOG:  received SIGHUP, reloading configuration files
+2026-12-26 08:33:52.821 UTC [13298] LOG:  parameter "ssl_groups" changed to "X25519MLKEM768:X25519:prime256v1"
+2026-12-26 08:34:51.098 UTC [13298] LOG:  received smart shutdown request
+2026-12-26 08:34:51.100 UTC [13298] LOG:  background worker "logical replication launcher" (PID 13306) exited with exit code 1
+2026-12-26 08:34:51.101 UTC [13301] LOG:  shutting down
+2026-12-26 08:34:51.101 UTC [13301] LOG:  checkpoint starting: shutdown fast
+2026-12-26 08:34:51.106 UTC [13301] LOG:  checkpoint complete: shutdown fast: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.005 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/01763950, redo lsn=0/01763950
+2026-12-26 08:34:51.111 UTC [13298] LOG:  database system is shut down

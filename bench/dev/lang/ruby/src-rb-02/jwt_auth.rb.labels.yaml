@@ -1,0 +1,16 @@
+case_id: src-rb-02
+file: jwt_auth.rb
+scope: prod
+labels:
+- id: rb-02-1
+  span:
+  - 4
+  - 4
+  family: RSA
+  params: unresolved
+  kind: jwt
+  role: sign
+  use: token
+  class: quantum
+  must: true
+negatives: []

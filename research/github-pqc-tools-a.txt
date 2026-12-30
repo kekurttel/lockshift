@@ -1,0 +1,51 @@
+## post-quantum migration
+242	XiantingWu/PQCensus	2026-09>2026-09	Apache-2.0	Evidence-grounded cryptographic inventory and post-quantum migration planning for software repositories. Local static analysis, zero mandatory runtime
+79	Nextron-Labs/KEMtrail	2026-12>2026-12	Apache-2.0	Rust scanner for post-quantum cryptography readiness. Assesses network services, detects classical cryptography dependencies, and provides migration g
+62	dstebila/rlwekex	2014-10>2016-09	Unlicense	DEPRECATED  – See NOTICE below about migration to new repository – Post-quantum key exchange from the ring learning with errors problem
+50	PelagionRobotics/pelagion-quantum-handshake	2026-12>2026-12	MIT	Post-Quantum-TLS: Verify your migration to hybrid post-quantum TLS (X25519MLKEM768): scan source, test your own client in pytest, probe endpoints, det
+38	sujalmallick/pqc-migration-skill	2026-12>2026-12	MIT	Post-quantum cryptography (PQC) audit & migration Agent Skill: scans RSA, ECDSA, ECDH, DH, and Ed25519, probes TLS 1.3 X25519MLKEM768, and builds NIST
+37	Scottcjn/rustchain-rips	2026-04>2026-10	MIT	RustChain Improvement Proposals. RIP-300: Post-Quantum Signature Migration (Ed25519 → ML-DSA-44).
+28	anshug/pqc-migration-kit	2026-12>2026-12	CC-BY-4.0	Free, open source post-quantum cryptography (PQC) migration templates: CBOM, crypto discovery, quantum risk assessment, vendor questions, policy, proj
+21	Savaid-Khan-Official/Quantum-Migration-Toolkit	2026-03>2026-12	-	Open-source post-quantum cryptography migration tool —  scan 9+ languages for vulnerable RSA/ECC, auto-remediate with AI
+18	NicolasDorier/bitcoin-ecc	2026-12>2026-12	-	Terminology, proposals, and primary sources for Bitcoin cryptography and post-quantum migration
+15	cloudflare/crypto-discovery-prompts	2026-09>2026-09	Apache-2.0	Prompts for AI-assisted discovery of cryptography in source code and post-quantum migration analysis
+14	buyobuyo404/PQCrypto	2022-03>2026-12	-	PQCrypto is a go post quantum cryptography (PQC) algorithms lib for studying the pqc migration and application adaptation.
+13	Arpan0995/pqc-migration-readiness	2026-07>2026-12	Apache-2.0	Static auditor estimating post-quantum (PQC) migration effort for Java codebases: detects quantum-vulnerable JCA usage and structural fragility, with 
+12	GenericCPU/case-against-premature-pqc	2026-12>2026-12	NOASSERTION	Technical paper: Why premature post-quantum migration makes systems less secure today
+11	g1mn/pqproof	2026-11>2026-12	MIT	Finds the classical public-key crypto left in your code (a CBOM, offline, code never run) and checks that a post-quantum migration is finished, with e
+11	xuxu298/PQCAnalyzer	2026-04>2026-12	MIT	Scan your infrastructure for quantum-vulnerable cryptography. Get a migration roadmap. Maps findings to NIST FIPS 203/204.
+9	script3r/cipherscope	2025-09>2026-12	MIT	CipherScope rapidly scans codebases to inventory cryptographic assets, identifying quantum-vulnerable algorithms (RSA, ECDSA) and quantum-safe primiti
+6	usnistgov/nccoe-migration-post-quantum-cryptography	2025-07>2026-12	NOASSERTION	NCCoE Migration to Post-Quantum Cryptography 
+6	5h4d0wn1k/f5-pq-scanner	2026-09>2026-09	MIT	Post-quantum readiness scanner - identifies legacy crypto needing migration to PQC algorithms.
+6	oleg-vdv/proofbyte	2026-07>2026-12	MIT	Machine-verifiable compliance evidence: cryptographic inventory (CBOM) for post-quantum migration and tamper-evident AI-agent action logs
+6	shlok926/Lattix-Q	2026-06>2026-12	MIT	An enterprise-grade Post-Quantum Cryptography (PQC) Migration & Risk Management Platform. Features quantum attack simulations, AST-based PQC code scan
+## cryptographic inventory CBOM
+279	sbom-tool/sbom-tools	2026-02>2026-12	MIT	Semantic SBOM/CBOM/AI-BOM diff, quality scoring, and compliance validation for CycloneDX/SPDX — component, license, and vulnerability change analysis,
+14	TorvonHQ/torvon	2026-12>2026-12	Apache-2.0	Cryptographic inventory scanner. CycloneDX CBOM, post-quantum risk findings, audit-grade coverage reporting.
+7	mvdmanish4/pq-inventory	2026-12>2026-12	Apache-2.0	Open-source, self-hosted cryptography inventory. Finds every use of RSA and elliptic-curve cryptography, shows what must change for post-quantum, and 
+6	oleg-vdv/proofbyte	2026-07>2026-12	MIT	Machine-verifiable compliance evidence: cryptographic inventory (CBOM) for post-quantum migration and tamper-evident AI-agent action logs
+5	Postquant-Labs/cipher-census-workbench	2026-12>2026-12	NOASSERTION	A public test environment for post-quantum cryptographic inventory: real software for three fictional clients, planted problems, and a self-check for 
+3	StanimirTenev/qrp-mcp	2026-08>2026-12	Apache-2.0	Find quantum-vulnerable cryptography (RSA, ECDSA, DH) in your code, offline. A local cryptographic inventory for developers and AI agents: a CycloneDX
+3	ranajahanzaib/post-quantum-readiness-scanner	2026-12>2026-12	MIT	Evidence-based post-quantum cryptographic inventory and migration planning for Go repositories and TLS 1.3 endpoints.
+3	Cybergod11/pqc-crypto-inventory	2026-06>2026-07	-	Current project for West Point ENVOY Internship Summer 2026. Begun as a PQC Cryptographic Inventory Dashboard, now it has shifted to a Military-focuse
+3	leifdavisson/cipher-sentinel	2026-12>2026-12	AGPL-3.0	Provable-safe, Kani-verified cryptographic & post-quantum (ML-KEM / FIPS 203) cipher inventory scanner in Rust (AGPL-3.0-only)
+3	FlavioImbertDomingos/keycensus	2026-09>2026-12	Apache-2.0	Open-source, read-only cryptographic inventory and CycloneDX CBOM. Finds keys, certificates and crypto in HSMs, Vault, AWS/Azure/GCP KMS, Kubernetes, 
+2	CoupDeVent/cbom-scan	2026-06>2026-06	Apache-2.0	CBOM scanner to inventory cryptographic assets and assess quantum resilience
+2	rohancode77/Q-Vault-CBOM	2026-12>2026-12	-	Q-Vault CBOM is a quantum-ready cryptographic inventory and risk assessment platform that helps organizations discover cryptographic assets, assess qu
+2	polycratia/cbomscope	2026-09>2026-12	MIT	Inventory the cryptography a codebase actually uses, so a post-quantum migration starts from facts rather than guesses.
+2	kashyaplol/Q-BITS-ECDAT	2026-09>2026-10	-	ECDAT – Enterprise Cryptographic Discovery and Analysis Tool for cryptographic inventory, CBOM generation, quantum-risk assessment and PQC migration p
+## quantum vulnerable cryptography scanner
+23	web3wizzz/qanary	2026-12>2026-12	Apache-2.0	Scanner that finds quantum-vulnerable cryptography in Go and Solidity code. Work in progress.
+6	Abbas-coding/quantumpatch	2026-12>2026-12	NOASSERTION	Find and fix quantum-vulnerable cryptography. Scanner, CBOM, SARIF, auto-fix PRs, MCP server.
+6	mbennett-labs/crypto-scanner	2026-01>2026-02	MIT	CLI tool to scan codebases for quantum-vulnerable cryptography
+5	csnp/cryptodeps	2025-12>2026-12	Apache-2.0	Cryptographic Dependency Scanner - Identify quantum-vulnerable cryptographic algorithms in your software dependencies. Part of the QRAMM Toolkit.
+5	jimbo111/open-quantum-secure	2026-04>2026-12	MIT	Post-quantum cryptography scanner: detects quantum-vulnerable algorithms across 14+ languages with CycloneDX 1.7 CBOM output and CNSA 2.0 compliance c
+4	PQCWorld/pqaudit	2026-03>2026-12	MIT	Scan codebases for quantum-vulnerable cryptography. Detect RSA, ECDSA, Ed25519, ECDH before Q-Day. CycloneDX CBOM + SARIF output.
+3	chanukyachintada06/psb-quantum-security-scanner	2026-02>2026-04	-	The Quantum-Proof Systems Scanner is a full-stack web application that performs real TLS cryptographic vulnerability assessment on public-facing banki
+3	sachhg/pqc-scan	2026-07>2026-12	MIT	Developer-native scanner for quantum-vulnerable cryptography. Runs as a GitHub Action, produces inline PR annotations.
+2	pqswitch/scanner	2025-07>2025-08	MIT	A comprehensive post-quantum cryptography vulnerability scanner designed to identify and assess cryptographic implementations that may be vulnerable t
+2	shorstophq/shorstop	2026-11>2026-12	Apache-2.0	Post-quantum cryptography scanner: finds RSA, ECC, DH and other quantum-vulnerable or broken crypto in code, certificates, configs and    dependencies
+1	michaelwinczuk/post-quantum-scanner	2026-02>2026-03	-	Rust CLI that scans codebases for quantum-vulnerable cryptography and recommends NIST PQC replacements
+1	Hacker21-punk/pqscan	2026-03>2026-08	Apache-2.0	Post-Quantum Cryptography vulnerability scanner — find encryption that quantum computers will break
+1	qpher/pqc-check	2026-03>2026-06	MIT	Scan your codebase for quantum-vulnerable cryptography
+1	namannavneet25/QuantumSentry	2026-03>2026-03	-	Post-Quantum Cryptography (PQC) Readiness Scanner  Scan any HTTPS endpoint for quantum vulnerability. Generates audit-ready CBOM

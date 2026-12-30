@@ -1,0 +1,17 @@
+case_id: src-rs-03
+file: p256_ecdsa.rs
+scope: prod
+labels:
+- id: rs-03-1
+  span:
+  - 5
+  - 5
+  family: ECDSA
+  params:
+    curve: P-256
+  kind: key-generation
+  role: generate
+  use: document-signing
+  class: quantum
+  must: true
+negatives: []

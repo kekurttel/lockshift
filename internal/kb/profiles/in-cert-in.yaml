@@ -1,0 +1,28 @@
+id: in-cert-in
+name: "India CERT-In CIAD-2026-0063"
+jurisdiction: "IN"
+binding: false
+binding_status: advisory
+requires_paired_planning_profile: false
+planning_year_kex: 2030
+planning_year_sig: 2035
+planning_year_high_risk: 2030
+hybrid_stance: preferred
+default_tls_group: X25519MLKEM768
+alt_long_lived_tls_group: SecP384r1MLKEM1024
+pqc_sig_default: ML-DSA-87
+symmetric_floor_bits: 256
+hash_floor_bits: 384
+allow_slh_dsa: true
+allow_kpqc: false
+classical_stopgap: P-384
+related_laws: []
+freshness_warn_after_days: 45
+checked: "2026-12-26"
+sources:
+  - url: "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063"
+    title: "CERT-In Advisory CIAD-2026-0063 (2026-12-04)"
+    source_kind: agency
+    checked: "2026-12-26"
+    confidence: official
+notes: "Recommends X25519MLKEM768, ML-KEM-1024, ML-DSA-87 or LMS/XMSS for firmware, AES-256, SHA-384/512, and P-256 CA chain audit."

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330">
+  <rect width="1000" height="330" rx="14" fill="#0b1220"/>
+  <rect x="1" y="1" width="998" height="328" rx="13" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="30" y="38" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Speed in Plain English — Measured on One Laptop (i5-12450HX)</text>
+  <text x="970" y="38" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10.5">v0.5.0-perf.json · go-1.27.5-tls-bench.txt · openssl-4.1.1-speed.txt</text>
+
+  <!-- 4 Big Plain Cards -->
+  <rect x="30" y="56" width="223" height="104" rx="10" fill="#0f172a" stroke="#14b8a6" stroke-width="1.4"/>
+  <text x="48" y="88" fill="#5eead4" font-family="ui-monospace, monospace" font-size="28" font-weight="700">0.66 s</text>
+  <text x="48" y="112" fill="#f1f5f9" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700">100,000 lines scanned</text>
+  <text x="48" y="132" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10.5">10 languages · budget was 5 s</text>
+  <text x="48" y="147" fill="#14b8a6" font-family="ui-monospace, monospace" font-size="10">7.6x faster than budget</text>
+
+  <rect x="269" y="56" width="223" height="104" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="287" y="88" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="28" font-weight="700">0.19 s</text>
+  <text x="287" y="112" fill="#f1f5f9" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700">2 MB single file</text>
+  <text x="287" y="132" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10.5">median of 5 runs · budget 2 s</text>
+  <text x="287" y="147" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">large.py (2,097,152 B)</text>
+
+  <rect x="508" y="56" width="223" height="104" rx="10" fill="#0f172a" stroke="#14b8a6" stroke-width="1.4"/>
+  <text x="526" y="88" fill="#5eead4" font-family="ui-monospace, monospace" font-size="28" font-weight="700">+0.5 ms</text>
+  <text x="526" y="112" fill="#f1f5f9" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700">Hybrid TLS handshake</text>
+  <text x="526" y="132" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10.5">P-384: 2.66 ms → 3.18 ms</text>
+  <text x="526" y="147" fill="#14b8a6" font-family="ui-monospace, monospace" font-size="10">RSA-2048: +0.43 ms only</text>
+
+  <rect x="747" y="56" width="223" height="104" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="765" y="88" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="28" font-weight="700">20 MiB</text>
+  <text x="765" y="112" fill="#f1f5f9" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700">One static binary</text>
+  <text x="765" y="132" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="10.5">no Docker, no cloud, no keys</text>
+  <text x="765" y="147" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">v0.6.0 · canary_hits: 0</text>
+
+  <!-- Bottom comparison bars: X25519 vs ML-KEM-768 encaps/s & Go TLS -->
+  <rect x="30" y="178" width="940" height="130" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="50" y="203" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1">RAW SPEED: TODAY'S CLASSICAL VS HYBRID POST-QUANTUM (MEASURED, NOT ESTIMATED)</text>
+
+  <!-- Encaps/s bar: scale max 30000 -> width 270px (x=210..480) -->
+  <text x="50" y="232" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11.5">X25519 encaps</text>
+  <rect x="200" y="220" width="65" height="16" rx="3" fill="#64748b"/>
+  <text x="273" y="232" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">7,188 / s (0.139 ms)</text>
+
+  <text x="50" y="260" fill="#f1f5f9" font-family="ui-sans-serif, sans-serif" font-size="11.5" font-weight="700">ML-KEM-768 encaps</text>
+  <rect x="200" y="248" width="242" height="16" rx="3" fill="#14b8a6"/>
+  <text x="450" y="260" fill="#5eead4" font-family="ui-monospace, monospace" font-size="11" font-weight="700">26,890 / s (3.7x faster!)</text>
+
+  <!-- Handshake ms bar on right -->
+  <line x1="628" y1="214" x2="628" y2="274" stroke="#1e293b" stroke-width="1"/>
+  <text x="646" y="232" fill="#cbd5e1" font-family="ui-sans-serif, sans-serif" font-size="11">RSA-2048 + X25519</text>
+  <rect x="786" y="220" width="90" height="16" rx="3" fill="#64748b"/>
+  <text x="884" y="232" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">2.94 ms</text>
+
+  <text x="646" y="260" fill="#f1f5f9" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="700">RSA-2048 + Hybrid</text>
+  <rect x="786" y="248" width="103" height="16" rx="3" fill="#14b8a6"/>
+  <text x="897" y="260" fill="#5eead4" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">3.36 ms</text>
+
+  <text x="50" y="294" fill="#94a3b8" font-family="ui-sans-serif, sans-serif" font-size="11">So why isn't everyone switched? Not CPU speed — hidden config traps (flat ":" vs tiered "/"), oversized ML-DSA cookies, legacy clients, and unknown inventories.</text>
+</svg>

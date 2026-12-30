@@ -1,0 +1,1487 @@
+# OpenSSL Before/After Loopback Handshake Proof
+# Banner: DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY
+# Tool: OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+# Date: 2026-12-28
+# Loopback: 127.0.0.1 (ephemeral self-signed certs generated in /tmp and deleted on exit)
+# Cert ECDSA P-256 DER bytes: 392
+# Cert RSA-2048 DER bytes: 800
+
+=== BEFORE: openssl s_server -tls1_3 -groups X25519:prime256v1 ===
+--- openssl s_client (default PQ-capable client) ---
+depth=0 CN=webshop.local
+verify error:num=18:self-signed certificate
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=webshop.local
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification error: self-signed certificate
+Peer Temp Key: X25519, 253 bits
+DONE
+--- lockshift probe (before) ---
+[
+  {
+    "host": {
+      "address": "127.0.0.1",
+      "port": 41727,
+      "protocol": "tls",
+      "system": "default",
+      "sni": "webshop.local"
+    },
+    "confirmed": true,
+    "allow_private": true,
+    "pinned_ip": "127.0.0.1",
+    "resolved_ips": [
+      "127.0.0.1"
+    ],
+    "packets_sent": true,
+    "conns_used": 15,
+    "tls": {
+      "verdict": "classical-only",
+      "stable": true,
+      "server_order": true,
+      "t3_choice": 29,
+      "rsa_kt_accepted": false,
+      "tls12_accepted": false,
+      "dhe_accepted": false,
+      "old_tls10_accepted": false,
+      "old_tls11_accepted": false,
+      "conns_used": 14,
+      "probes": {
+        "T1": {
+          "probe_id": "T1",
+          "sent_bytes": 1399,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T10_10": {
+          "probe_id": "T10_10",
+          "sent_bytes": 170,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T10_11": {
+          "probe_id": "T10_11",
+          "sent_bytes": 170,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T2": {
+          "probe_id": "T2",
+          "sent_bytes": 217,
+          "kind": "SH",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T3a": {
+          "probe_id": "T3a",
+          "sent_bytes": 191,
+          "kind": "HRR",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T3b": {
+          "probe_id": "T3b",
+          "sent_bytes": 191,
+          "kind": "HRR",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T4_4587": {
+          "probe_id": "T4_4587",
+          "sent_bytes": 1432,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T4_4589": {
+          "probe_id": "T4_4589",
+          "sent_bytes": 1848,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T4_514": {
+          "probe_id": "T4_514",
+          "sent_bytes": 1751,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T5": {
+          "probe_id": "T5",
+          "sent_bytes": 219,
+          "kind": "SH",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T6": {
+          "probe_id": "T6",
+          "sent_bytes": 1399,
+          "kind": "SH",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T7": {
+          "probe_id": "T7",
+          "sent_bytes": 160,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T8": {
+          "probe_id": "T8",
+          "sent_bytes": 158,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T9": {
+          "probe_id": "T9",
+          "sent_bytes": 152,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        }
+      }
+    },
+    "cert_chain": {
+      "negotiated_version": 772,
+      "negotiated_cipher": 4865,
+      "root_sent": false,
+      "total_der_bytes": 392,
+      "has_p256_ca": true,
+      "certs": [
+        {
+          "position": 0,
+          "is_leaf": true,
+          "is_ca": true,
+          "is_self_signed": true,
+          "subject": "CN=webshop.local",
+          "issuer": "CN=webshop.local",
+          "serial": "74badb8b3fcf6dbb9a7ea1924a2961e0db974cc",
+          "not_before": "2026-12-28T13:26:36Z",
+          "not_after": "2026-12-29T13:26:36Z",
+          "key_family": "ECDSA",
+          "key_bits": 256,
+          "curve": "P-256",
+          "sig_alg": "ECDSA-SHA256",
+          "sig_alg_oid": "",
+          "spki_sha256": "5c20f4ff35ee1711678534cbe259a0dff6d029277355fec1b043273076b74b79",
+          "der_bytes": 392,
+          "dns_names_count": 1,
+          "dns_names": [
+            "webshop.local"
+          ],
+          "p256_ca": true,
+          "public_root_scope": "private-pki"
+        }
+      ]
+    },
+    "assets": [
+      {
+        "id": "8c695ed34910",
+        "system": "default",
+        "kind": "protocol-config",
+        "use": "transport-kex",
+        "use_reason": "U2",
+        "role": "configure",
+        "scope": "prod",
+        "algorithm": {
+          "family": "XDH",
+          "name": "X25519",
+          "params": "resolved"
+        },
+        "quantum": "broken",
+        "classical": "warned",
+        "posture": "classical-only",
+        "diversity": "classical",
+        "locator": {
+          "canonical": "net:tls://127.0.0.1:41727#sni:webshop.local",
+          "host": "127.0.0.1",
+          "port": 41727,
+          "protocol": "tls"
+        },
+        "sources": [
+          {
+            "source": "tls",
+            "rule_id": "NET-TLS-KEX",
+            "locator": {
+              "canonical": "net:tls://127.0.0.1:41727#sni:webshop.local",
+              "host": "127.0.0.1",
+              "port": 41727,
+              "protocol": "tls"
+            },
+            "evidence": "verdict=classical-only",
+            "confidence": "high"
+          }
+        ],
+        "confidence": "high",
+        "first_seen": "2026-12-28T13:26:37Z",
+        "last_seen": "2026-12-28T13:26:37Z",
+        "state": "open"
+      },
+      {
+        "id": "8c5403886052",
+        "system": "default",
+        "kind": "certificate",
+        "use": "transport-auth",
+        "use_reason": "U4",
+        "role": "issue",
+        "scope": "prod",
+        "algorithm": {
+          "family": "ECDSA",
+          "name": "ECDSA-256 (ECDSA-SHA256)",
+          "bits": 256,
+          "curve": "P-256",
+          "params": "resolved"
+        },
+        "quantum": "broken",
+        "classical": "warned",
+        "posture": "n/a",
+        "diversity": "classical",
+        "flags": [
+          "CERT-P256-CA",
+          "root-scope:private-pki"
+        ],
+        "locator": {
+          "canonical": "net:tls://127.0.0.1:41727#cert:5c20f4ff35ee1711",
+          "host": "127.0.0.1",
+          "port": 41727,
+          "protocol": "tls"
+        },
+        "sources": [
+          {
+            "source": "cert",
+            "rule_id": "CERT-P256-CA",
+            "locator": {
+              "canonical": "net:tls://127.0.0.1:41727#cert:5c20f4ff35ee1711",
+              "host": "127.0.0.1",
+              "port": 41727,
+              "protocol": "tls"
+            },
+            "evidence": "cert pos=0 ca=true subject=CN=webshop.local sig=ECDSA-SHA256 der=392B",
+            "confidence": "high"
+          }
+        ],
+        "confidence": "high",
+        "operational_deadline": {
+          "date": "2027-03-15",
+          "kind": "p256-ca-distrust",
+          "scope": "private-pki",
+          "vendor": "Google Chrome",
+          "status": "upcoming",
+          "source_url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        },
+        "extensions": {
+          "lockshift:is_ca": true
+        },
+        "first_seen": "2026-12-28T13:26:37Z",
+        "last_seen": "2026-12-28T13:26:37Z",
+        "state": "open"
+      }
+    ]
+  }
+]
+
+=== AFTER: openssl s_server -tls1_3 -groups 'X25519MLKEM768/X25519:prime256v1' ===
+--- openssl s_client (default PQ-capable client) ---
+depth=0 CN=webshop.local
+verify error:num=18:self-signed certificate
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=webshop.local
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification error: self-signed certificate
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE
+--- openssl s_client (classical-only legacy client: -groups X25519) ---
+depth=0 CN=webshop.local
+verify error:num=18:self-signed certificate
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=webshop.local
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification error: self-signed certificate
+Peer Temp Key: X25519, 253 bits
+HTTP/1.0 200 ok
+Content-type: text/html
+
+<HTML><BODY BGCOLOR="#ffffff">
+<pre>
+
+s_server -accept 127.0.0.1:41727 -cert <TEMP_DIR>/runtime/certs/ecdsa-p256.crt -key <TEMP_DIR>/runtime/certs/ecdsa-p256.key -tls1_3 -groups X25519MLKEM768/X25519:prime256v1 -www -quiet 
+<h1>OpenSSL with ECH</h1>
+<h2>
+ECH not configured
+</h2>
+<h2>TLS Session details</h2>
+<pre>
+<pre>
+
+s_server -accept 127.0.0.1:41727 -cert <TEMP_DIR>/runtime/certs/ecdsa-p256.crt -key <TEMP_DIR>/runtime/certs/ecdsa-p256.key -tls1_3 -groups X25519MLKEM768/X25519:prime256v1 -www -quiet 
+This TLS version forbids renegotiation.
+Ciphers supported in s_server binary
+TLSv1.3    :TLS_AES_256_GCM_SHA384    TLSv1.3    :TLS_CHACHA20_POLY1305_SHA256 
+TLSv1.3    :TLS_AES_128_GCM_SHA256    TLSv1.2    :ECDHE-ECDSA-AES256-GCM-SHA384 
+TLSv1.2    :ECDHE-RSA-AES256-GCM-SHA384 TLSv1.2    :DHE-RSA-AES256-GCM-SHA384 
+TLSv1.2    :ECDHE-ECDSA-CHACHA20-POLY1305 TLSv1.2    :ECDHE-RSA-CHACHA20-POLY1305 
+TLSv1.2    :DHE-RSA-CHACHA20-POLY1305 TLSv1.2    :ECDHE-ECDSA-AES128-GCM-SHA256 
+TLSv1.2    :ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2    :DHE-RSA-AES128-GCM-SHA256 
+TLSv1.2    :ECDHE-ECDSA-AES256-SHA384 TLSv1.2    :ECDHE-RSA-AES256-SHA384   
+TLSv1.2    :DHE-RSA-AES256-SHA256     TLSv1.2    :ECDHE-ECDSA-AES128-SHA256 
+TLSv1.2    :ECDHE-RSA-AES128-SHA256   TLSv1.2    :DHE-RSA-AES128-SHA256     
+TLSv1.0    :ECDHE-ECDSA-AES256-SHA    TLSv1.0    :ECDHE-RSA-AES256-SHA      
+SSLv3      :DHE-RSA-AES256-SHA        TLSv1.0    :ECDHE-ECDSA-AES128-SHA    
+TLSv1.0    :ECDHE-RSA-AES128-SHA      SSLv3      :DHE-RSA-AES128-SHA        
+TLSv1.2    :RSA-PSK-AES256-GCM-SHA384 TLSv1.2    :DHE-PSK-AES256-GCM-SHA384 
+TLSv1.2    :RSA-PSK-CHACHA20-POLY1305 TLSv1.2    :DHE-PSK-CHACHA20-POLY1305 
+TLSv1.2    :ECDHE-PSK-CHACHA20-POLY1305 TLSv1.2    :AES256-GCM-SHA384         
+TLSv1.2    :PSK-AES256-GCM-SHA384     TLSv1.2    :PSK-CHACHA20-POLY1305     
+TLSv1.2    :RSA-PSK-AES128-GCM-SHA256 TLSv1.2    :DHE-PSK-AES128-GCM-SHA256 
+TLSv1.2    :AES128-GCM-SHA256         TLSv1.2    :PSK-AES128-GCM-SHA256     
+TLSv1.2    :AES256-SHA256             TLSv1.2    :AES128-SHA256             
+TLSv1.0    :ECDHE-PSK-AES256-CBC-SHA384 TLSv1.0    :ECDHE-PSK-AES256-CBC-SHA  
+SSLv3      :SRP-RSA-AES-256-CBC-SHA   SSLv3      :SRP-AES-256-CBC-SHA       
+TLSv1.0    :RSA-PSK-AES256-CBC-SHA384 TLSv1.0    :DHE-PSK-AES256-CBC-SHA384 
+SSLv3      :RSA-PSK-AES256-CBC-SHA    SSLv3      :DHE-PSK-AES256-CBC-SHA    
+SSLv3      :AES256-SHA                TLSv1.0    :PSK-AES256-CBC-SHA384     
+SSLv3      :PSK-AES256-CBC-SHA        TLSv1.0    :ECDHE-PSK-AES128-CBC-SHA256 
+TLSv1.0    :ECDHE-PSK-AES128-CBC-SHA  SSLv3      :SRP-RSA-AES-128-CBC-SHA   
+SSLv3      :SRP-AES-128-CBC-SHA       TLSv1.0    :RSA-PSK-AES128-CBC-SHA256 
+TLSv1.0    :DHE-PSK-AES128-CBC-SHA256 SSLv3      :RSA-PSK-AES128-CBC-SHA    
+SSLv3      :DHE-PSK-AES128-CBC-SHA    SSLv3      :AES128-SHA                
+TLSv1.0    :PSK-AES128-CBC-SHA256     SSLv3      :PSK-AES128-CBC-SHA        
+---
+Ciphers common between both SSL end points:
+TLS_AES_256_GCM_SHA384     TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256
+Signature Algorithms: mldsa65:mldsa87:mldsa44:ecdsa_secp256r1_sha256:ecdsa_secp384r1_sha384:ecdsa_secp521r1_sha512:ed25519:ed448:ecdsa_brainpoolP256r1tls13_sha256:ecdsa_brainpoolP384r1tls13_sha384:ecdsa_brainpoolP512r1tls13_sha512:rsa_pss_pss_sha256:rsa_pss_pss_sha384:rsa_pss_pss_sha512:rsa_pss_rsae_sha256:rsa_pss_rsae_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha256:rsa_pkcs1_sha384:rsa_pkcs1_sha512:slhdsa_sha2_128s:slhdsa_sha2_128f:slhdsa_sha2_192s:slhdsa_sha2_192f:slhdsa_sha2_256s:slhdsa_sha2_256f:slhdsa_shake_128s:slhdsa_shake_128f:slhdsa_shake_192s:slhdsa_shake_192f:slhdsa_shake_256s:slhdsa_shake_256f:sm2sig_sm3
+Shared Signature Algorithms: mldsa65:mldsa87:mldsa44:ecdsa_secp256r1_sha256:ecdsa_secp384r1_sha384:ecdsa_secp521r1_sha512:ed25519:ed448:ecdsa_brainpoolP256r1tls13_sha256:ecdsa_brainpoolP384r1tls13_sha384:ecdsa_brainpoolP512r1tls13_sha512:rsa_pss_pss_sha256:rsa_pss_pss_sha384:rsa_pss_pss_sha512:rsa_pss_rsae_sha256:rsa_pss_rsae_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha256:rsa_pkcs1_sha384:rsa_pkcs1_sha512:slhdsa_sha2_128s:slhdsa_sha2_128f:slhdsa_sha2_192s:slhdsa_sha2_192f:slhdsa_sha2_256s:slhdsa_sha2_256f:slhdsa_shake_128s:slhdsa_shake_128f:slhdsa_shake_192s:slhdsa_shake_192f:slhdsa_shake_256s:slhdsa_shake_256f:sm2sig_sm3
+Supported groups: x25519
+Shared groups: x25519
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 599FA012EF1C1DE2C15AC2B440072F1C7A7215CBF25ACBD1FF9B12E19C1F4A0E
+    Session-ID-ctx: 01000000
+    Resumption PSK: 30AAE005173C39FC6E6E81F8191E476DD727CB29163CD5A387D69F2BDAF74BFA321503909C892AC52B8BAFD060296190
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1798464397
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+   0 items in the session cache
+   0 client connects (SSL_connect())
+   0 client renegotiates (SSL_connect())
+   0 client connects that finished
+   3 server accepts (SSL_accept())
+   0 server renegotiates (SSL_accept())
+   2 server accepts that finished
+   0 session cache hits
+   0 session cache misses
+   0 session cache timeouts
+   0 callback cache hits
+   0 cache full overflows (128 allowed)
+---
+no client certificate available
+</pre></BODY></HTML>
+
+--- lockshift probe (after) ---
+[
+  {
+    "host": {
+      "address": "127.0.0.1",
+      "port": 41727,
+      "protocol": "tls",
+      "system": "default",
+      "sni": "webshop.local"
+    },
+    "confirmed": true,
+    "allow_private": true,
+    "pinned_ip": "127.0.0.1",
+    "resolved_ips": [
+      "127.0.0.1"
+    ],
+    "packets_sent": true,
+    "conns_used": 15,
+    "tls": {
+      "verdict": "hybrid-preferred",
+      "stable": true,
+      "server_order": true,
+      "t3_choice": 4588,
+      "rsa_kt_accepted": false,
+      "tls12_accepted": false,
+      "dhe_accepted": false,
+      "old_tls10_accepted": false,
+      "old_tls11_accepted": false,
+      "conns_used": 14,
+      "probes": {
+        "T1": {
+          "probe_id": "T1",
+          "sent_bytes": 1399,
+          "kind": "SH",
+          "version": 772,
+          "cipher": 4866,
+          "group": 4588
+        },
+        "T10_10": {
+          "probe_id": "T10_10",
+          "sent_bytes": 170,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T10_11": {
+          "probe_id": "T10_11",
+          "sent_bytes": 170,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T2": {
+          "probe_id": "T2",
+          "sent_bytes": 217,
+          "kind": "HRR",
+          "version": 772,
+          "cipher": 4866,
+          "group": 4588
+        },
+        "T3a": {
+          "probe_id": "T3a",
+          "sent_bytes": 191,
+          "kind": "HRR",
+          "version": 772,
+          "cipher": 4866,
+          "group": 4588
+        },
+        "T3b": {
+          "probe_id": "T3b",
+          "sent_bytes": 191,
+          "kind": "HRR",
+          "version": 772,
+          "cipher": 4866,
+          "group": 4588
+        },
+        "T4_4587": {
+          "probe_id": "T4_4587",
+          "sent_bytes": 1432,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T4_4589": {
+          "probe_id": "T4_4589",
+          "sent_bytes": 1848,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T4_514": {
+          "probe_id": "T4_514",
+          "sent_bytes": 1751,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T5": {
+          "probe_id": "T5",
+          "sent_bytes": 219,
+          "kind": "SH",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T6": {
+          "probe_id": "T6",
+          "sent_bytes": 1399,
+          "kind": "SH",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T7": {
+          "probe_id": "T7",
+          "sent_bytes": 160,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T8": {
+          "probe_id": "T8",
+          "sent_bytes": 158,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T9": {
+          "probe_id": "T9",
+          "sent_bytes": 152,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        }
+      }
+    },
+    "cert_chain": {
+      "negotiated_version": 772,
+      "negotiated_cipher": 4865,
+      "root_sent": false,
+      "total_der_bytes": 392,
+      "has_p256_ca": true,
+      "certs": [
+        {
+          "position": 0,
+          "is_leaf": true,
+          "is_ca": true,
+          "is_self_signed": true,
+          "subject": "CN=webshop.local",
+          "issuer": "CN=webshop.local",
+          "serial": "74badb8b3fcf6dbb9a7ea1924a2961e0db974cc",
+          "not_before": "2026-12-28T13:26:36Z",
+          "not_after": "2026-12-29T13:26:36Z",
+          "key_family": "ECDSA",
+          "key_bits": 256,
+          "curve": "P-256",
+          "sig_alg": "ECDSA-SHA256",
+          "sig_alg_oid": "",
+          "spki_sha256": "5c20f4ff35ee1711678534cbe259a0dff6d029277355fec1b043273076b74b79",
+          "der_bytes": 392,
+          "dns_names_count": 1,
+          "dns_names": [
+            "webshop.local"
+          ],
+          "p256_ca": true,
+          "public_root_scope": "private-pki"
+        }
+      ]
+    },
+    "assets": [
+      {
+        "id": "79325d181b26",
+        "system": "default",
+        "kind": "protocol-config",
+        "use": "transport-kex",
+        "use_reason": "U2",
+        "role": "configure",
+        "scope": "prod",
+        "algorithm": {
+          "family": "X25519MLKEM768",
+          "name": "X25519MLKEM768",
+          "iana_id": 4588,
+          "params": "resolved"
+        },
+        "quantum": "pqc",
+        "classical": "ok",
+        "posture": "hybrid-preferred",
+        "diversity": "hybrid",
+        "flags": [
+          "hybrid-classical-component: warned (X25519)"
+        ],
+        "locator": {
+          "canonical": "net:tls://127.0.0.1:41727#sni:webshop.local",
+          "host": "127.0.0.1",
+          "port": 41727,
+          "protocol": "tls"
+        },
+        "sources": [
+          {
+            "source": "tls",
+            "rule_id": "NET-TLS-KEX",
+            "locator": {
+              "canonical": "net:tls://127.0.0.1:41727#sni:webshop.local",
+              "host": "127.0.0.1",
+              "port": 41727,
+              "protocol": "tls"
+            },
+            "evidence": "verdict=hybrid-preferred",
+            "confidence": "high"
+          }
+        ],
+        "confidence": "high",
+        "first_seen": "2026-12-28T13:26:37Z",
+        "last_seen": "2026-12-28T13:26:37Z",
+        "state": "open"
+      },
+      {
+        "id": "8c5403886052",
+        "system": "default",
+        "kind": "certificate",
+        "use": "transport-auth",
+        "use_reason": "U4",
+        "role": "issue",
+        "scope": "prod",
+        "algorithm": {
+          "family": "ECDSA",
+          "name": "ECDSA-256 (ECDSA-SHA256)",
+          "bits": 256,
+          "curve": "P-256",
+          "params": "resolved"
+        },
+        "quantum": "broken",
+        "classical": "warned",
+        "posture": "n/a",
+        "diversity": "classical",
+        "flags": [
+          "CERT-P256-CA",
+          "root-scope:private-pki"
+        ],
+        "locator": {
+          "canonical": "net:tls://127.0.0.1:41727#cert:5c20f4ff35ee1711",
+          "host": "127.0.0.1",
+          "port": 41727,
+          "protocol": "tls"
+        },
+        "sources": [
+          {
+            "source": "cert",
+            "rule_id": "CERT-P256-CA",
+            "locator": {
+              "canonical": "net:tls://127.0.0.1:41727#cert:5c20f4ff35ee1711",
+              "host": "127.0.0.1",
+              "port": 41727,
+              "protocol": "tls"
+            },
+            "evidence": "cert pos=0 ca=true subject=CN=webshop.local sig=ECDSA-SHA256 der=392B",
+            "confidence": "high"
+          }
+        ],
+        "confidence": "high",
+        "operational_deadline": {
+          "date": "2027-03-15",
+          "kind": "p256-ca-distrust",
+          "scope": "private-pki",
+          "vendor": "Google Chrome",
+          "status": "upcoming",
+          "source_url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        },
+        "extensions": {
+          "lockshift:is_ca": true
+        },
+        "first_seen": "2026-12-28T13:26:37Z",
+        "last_seen": "2026-12-28T13:26:37Z",
+        "state": "open"
+      }
+    ]
+  }
+]
+
+=== ROLLBACK: openssl s_server -tls1_3 -groups X25519:prime256v1 ===
+depth=0 CN=webshop.local
+verify error:num=18:self-signed certificate
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=webshop.local
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification error: self-signed certificate
+Peer Temp Key: X25519, 253 bits
+DONE
+--- lockshift probe (rollback) ---
+[
+  {
+    "host": {
+      "address": "127.0.0.1",
+      "port": 41727,
+      "protocol": "tls",
+      "system": "default",
+      "sni": "webshop.local"
+    },
+    "confirmed": true,
+    "allow_private": true,
+    "pinned_ip": "127.0.0.1",
+    "resolved_ips": [
+      "127.0.0.1"
+    ],
+    "packets_sent": true,
+    "conns_used": 15,
+    "tls": {
+      "verdict": "classical-only",
+      "stable": true,
+      "server_order": true,
+      "t3_choice": 29,
+      "rsa_kt_accepted": false,
+      "tls12_accepted": false,
+      "dhe_accepted": false,
+      "old_tls10_accepted": false,
+      "old_tls11_accepted": false,
+      "conns_used": 14,
+      "probes": {
+        "T1": {
+          "probe_id": "T1",
+          "sent_bytes": 1399,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T10_10": {
+          "probe_id": "T10_10",
+          "sent_bytes": 170,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T10_11": {
+          "probe_id": "T10_11",
+          "sent_bytes": 170,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T2": {
+          "probe_id": "T2",
+          "sent_bytes": 217,
+          "kind": "SH",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T3a": {
+          "probe_id": "T3a",
+          "sent_bytes": 191,
+          "kind": "HRR",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T3b": {
+          "probe_id": "T3b",
+          "sent_bytes": 191,
+          "kind": "HRR",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T4_4587": {
+          "probe_id": "T4_4587",
+          "sent_bytes": 1432,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T4_4589": {
+          "probe_id": "T4_4589",
+          "sent_bytes": 1848,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T4_514": {
+          "probe_id": "T4_514",
+          "sent_bytes": 1751,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 40,
+          "detail": "level=2 desc=40"
+        },
+        "T5": {
+          "probe_id": "T5",
+          "sent_bytes": 219,
+          "kind": "SH",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T6": {
+          "probe_id": "T6",
+          "sent_bytes": 1399,
+          "kind": "SH",
+          "version": 772,
+          "cipher": 4866,
+          "group": 29
+        },
+        "T7": {
+          "probe_id": "T7",
+          "sent_bytes": 160,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T8": {
+          "probe_id": "T8",
+          "sent_bytes": 158,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        },
+        "T9": {
+          "probe_id": "T9",
+          "sent_bytes": 152,
+          "kind": "alert",
+          "alert_level": 2,
+          "alert_desc": 70,
+          "detail": "level=2 desc=70"
+        }
+      }
+    },
+    "cert_chain": {
+      "negotiated_version": 772,
+      "negotiated_cipher": 4865,
+      "root_sent": false,
+      "total_der_bytes": 392,
+      "has_p256_ca": true,
+      "certs": [
+        {
+          "position": 0,
+          "is_leaf": true,
+          "is_ca": true,
+          "is_self_signed": true,
+          "subject": "CN=webshop.local",
+          "issuer": "CN=webshop.local",
+          "serial": "74badb8b3fcf6dbb9a7ea1924a2961e0db974cc",
+          "not_before": "2026-12-28T13:26:36Z",
+          "not_after": "2026-12-29T13:26:36Z",
+          "key_family": "ECDSA",
+          "key_bits": 256,
+          "curve": "P-256",
+          "sig_alg": "ECDSA-SHA256",
+          "sig_alg_oid": "",
+          "spki_sha256": "5c20f4ff35ee1711678534cbe259a0dff6d029277355fec1b043273076b74b79",
+          "der_bytes": 392,
+          "dns_names_count": 1,
+          "dns_names": [
+            "webshop.local"
+          ],
+          "p256_ca": true,
+          "public_root_scope": "private-pki"
+        }
+      ]
+    },
+    "assets": [
+      {
+        "id": "8c695ed34910",
+        "system": "default",
+        "kind": "protocol-config",
+        "use": "transport-kex",
+        "use_reason": "U2",
+        "role": "configure",
+        "scope": "prod",
+        "algorithm": {
+          "family": "XDH",
+          "name": "X25519",
+          "params": "resolved"
+        },
+        "quantum": "broken",
+        "classical": "warned",
+        "posture": "classical-only",
+        "diversity": "classical",
+        "locator": {
+          "canonical": "net:tls://127.0.0.1:41727#sni:webshop.local",
+          "host": "127.0.0.1",
+          "port": 41727,
+          "protocol": "tls"
+        },
+        "sources": [
+          {
+            "source": "tls",
+            "rule_id": "NET-TLS-KEX",
+            "locator": {
+              "canonical": "net:tls://127.0.0.1:41727#sni:webshop.local",
+              "host": "127.0.0.1",
+              "port": 41727,
+              "protocol": "tls"
+            },
+            "evidence": "verdict=classical-only",
+            "confidence": "high"
+          }
+        ],
+        "confidence": "high",
+        "first_seen": "2026-12-28T13:26:37Z",
+        "last_seen": "2026-12-28T13:26:37Z",
+        "state": "open"
+      },
+      {
+        "id": "8c5403886052",
+        "system": "default",
+        "kind": "certificate",
+        "use": "transport-auth",
+        "use_reason": "U4",
+        "role": "issue",
+        "scope": "prod",
+        "algorithm": {
+          "family": "ECDSA",
+          "name": "ECDSA-256 (ECDSA-SHA256)",
+          "bits": 256,
+          "curve": "P-256",
+          "params": "resolved"
+        },
+        "quantum": "broken",
+        "classical": "warned",
+        "posture": "n/a",
+        "diversity": "classical",
+        "flags": [
+          "CERT-P256-CA",
+          "root-scope:private-pki"
+        ],
+        "locator": {
+          "canonical": "net:tls://127.0.0.1:41727#cert:5c20f4ff35ee1711",
+          "host": "127.0.0.1",
+          "port": 41727,
+          "protocol": "tls"
+        },
+        "sources": [
+          {
+            "source": "cert",
+            "rule_id": "CERT-P256-CA",
+            "locator": {
+              "canonical": "net:tls://127.0.0.1:41727#cert:5c20f4ff35ee1711",
+              "host": "127.0.0.1",
+              "port": 41727,
+              "protocol": "tls"
+            },
+            "evidence": "cert pos=0 ca=true subject=CN=webshop.local sig=ECDSA-SHA256 der=392B",
+            "confidence": "high"
+          }
+        ],
+        "confidence": "high",
+        "operational_deadline": {
+          "date": "2027-03-15",
+          "kind": "p256-ca-distrust",
+          "scope": "private-pki",
+          "vendor": "Google Chrome",
+          "status": "upcoming",
+          "source_url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        },
+        "extensions": {
+          "lockshift:is_ca": true
+        },
+        "first_seen": "2026-12-28T13:26:37Z",
+        "last_seen": "2026-12-28T13:26:37Z",
+        "state": "open"
+      }
+    ]
+  }
+]
+
+=== STAGE-4 HYBRID-ONLY: classical-only client (expected failure) ===
+80B00D99F97F0000:error:0A000410:SSL routines:ssl3_read_bytes:tls alert handshake failure:ssl/record/rec_layer_s3.c:921:SSL alert number 40
+
+=== LOCKSHIFT REHEARSE (loopback TLS 1.3 wire bytes) ===
+{
+  "schema_version": "1.0.0",
+  "id": "default-nginx-tls-hybrid",
+  "step_id": "default-nginx-tls-hybrid",
+  "stage": "allow",
+  "timestamp": "2026-12-28T13:26:40Z",
+  "tool_version": "0.6.0",
+  "go_version": "go1.27.5",
+  "verdict": "go with conditions",
+  "conditions": [
+    "no patch is drafted for ssl_ecdh_curve in legacy.conf yet: the lab ran the target settings; run lockshift fix, then rehearse the patch itself"
+  ],
+  "baseline_probe_verdict": "classical-only",
+  "planned_probe_verdict": "hybrid-preferred",
+  "baseline_clients": [
+    {
+      "profile": "modern-hybrid",
+      "result": "ok",
+      "expected": "ok",
+      "tls_alert": null,
+      "negotiated_version": "TLSv1.3",
+      "negotiated_group": "X25519",
+      "negotiated_group_id": 29,
+      "hrr_triggered": false,
+      "client_hello_bytes": 1471,
+      "server_flight_bytes": 1384,
+      "bytes_sent": 1535,
+      "bytes_received": 1384,
+      "round_trips_measured": 1,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured"
+    },
+    {
+      "profile": "modern-classical",
+      "result": "ok",
+      "expected": "ok",
+      "tls_alert": null,
+      "negotiated_version": "TLSv1.3",
+      "negotiated_group": "secp384r1",
+      "negotiated_group_id": 24,
+      "hrr_triggered": false,
+      "client_hello_bytes": 316,
+      "server_flight_bytes": 1449,
+      "bytes_sent": 380,
+      "bytes_received": 1449,
+      "round_trips_measured": 1,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured"
+    },
+    {
+      "profile": "hrr",
+      "result": "ok",
+      "expected": "ok",
+      "tls_alert": null,
+      "negotiated_version": "TLSv1.3",
+      "negotiated_group": "X25519",
+      "negotiated_group_id": 29,
+      "hrr_triggered": false,
+      "client_hello_bytes": 213,
+      "server_flight_bytes": 1115,
+      "bytes_sent": 213,
+      "bytes_received": 1115,
+      "round_trips_measured": 1,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured"
+    },
+    {
+      "profile": "tls12-ecdhe",
+      "result": "ok",
+      "expected": "ok",
+      "tls_alert": null,
+      "negotiated_version": "TLSv1.2",
+      "negotiated_group": "secp384r1",
+      "negotiated_group_id": 24,
+      "hrr_triggered": false,
+      "client_hello_bytes": 215,
+      "server_flight_bytes": 1412,
+      "bytes_sent": 373,
+      "bytes_received": 1412,
+      "round_trips_measured": 2,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured"
+    },
+    {
+      "profile": "tls12-dhe",
+      "result": "fail",
+      "expected": "optional",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 148,
+      "server_flight_bytes": 0,
+      "bytes_sent": 148,
+      "bytes_received": 0,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "level=2 desc=40"
+    },
+    {
+      "profile": "tls12-rsa",
+      "result": "fail",
+      "expected": "reject",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 154,
+      "server_flight_bytes": 0,
+      "bytes_sent": 154,
+      "bytes_received": 0,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "level=2 desc=40"
+    },
+    {
+      "profile": "cnsa-hybrid",
+      "result": "fail",
+      "expected": "optional",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 1880,
+      "server_flight_bytes": 7,
+      "bytes_sent": 1880,
+      "bytes_received": 7,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "remote error: tls: handshake failure"
+    },
+    {
+      "profile": "cnsa-pure",
+      "result": "fail",
+      "expected": "optional",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 1783,
+      "server_flight_bytes": 7,
+      "bytes_sent": 1783,
+      "bytes_received": 7,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "remote error: tls: handshake failure"
+    },
+    {
+      "profile": "legacy-tls11",
+      "result": "fail",
+      "expected": "reject",
+      "tls_alert": {
+        "code": 70,
+        "name": "protocol_version"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 166,
+      "server_flight_bytes": 0,
+      "bytes_sent": 166,
+      "bytes_received": 0,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "level=2 desc=70"
+    },
+    {
+      "profile": "draft-kyber-neg",
+      "result": "fail",
+      "expected": "reject",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 1395,
+      "server_flight_bytes": 0,
+      "bytes_sent": 1395,
+      "bytes_received": 0,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "level=2 desc=40"
+    },
+    {
+      "profile": "mlkem512-neg",
+      "result": "fail",
+      "expected": "reject",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 979,
+      "server_flight_bytes": 0,
+      "bytes_sent": 979,
+      "bytes_received": 0,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "level=2 desc=40"
+    }
+  ],
+  "planned_clients": [
+    {
+      "profile": "modern-hybrid",
+      "result": "ok",
+      "expected": "ok",
+      "tls_alert": null,
+      "negotiated_version": "TLSv1.3",
+      "negotiated_group": "X25519MLKEM768",
+      "negotiated_group_id": 4588,
+      "hrr_triggered": false,
+      "client_hello_bytes": 1471,
+      "server_flight_bytes": 2472,
+      "bytes_sent": 1535,
+      "bytes_received": 2472,
+      "round_trips_measured": 1,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured"
+    },
+    {
+      "profile": "modern-classical",
+      "result": "ok",
+      "expected": "ok",
+      "tls_alert": null,
+      "negotiated_version": "TLSv1.3",
+      "negotiated_group": "secp384r1",
+      "negotiated_group_id": 24,
+      "hrr_triggered": false,
+      "client_hello_bytes": 316,
+      "server_flight_bytes": 1449,
+      "bytes_sent": 380,
+      "bytes_received": 1449,
+      "round_trips_measured": 1,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured"
+    },
+    {
+      "profile": "hrr",
+      "result": "ok",
+      "expected": "ok",
+      "tls_alert": null,
+      "negotiated_version": "TLSv1.3",
+      "negotiated_group": "X25519MLKEM768",
+      "negotiated_group_id": 4588,
+      "hrr_triggered": true,
+      "client_hello_bytes": 213,
+      "client_hello2_bytes": 1397,
+      "server_flight_bytes": 1208,
+      "bytes_sent": 1610,
+      "bytes_received": 1208,
+      "round_trips_measured": 2,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured"
+    },
+    {
+      "profile": "tls12-ecdhe",
+      "result": "ok",
+      "expected": "ok",
+      "tls_alert": null,
+      "negotiated_version": "TLSv1.2",
+      "negotiated_group": "secp384r1",
+      "negotiated_group_id": 24,
+      "hrr_triggered": false,
+      "client_hello_bytes": 215,
+      "server_flight_bytes": 1352,
+      "bytes_sent": 373,
+      "bytes_received": 1352,
+      "round_trips_measured": 2,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured"
+    },
+    {
+      "profile": "tls12-dhe",
+      "result": "fail",
+      "expected": "optional",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 148,
+      "server_flight_bytes": 0,
+      "bytes_sent": 148,
+      "bytes_received": 0,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "level=2 desc=40"
+    },
+    {
+      "profile": "tls12-rsa",
+      "result": "fail",
+      "expected": "reject",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 154,
+      "server_flight_bytes": 0,
+      "bytes_sent": 154,
+      "bytes_received": 0,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "level=2 desc=40"
+    },
+    {
+      "profile": "cnsa-hybrid",
+      "result": "fail",
+      "expected": "optional",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 1880,
+      "server_flight_bytes": 7,
+      "bytes_sent": 1880,
+      "bytes_received": 7,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "remote error: tls: handshake failure"
+    },
+    {
+      "profile": "cnsa-pure",
+      "result": "fail",
+      "expected": "optional",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 1783,
+      "server_flight_bytes": 7,
+      "bytes_sent": 1783,
+      "bytes_received": 7,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "remote error: tls: handshake failure"
+    },
+    {
+      "profile": "legacy-tls11",
+      "result": "fail",
+      "expected": "reject",
+      "tls_alert": {
+        "code": 70,
+        "name": "protocol_version"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 166,
+      "server_flight_bytes": 0,
+      "bytes_sent": 166,
+      "bytes_received": 0,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "level=2 desc=70"
+    },
+    {
+      "profile": "draft-kyber-neg",
+      "result": "fail",
+      "expected": "reject",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 1395,
+      "server_flight_bytes": 0,
+      "bytes_sent": 1395,
+      "bytes_received": 0,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "level=2 desc=40"
+    },
+    {
+      "profile": "mlkem512-neg",
+      "result": "fail",
+      "expected": "reject",
+      "tls_alert": {
+        "code": 40,
+        "name": "handshake_failure"
+      },
+      "hrr_triggered": false,
+      "client_hello_bytes": 979,
+      "server_flight_bytes": 0,
+      "bytes_sent": 979,
+      "bytes_received": 0,
+      "round_trips_measured": 0,
+      "extra_rtt_iw10_computed": 0,
+      "extra_rtt_iw10_basis": "computed, not measured",
+      "detail": "level=2 desc=40"
+    }
+  ],
+  "cert_chain_der_bytes": 988,
+  "extra_rtt_iw10_computed": 0,
+  "extra_rtt_iw10_basis": "computed, not measured",
+  "split_hello": {
+    "cuts_bytes": [
+      1,
+      100,
+      1200
+    ],
+    "ch2_and_server_flight": true,
+    "all_passed": true,
+    "results": [
+      {
+        "cut_bytes": 1,
+        "passed": true,
+        "negotiated_version": "TLSv1.3",
+        "negotiated_group": "X25519MLKEM768",
+        "negotiated_group_id": 4588
+      },
+      {
+        "cut_bytes": 100,
+        "passed": true,
+        "negotiated_version": "TLSv1.3",
+        "negotiated_group": "X25519MLKEM768",
+        "negotiated_group_id": 4588
+      },
+      {
+        "cut_bytes": 1200,
+        "passed": true,
+        "negotiated_version": "TLSv1.3",
+        "negotiated_group": "X25519MLKEM768",
+        "negotiated_group_id": 4588
+      }
+    ]
+  },
+  "middlebox_self_test": {
+    "drop_large_hello_classified_as": "size-intolerant",
+    "drop_large_hello_passed": true,
+    "rst_large_hello_classified_as": "size-intolerant",
+    "rst_large_hello_passed": true,
+    "lb_alternating_classified_as": "mixed",
+    "lb_alternating_passed": true,
+    "passed": true
+  },
+  "size_budgets": null,
+  "rollback_verified": true,
+  "rollback_basis": "today's server settings run again in the lab; no back.patch was drafted, so none was tested",
+  "planned_group_mode": "hybrid-preferred",
+  "planned_group_source": "assumed target, no group list found",
+  "telemetry_snippets": [
+    {
+      "server": "nginx",
+      "title": "nginx log_format tls_pqc (Debian 13 / OpenSSL 3.5+)",
+      "snippet": "log_format tls_pqc '$time_iso8601 tls=$ssl_protocol curve=$ssl_curve '\n                   'offered=$ssl_curves cipher=$ssl_cipher status=$status';\naccess_log /var/log/nginx/tls-groups.log tls_pqc buffer=32k flush=5s;",
+      "notes": "On Debian 13 nginx 1.26.3 + OpenSSL 3.5.10, $ssl_curve logs hex 0x11ec instead of X25519MLKEM768. Never log $remote_addr, tokens, or session IDs. Also monitor error.log for SSL_do_handshake() failed / no suitable key share because HTTP access logs miss failed TLS handshakes.",
+      "aggregate_cmd": "grep -Ec 'curve=(X25519MLKEM768|0x11ec)' /var/log/nginx/tls-groups.log"
+    },
+    {
+      "server": "haproxy",
+      "title": "HAProxy append-only log-format fields",
+      "snippet": "# Append these fields to your existing log-format (do NOT replace it):\n#   tls=%[ssl_fc_protocol] curve=%[ssl_fc_curve] resumed=%[ssl_fc_is_resumed]",
+      "notes": "Verify ssl_fc_curve with haproxy -vv and haproxy -c. Do NOT use nonexistent ssl_fc_supported_groups_bin. Pair with show stat ssl_failed_handshake counters."
+    },
+    {
+      "server": "apache",
+      "title": "Apache httpd (mod_ssl) honest limitation",
+      "snippet": "LogFormat \"%{%Y-%m-%dT%H:%M:%S%z}t tls=%{SSL_PROTOCOL}x cipher=%{SSL_CIPHER}x status=%\u003es\" tls_pqc\nCustomLog /var/log/apache2/tls-groups.log tls_pqc\n# Stock mod_ssl does NOT expose negotiated TLS 1.3 group variables\n# (SSL_SHARED_GROUP does not exist). Use front-edge proxy logs, passive pcap,\n# or lockshift prove probes to observe negotiated hybrid groups.",
+      "notes": "Stock mod_ssl exposes TLS version and cipher suite only; it cannot log the negotiated TLS 1.3 key-exchange group."
+    },
+    {
+      "server": "envoy",
+      "title": "Envoy JSON access log + Prometheus stats",
+      "snippet": "access_log:\n  - name: envoy.access_loggers.file\n    typed_config:\n      \"@type\": type.googleapis.com/envoy.extensions.access_loggers.file.v3.FileAccessLog\n      path: /var/log/envoy/tls-groups.log\n      log_format:\n        json_format:\n          time: \"%START_TIME%\"\n          tls: \"%DOWNSTREAM_TLS_VERSION%\"\n          cipher: \"%DOWNSTREAM_TLS_CIPHER%\"\n          # Check Envoy version docs for negotiated group formatter;\n          # do NOT log %DOWNSTREAM_TLS_SESSION_ID%.\n          status: \"%RESPONSE_CODE%\"",
+      "notes": "Pair with Prometheus /stats/prometheus counters: listener.*.ssl.handshakes, listener.*.ssl.connection_error, listener.*.ssl.handshake_timeout, listener.*.ssl.ciphers.*, and listener.*.ssl.versions.*."
+    }
+  ],
+  "unobserved_notice": "Rehearsal cannot observe real client populations (old mobile OSes, corporate TLS-inspecting proxies, embedded IoT). Enable group-logging telemetry snippets (§6) plus TLS handshake error counters before disabling classical fallback."
+}

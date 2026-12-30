@@ -1,0 +1,28 @@
+case_id: src-js-02
+file: tlsServer.js
+scope: prod
+labels:
+- id: js-02-1
+  span:
+  - 6
+  - 6
+  family: X25519
+  params:
+    curve: X25519
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+- id: js-02-2
+  span:
+  - 7
+  - 7
+  family: RSA
+  params: unresolved
+  kind: cipher
+  role: configure
+  use: transport-kex
+  class: weak
+  must: true
+negatives: []

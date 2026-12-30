@@ -1,0 +1,17 @@
+case_id: src-cs-06
+file: AgreementHelper.cs
+scope: prod
+labels:
+- id: cs-06-1
+  span:
+  - 7
+  - 7
+  family: ECDH
+  params:
+    curve: P-384
+  kind: key-agreement
+  role: derive
+  use: unknown
+  class: quantum
+  must: true
+negatives: []

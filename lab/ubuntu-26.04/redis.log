@@ -1,0 +1,12 @@
+13683:C 26 Dec 2026 08:34:30.991 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+13683:C 26 Dec 2026 08:34:30.991 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+13683:C 26 Dec 2026 08:34:30.991 * Redis version=8.0.5, bits=64, commit=00000000, modified=0, pid=13683, just started
+13683:C 26 Dec 2026 08:34:30.991 * Configuration loaded
+13683:M 26 Dec 2026 08:34:30.991 * monotonic clock: POSIX clock_gettime
+13683:M 26 Dec 2026 08:34:30.991 * Running mode=standalone, port=18063.
+13683:M 26 Dec 2026 08:34:30.993 * Server initialized
+13683:M 26 Dec 2026 08:34:30.993 * Ready to accept connections tls
+13683:M 26 Dec 2026 08:34:31.603 # Error accepting a client connection: error:0A000065:SSL routines::no suitable key share (addr=127.0.0.1:34076 laddr=127.0.0.1:18063)
+13683:signal-handler (1798274071) Received SIGTERM scheduling shutdown...
+13683:M 26 Dec 2026 08:34:31.697 * User requested shutdown...
+13683:M 26 Dec 2026 08:34:31.697 # Redis is now ready to exit, bye bye...

@@ -1,0 +1,107 @@
+# PostgreSQL 18.7 TLS ssl_groups Lab Verification (Loopback)
+# Date: 2026-12-26T12:01:05Z
+# postgres (PostgreSQL) 18.7
+# psql (PostgreSQL) 18.7
+# OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+
+Server started on 127.0.0.1:18432
+
+=== PG CASE: default ===
+SHOW ssl_groups: X25519:prime256v1
+psql SSL info: TLSv1.3|TLS_AES_256_GCM_SHA384
+  default: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | 80E06930537F0000:error:0A000410:SSL routines:ssl3_read_bytes:tls alert handshake failure:ssl/record/rec_layer_s3.c:921:SSL alert number 40 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+Recent pg.log lines:
+  2026-12-26 15:01:05.520 +03 [812586] LOG:  listening on IPv4 address "127.0.0.1", port 18432
+  2026-12-26 15:01:05.520 +03 [812586] LOG:  listening on Unix socket "/tmp/relock-lab-pg2/sock/.s.PGSQL.18432"
+  2026-12-26 15:01:05.524 +03 [812592] LOG:  database system was shut down at 2026-12-26 15:01:05 +03
+  2026-12-26 15:01:05.526 +03 [812586] LOG:  database system is ready to accept connections
+  2026-12-26 15:01:05.723 +03 [812649] LOG:  could not accept SSL connection: no suitable key share
+
+=== PG CASE: flat_colon ===
+ALTER SYSTEM
+t
+SHOW ssl_groups: X25519MLKEM768:X25519:prime256v1
+psql SSL info: TLSv1.3|TLS_AES_256_GCM_SHA384
+  default: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+Recent pg.log lines:
+  2026-12-26 15:01:05.524 +03 [812592] LOG:  database system was shut down at 2026-12-26 15:01:05 +03
+  2026-12-26 15:01:05.526 +03 [812586] LOG:  database system is ready to accept connections
+  2026-12-26 15:01:05.723 +03 [812649] LOG:  could not accept SSL connection: no suitable key share
+  2026-12-26 15:01:05.778 +03 [812586] LOG:  received SIGHUP, reloading configuration files
+  2026-12-26 15:01:05.779 +03 [812586] LOG:  parameter "ssl_groups" changed to "X25519MLKEM768:X25519:prime256v1"
+
+=== PG CASE: tiered_slash ===
+ALTER SYSTEM
+t
+SHOW ssl_groups: X25519MLKEM768/X25519:prime256v1:secp384r1
+psql SSL info: TLSv1.3|TLS_AES_256_GCM_SHA384
+  default: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+Recent pg.log lines:
+  2026-12-26 15:01:05.723 +03 [812649] LOG:  could not accept SSL connection: no suitable key share
+  2026-12-26 15:01:05.778 +03 [812586] LOG:  received SIGHUP, reloading configuration files
+  2026-12-26 15:01:05.779 +03 [812586] LOG:  parameter "ssl_groups" changed to "X25519MLKEM768:X25519:prime256v1"
+  2026-12-26 15:01:06.470 +03 [812586] LOG:  received SIGHUP, reloading configuration files
+  2026-12-26 15:01:06.472 +03 [812586] LOG:  parameter "ssl_groups" changed to "X25519MLKEM768/X25519:prime256v1:secp384r1"
+
+=== PG CASE: tiered_opt_star ===
+ALTER SYSTEM
+t
+SHOW ssl_groups: ?*X25519MLKEM768/?*X25519:?prime256v1:?secp384r1
+psql SSL info: TLSv1.3|TLS_AES_256_GCM_SHA384
+  default: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+Recent pg.log lines:
+  2026-12-26 15:01:05.779 +03 [812586] LOG:  parameter "ssl_groups" changed to "X25519MLKEM768:X25519:prime256v1"
+  2026-12-26 15:01:06.470 +03 [812586] LOG:  received SIGHUP, reloading configuration files
+  2026-12-26 15:01:06.472 +03 [812586] LOG:  parameter "ssl_groups" changed to "X25519MLKEM768/X25519:prime256v1:secp384r1"
+  2026-12-26 15:01:07.165 +03 [812586] LOG:  received SIGHUP, reloading configuration files
+  2026-12-26 15:01:07.166 +03 [812586] LOG:  parameter "ssl_groups" changed to "?*X25519MLKEM768/?*X25519:?prime256v1:?secp384r1"
+
+=== PG CASE: bad_group_name ===
+ALTER SYSTEM
+t
+SHOW ssl_groups: X25519MLKEM76
+psql SSL info: TLSv1.3|TLS_AES_256_GCM_SHA384
+  default: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=2 HRR_magic=1 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | Negotiated TLS1.3 group: X25519MLKEM768 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+Recent pg.log lines:
+  2026-12-26 15:01:07.857 +03 [812586] LOG:  received SIGHUP, reloading configuration files
+  2026-12-26 15:01:07.859 +03 [812586] LOG:  parameter "ssl_groups" changed to "X25519MLKEM76"
+  2026-12-26 15:01:07.860 +03 [812586] LOG:  could not set group names specified in ssl_groups: No valid groups found
+  2026-12-26 15:01:07.860 +03 [812586] HINT:  Ensure that each group name is spelled correctly and supported by the installed version of OpenSSL.
+  2026-12-26 15:01:07.860 +03 [812586] LOG:  SSL configuration was not reloaded
+
+=== PG CASE: rollback_reset ===
+ALTER SYSTEM
+t
+SHOW ssl_groups: X25519:prime256v1
+psql SSL info: TLSv1.3|TLS_AES_256_GCM_SHA384
+  default: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  T2_star: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  classical_only: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+  hybrid_only: ClientHello_msgs=1 HRR_magic=0 | 80106AE2257F0000:error:0A000410:SSL routines:ssl3_read_bytes:tls alert handshake failure:ssl/record/rec_layer_s3.c:921:SSL alert number 40 
+  tls12: ClientHello_msgs=1 HRR_magic=0 | Peer Temp Key: X25519, 253 bits New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384 
+Recent pg.log lines:
+  2026-12-26 15:01:07.860 +03 [812586] HINT:  Ensure that each group name is spelled correctly and supported by the installed version of OpenSSL.
+  2026-12-26 15:01:07.860 +03 [812586] LOG:  SSL configuration was not reloaded
+  2026-12-26 15:01:08.542 +03 [812586] LOG:  received SIGHUP, reloading configuration files
+  2026-12-26 15:01:08.543 +03 [812586] LOG:  parameter "ssl_groups" removed from configuration file, reset to default
+  2026-12-26 15:01:09.170 +03 [813131] LOG:  could not accept SSL connection: no suitable key share

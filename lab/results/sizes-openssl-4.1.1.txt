@@ -1,0 +1,40 @@
+# OpenSSL 4.1.1 Key, Ciphertext, Signature, Certificate, and Handshake Sizes
+Date: 2026-12-26T11:55:17Z
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+built on: Tue Dec  1 17:47:39 2026 UTC
+platform: linux-x86_64
+options:  bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+OPENSSLDIR: "/etc/ssl"
+MODULESDIR: "/usr/lib/ossl-modules"
+Seeding source: os-specific
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+
+## 1. KEM Algorithms (ML-KEM-512/768/1024)
+Algorithm          RawPub   SPKI_DER  PKCS8_DER Ciphertext  SharedSec
+ML-KEM-512              0        822       1730        768         32
+ML-KEM-768              0       1206       2498       1088         32
+ML-KEM-1024             0       1590       3266       1568         32
+
+## 2. Key Exchange Classical (X25519, X448)
+Algorithm          RawPub   SPKI_DER  PKCS8_DER
+X25519                 32         44         48
+X448                   56         68         72
+
+## 3. Signature Algorithms (Classical + ML-DSA + SLH-DSA)
+Algorithm                  SPKI_DER  PKCS8_DER     RawSig    LeafDER    LeafPEM
+RSA-2048                        294       1217        256        824       1172
+RSA-3072                        422       1793        384       1080       1517
+RSA-4096                        550       2374        512       1336       1866
+P-256                            91        138         71        427        635
+P-384                           120        185        102        490        721
+Ed25519                          44         48         64        364        550
+ML-DSA-44                      1334       2626       2420       4024       5506
+ML-DSA-65                      1974       4098       3309       5553       7574
+ML-DSA-87                      2614       4962       4627       7511      10227
+SLH-DSA-SHA2-128s                50         84       7856       8176      11129
+SLH-DSA-SHA2-128f                50         84      17088      17408      23629
+SLH-DSA-SHA2-192s                66        116      16224      16560      22479
+SLH-DSA-SHA2-192f                66        116      35664      36000      48804
+SLH-DSA-SHA2-256s                82        150      29792      30144      40874
+SLH-DSA-SHA2-256f                82        150      49856      50208      68044

@@ -1,0 +1,17 @@
+case_id: src-rs-02
+file: ed25519_sign.rs
+scope: prod
+labels:
+- id: rs-02-1
+  span:
+  - 5
+  - 5
+  family: Ed25519
+  params:
+    curve: Ed25519
+  kind: key-generation
+  role: generate
+  use: code-signing
+  class: quantum
+  must: true
+negatives: []

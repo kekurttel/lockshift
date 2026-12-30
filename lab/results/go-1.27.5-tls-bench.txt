@@ -1,0 +1,28 @@
+# Go 1.27.5 TLS 1.3 Full Handshake Benchmark (TCP loopback, no session tickets)
+# Date: 2026-12-26T12:00:38Z
+# go version go1.27.5 linux/amd64
+# Host: Linux lab-host 7.3.9-1-cachyos #1 SMP PREEMPT_DYNAMIC Wed, 16 Dec 2026 13:00:43 +0000 x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU(s):                                  12
+On-line CPU(s) list:                     0-11
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450HX
+CPU(s) scaling MHz:                      34%
+CPU max MHz:                             4400.0000
+
+goos: linux
+goarch: amd64
+pkg: gobench2
+cpu: 12th Gen Intel(R) Core(TM) i5-12450HX
+BenchmarkTLSHandshake/RSA2048_X25519-12         	     396	   2936595 ns/op	   74148 B/op	     789 allocs/op
+BenchmarkTLSHandshake/RSA2048_X25519MLKEM768-12 	     376	   3363791 ns/op	  119500 B/op	     806 allocs/op
+BenchmarkTLSHandshake/P256_X25519-12            	    1015	   1075259 ns/op	   74781 B/op	     835 allocs/op
+BenchmarkTLSHandshake/P256_X25519MLKEM768-12    	     740	   1590426 ns/op	  121160 B/op	     854 allocs/op
+BenchmarkTLSHandshake/P384_X25519-12            	     429	   2664700 ns/op	   76169 B/op	     846 allocs/op
+BenchmarkTLSHandshake/P384_X25519MLKEM768-12    	     362	   3180155 ns/op	  121960 B/op	     863 allocs/op
+BenchmarkTLSHandshake/P384_SecP384r1MLKEM1024-12         	     222	   5942833 ns/op	  144892 B/op	     894 allocs/op
+BenchmarkTLSHandshake/P384_MLKEM1024-12                  	     420	   2945240 ns/op	  126497 B/op	     836 allocs/op
+BenchmarkTLSHandshake/MLDSA44_X25519MLKEM768-12          	     517	   2636004 ns/op	  164731 B/op	     789 allocs/op
+BenchmarkTLSHandshake/MLDSA65_X25519MLKEM768-12          	     403	   3374609 ns/op	  183466 B/op	     789 allocs/op
+BenchmarkTLSHandshake/MLDSA87_X25519MLKEM768-12          	     334	   3970993 ns/op	  219739 B/op	     790 allocs/op
+PASS
+ok  	gobench2	17.078s

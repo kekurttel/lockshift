@@ -1,0 +1,16 @@
+case_id: src-js-03
+file: jwtSign.ts
+scope: prod
+labels:
+- id: js-03-1
+  span:
+  - 4
+  - 5
+  family: RSA
+  params: unresolved
+  kind: jwt
+  role: sign
+  use: token
+  class: quantum
+  must: true
+negatives: []

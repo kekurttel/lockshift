@@ -1,0 +1,29 @@
+case_id: src-go-04
+file: alias_ecdsa.go
+scope: prod
+labels:
+- id: go-04-1
+  span:
+  - 11
+  - 11
+  family: ECDSA
+  params:
+    curve: P-256
+  kind: key-generation
+  role: generate
+  use: code-signing
+  class: quantum
+  must: true
+- id: go-04-2
+  span:
+  - 16
+  - 16
+  family: ECDSA
+  params:
+    curve: P-256
+  kind: signature
+  role: sign
+  use: code-signing
+  class: quantum
+  must: true
+negatives: []

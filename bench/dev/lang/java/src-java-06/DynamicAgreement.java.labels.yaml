@@ -1,0 +1,16 @@
+case_id: src-java-06
+file: DynamicAgreement.java
+scope: prod
+labels:
+- id: java-06-1
+  span:
+  - 9
+  - 9
+  family: ECDH
+  params: unresolved
+  kind: key-agreement
+  role: derive
+  use: unknown
+  class: quantum
+  must: true
+negatives: []

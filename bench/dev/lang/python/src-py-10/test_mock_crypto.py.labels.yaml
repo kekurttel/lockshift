@@ -1,0 +1,9 @@
+case_id: src-py-10
+file: test_mock_crypto.py
+scope: test
+labels: []
+negatives:
+- span:
+  - 6
+  - 6
+  why: mocked crypto object in unit test

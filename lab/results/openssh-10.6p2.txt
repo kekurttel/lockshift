@@ -1,0 +1,164 @@
+# OpenSSH 10.6p2 Lab Verification (Loopback)
+# Date: 2026-12-26T11:56:45Z
+# Host: Linux lab-host 7.3.9-1-cachyos #1 SMP PREEMPT_DYNAMIC Wed, 16 Dec 2026 13:00:43 +0000 x86_64 GNU/Linux
+# OpenSSH_10.6p2, OpenSSL 4.1.1 1 Dec 2026
+
+## Supported KEX algorithms (ssh -Q kex)
+diffie-hellman-group1-sha1
+diffie-hellman-group14-sha1
+diffie-hellman-group14-sha256
+diffie-hellman-group16-sha512
+diffie-hellman-group18-sha512
+diffie-hellman-group-exchange-sha1
+diffie-hellman-group-exchange-sha256
+ecdh-sha2-nistp256
+ecdh-sha2-nistp384
+ecdh-sha2-nistp521
+mlkem768nistp256-sha256
+curve25519-sha256
+curve25519-sha256@libssh.org
+sntrup761x25519-sha512
+sntrup761x25519-sha512@openssh.com
+mlkem768x25519-sha256
+
+## Supported key-sig algorithms (ssh -Q key-sig)
+ssh-ed25519
+ssh-ed25519-cert-v01@openssh.com
+sk-ssh-ed25519@openssh.com
+sk-ssh-ed25519-cert-v01@openssh.com
+ssh-mldsa44-ed25519
+ssh-mldsa44-ed25519-cert
+ecdsa-sha2-nistp256
+ecdsa-sha2-nistp256-cert-v01@openssh.com
+ecdsa-sha2-nistp384
+ecdsa-sha2-nistp384-cert-v01@openssh.com
+ecdsa-sha2-nistp521
+ecdsa-sha2-nistp521-cert-v01@openssh.com
+sk-ecdsa-sha2-nistp256@openssh.com
+sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+webauthn-sk-ecdsa-sha2-nistp256@openssh.com
+webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+ssh-rsa
+ssh-rsa-cert-v01@openssh.com
+rsa-sha2-256
+rsa-sha2-256-cert-v01@openssh.com
+rsa-sha2-512
+rsa-sha2-512-cert-v01@openssh.com
+
+## Supported key types (ssh -Q key)
+ssh-ed25519
+ssh-ed25519-cert-v01@openssh.com
+sk-ssh-ed25519@openssh.com
+sk-ssh-ed25519-cert-v01@openssh.com
+ssh-mldsa44-ed25519
+ssh-mldsa44-ed25519-cert
+ecdsa-sha2-nistp256
+ecdsa-sha2-nistp256-cert-v01@openssh.com
+ecdsa-sha2-nistp384
+ecdsa-sha2-nistp384-cert-v01@openssh.com
+ecdsa-sha2-nistp521
+ecdsa-sha2-nistp521-cert-v01@openssh.com
+sk-ecdsa-sha2-nistp256@openssh.com
+sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+ssh-rsa
+ssh-rsa-cert-v01@openssh.com
+
+## ssh-keygen mldsa44-ed25519: SUPPORTED
+ed25519 pubkey line bytes: 94
+mldsa44-ed25519 pubkey line bytes: 1862
+ed25519 cert line bytes: 639
+mldsa44-ed25519 cert line bytes: 7367
+
+## Git SSH-signed empty commit raw object sizes
+ed25519 signed commit bytes: 471
+mldsa44-ed25519 signed commit bytes: 5665
+
+=== SSHD CASE: default_ed25519_hostkey ===
+Config:  | HostKey=host_ed25519
+Effective config:
+WarnWeakCrypto true
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521
+HostKeyAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+PubkeyAcceptedAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+  client[default]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_x25519]: debug1: kex: algorithm: curve25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_p256]: debug1: kex: algorithm: ecdh-sha2-nistp256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[pq_mlkem]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[pq_mldsa_hostkey]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: (no match) Unable to negotiate with 127.0.0.1 port 18022: no matching host key type found. Their offer: ssh-ed25519 
+  client[user_mldsa44_auth]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 debug1: Server accepts key: /tmp/relock-lab-ssh/user_mldsa44 MLDSA44-ED25519 SHA256:9LK2u1T1xetzsGoBqz82wCyCL/OFoFXt/3IGs4mIfKY explicit Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+
+=== SSHD CASE: classical_only_kex ===
+Config: KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256 | HostKey=host_ed25519
+Effective config:
+WarnWeakCrypto true
+KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256
+HostKeyAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+PubkeyAcceptedAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+  client[default]: debug1: kex: algorithm: curve25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 ** WARNING: connection is not using a post-quantum key exchange algorithm. ** This session may be vulnerable to "store now, decrypt later" attacks. Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_x25519]: debug1: kex: algorithm: curve25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_p256]: debug1: kex: algorithm: ecdh-sha2-nistp256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[pq_mlkem]: debug1: kex: algorithm: (no match) Unable to negotiate with 127.0.0.1 port 18022: no matching key exchange method found. Their offer: curve25519-sha256,ecdh-sha2-nistp256,ext-info-s,kex-strict-s-v00@openssh.com 
+  client[pq_mldsa_hostkey]: debug1: kex: algorithm: curve25519-sha256 debug1: kex: host key algorithm: (no match) Unable to negotiate with 127.0.0.1 port 18022: no matching host key type found. Their offer: ssh-ed25519 
+  client[user_mldsa44_auth]: debug1: kex: algorithm: curve25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 debug1: Server accepts key: /tmp/relock-lab-ssh/user_mldsa44 MLDSA44-ED25519 SHA256:9LK2u1T1xetzsGoBqz82wCyCL/OFoFXt/3IGs4mIfKY explicit Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+
+=== SSHD CASE: hybrid_plus_classical ===
+Config: KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org | HostKey=host_ed25519
+Effective config:
+WarnWeakCrypto true
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org
+HostKeyAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+PubkeyAcceptedAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+  client[default]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_x25519]: debug1: kex: algorithm: curve25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_p256]: debug1: kex: algorithm: (no match) Unable to negotiate with 127.0.0.1 port 18022: no matching key exchange method found. Their offer: mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ext-info-s,kex-strict-s-v00@openssh.com 
+  client[pq_mlkem]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[pq_mldsa_hostkey]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: (no match) Unable to negotiate with 127.0.0.1 port 18022: no matching host key type found. Their offer: ssh-ed25519 
+  client[user_mldsa44_auth]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 debug1: Server accepts key: /tmp/relock-lab-ssh/user_mldsa44 MLDSA44-ED25519 SHA256:9LK2u1T1xetzsGoBqz82wCyCL/OFoFXt/3IGs4mIfKY explicit Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+
+=== SSHD CASE: pq_strict_kex ===
+Config: KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com | HostKey=host_ed25519
+Effective config:
+WarnWeakCrypto true
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+HostKeyAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+PubkeyAcceptedAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+  client[default]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_x25519]: debug1: kex: algorithm: (no match) Unable to negotiate with 127.0.0.1 port 18022: no matching key exchange method found. Their offer: mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,ext-info-s,kex-strict-s-v00@openssh.com 
+  client[classical_p256]: debug1: kex: algorithm: (no match) Unable to negotiate with 127.0.0.1 port 18022: no matching key exchange method found. Their offer: mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,ext-info-s,kex-strict-s-v00@openssh.com 
+  client[pq_mlkem]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[pq_mldsa_hostkey]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: (no match) Unable to negotiate with 127.0.0.1 port 18022: no matching host key type found. Their offer: ssh-ed25519 
+  client[user_mldsa44_auth]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 debug1: Server accepts key: /tmp/relock-lab-ssh/user_mldsa44 MLDSA44-ED25519 SHA256:9LK2u1T1xetzsGoBqz82wCyCL/OFoFXt/3IGs4mIfKY explicit Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+
+=== SSHD CASE: bad_kex_name ===
+Config: KexAlgorithms mlkem768x2551 | HostKey=host_ed25519
+SSHD CONFIG TEST FAILED:
+Unsupported KEX algorithm "mlkem768x2551"
+/tmp/relock-lab-ssh/sshd_config line 10: Bad SSH2 KexAlgorithms 'mlkem768x2551'.
+
+=== SSHD CASE: rollback_to_default ===
+Config:  | HostKey=host_ed25519
+Effective config:
+WarnWeakCrypto true
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521
+HostKeyAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+PubkeyAcceptedAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+  client[default]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_x25519]: debug1: kex: algorithm: curve25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_p256]: debug1: kex: algorithm: ecdh-sha2-nistp256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[pq_mlkem]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[pq_mldsa_hostkey]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: (no match) Unable to negotiate with 127.0.0.1 port 18022: no matching host key type found. Their offer: ssh-ed25519 
+  client[user_mldsa44_auth]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-ed25519 debug1: Server accepts key: /tmp/relock-lab-ssh/user_mldsa44 MLDSA44-ED25519 SHA256:9LK2u1T1xetzsGoBqz82wCyCL/OFoFXt/3IGs4mIfKY explicit Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+
+=== SSHD CASE: mldsa44_hostkey ===
+Config:  | HostKey=host_mldsa44
+Effective config:
+WarnWeakCrypto true
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521
+HostKeyAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+PubkeyAcceptedAlgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-mldsa44-ed25519-cert,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,ssh-mldsa44-ed25519
+  client[default]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-mldsa44-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_x25519]: debug1: kex: algorithm: curve25519-sha256 debug1: kex: host key algorithm: ssh-mldsa44-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[classical_p256]: debug1: kex: algorithm: ecdh-sha2-nistp256 debug1: kex: host key algorithm: ssh-mldsa44-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[pq_mlkem]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-mldsa44-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[pq_mldsa_hostkey]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-mldsa44-ed25519 Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 
+  client[user_mldsa44_auth]: debug1: kex: algorithm: mlkem768x25519-sha256 debug1: kex: host key algorithm: ssh-mldsa44-ed25519 debug1: Server accepts key: /tmp/relock-lab-ssh/user_mldsa44 MLDSA44-ED25519 SHA256:9LK2u1T1xetzsGoBqz82wCyCL/OFoFXt/3IGs4mIfKY explicit Authenticated to 127.0.0.1 ([127.0.0.1]:18022) using "publickey". OK 

@@ -1,0 +1,16 @@
+case_id: src-java-05
+file: JwtService.java
+scope: prod
+labels:
+- id: java-05-1
+  span:
+  - 10
+  - 10
+  family: RSA
+  params: unresolved
+  kind: jwt
+  role: sign
+  use: token
+  class: quantum
+  must: true
+negatives: []

@@ -1,0 +1,22 @@
+case_id: cfg-postfix-01
+file: main.cf
+scope: prod
+posture: off-explicit
+labels:
+- id: cfg-postfix-01-1
+  span:
+  - 5
+  - 5
+  family: P-256
+  params:
+    curve: P-256
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+negatives:
+- span:
+  - 2
+  - 2
+  why: negated legacy protocol list

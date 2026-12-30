@@ -1,0 +1,124 @@
+# OpenSSL 4.1.1 Crypto Speed Measurements
+# Date: 2026-12-26T11:57:30Z
+# Host: Linux lab-host 7.3.9-1-cachyos #1 SMP PREEMPT_DYNAMIC Wed, 16 Dec 2026 13:00:43 +0000 x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU(s):                                  12
+On-line CPU(s) list:                     0-11
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450HX
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+CPU(s) scaling MHz:                      29%
+CPU max MHz:                             4400.0000
+CPU min MHz:                             800.0000
+NUMA node0 CPU(s):                       0-11
+# OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+
+## Classic & PQC KEM / KEX / Signature speed (-seconds 2)
+--- x25519 ---
+Doing X25519 decaps ops for 2s: 27066 X25519 KEM decaps ops in 2.00s
+version: 4.1.1
+built on: Tue Dec  1 17:47:39 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                     X25519 0.000065s 0.000139s 0.000074s   15389.4    7187.9   13533.0
+--- ML-KEM-512 ---
+Doing ML-KEM-512 decaps ops for 2s: 43929 ML-KEM-512 KEM decaps ops in 1.99s
+version: 4.1.1
+built on: Tue Dec  1 17:47:39 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                 ML-KEM-512 0.000043s 0.000027s 0.000045s   23356.3   37724.7   22074.9
+--- ML-KEM-768 ---
+Doing ML-KEM-768 decaps ops for 2s: 31978 ML-KEM-768 KEM decaps ops in 1.99s
+version: 4.1.1
+built on: Tue Dec  1 17:47:39 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                 ML-KEM-768 0.000076s 0.000037s 0.000062s   13185.4   26889.9   16069.3
+--- ML-KEM-1024 ---
+Doing ML-KEM-1024 decaps ops for 2s: 23447 ML-KEM-1024 KEM decaps ops in 1.98s
+version: 4.1.1
+built on: Tue Dec  1 17:47:39 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                ML-KEM-1024 0.000114s 0.000051s 0.000084s    8751.0   19443.2   11841.9
+--- rsa2048 ---
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                   sign    verify    encrypt   decrypt   sign/s verify/s  encr./s  decr./s
+rsa  2048 bits 0.001343s 0.000039s 0.000038s 0.001251s    744.7  25668.0  26449.0    799.5
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                    rsa2048 0.096667s 0.000046s 0.001440s      10.3   21852.8     694.5
+                               keygen     signs    verify keygens/s    sign/s  verify/s
+                    rsa2048 0.168462s 0.003164s 0.000081s       5.9     316.0   12385.4
+--- rsa3072 ---
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                   sign    verify    encrypt   decrypt   sign/s verify/s  encr./s  decr./s
+rsa  3072 bits 0.006115s 0.000109s 0.000180s 0.006694s    163.5   9183.0   5549.7    149.4
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                    rsa3072 0.405000s 0.000084s 0.004008s       2.5   11862.8     249.5
+                               keygen     signs    verify keygens/s    sign/s  verify/s
+                    rsa3072 0.403333s 0.004057s 0.000087s       2.5     246.5   11481.9
+--- ecdsap256 ---
+Doing 256 bits verify prime256v1 ops for 2s: 12228 prime256v1 verify ops in 1.99s
+version: 4.1.1
+built on: Tue Dec  1 17:47:39 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                              sign    verify    sign/s verify/s
+ 256 bits EC (prime256v1)   0.0000s   0.0002s  21538.2   6144.7
+--- ecdsap384 ---
+Doing 384 bits verify secp384r1 ops for 2s: 2114 secp384r1 verify ops in 1.99s
+version: 4.1.1
+built on: Tue Dec  1 17:47:39 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                              sign    verify    sign/s verify/s
+ 384 bits EC (secp384r1)   0.0004s   0.0009s   2325.6   1062.3
+--- ed25519 ---
+Doing 253 bits verify Ed25519 ops for 2s: 9192 Ed25519 verify ops in 1.99s
+version: 4.1.1
+built on: Tue Dec  1 17:47:39 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                              sign    verify    sign/s verify/s
+ 253 bits EC (Ed25519)   0.0001s   0.0002s  14675.9   4619.1
+--- ML-DSA-44 ---
+Doing ML-DSA-44 verify ops for 2s: 22006 ML-DSA-44 signature verify ops in 1.99s
+version: 4.1.1
+built on: Tue Dec  1 17:47:39 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                               keygen     signs    verify keygens/s    sign/s  verify/s
+                  ML-DSA-44 0.000120s 0.000313s 0.000090s    8351.3    3196.5   11058.3
+--- ML-DSA-65 ---
+Doing ML-DSA-65 verify ops for 2s: 13344 ML-DSA-65 signature verify ops in 1.99s
+version: 4.1.1
+built on: Tue Dec  1 17:47:39 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                               keygen     signs    verify keygens/s    sign/s  verify/s
+                  ML-DSA-65 0.000246s 0.000485s 0.000149s    4071.9    2059.8    6705.5
+--- ML-DSA-87 ---
+Doing ML-DSA-87 verify ops for 2s: 7625 ML-DSA-87 signature verify ops in 1.99s
+version: 4.1.1
+built on: Tue Dec  1 17:47:39 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -march=x86-64-v3 -mtune=haswell -O3 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection -mpclmul -g1 -ffile-prefix-map=/startdir/src=/usr/src/debug/openssl -flto=auto -DL_ENDIAN -DOPENSSL_PIC -DBROTLI -DZLIB -DZSTD -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3bfffebffff:0x98c007bc239c27eb:0x00400810fc18c410:0x0000000000040000:0x0000000000000000
+                               keygen     signs    verify keygens/s    sign/s  verify/s
+                  ML-DSA-87 0.000308s 0.000631s 0.000261s    3245.7    1585.4    3831.7

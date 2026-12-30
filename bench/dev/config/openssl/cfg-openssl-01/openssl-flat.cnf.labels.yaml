@@ -1,0 +1,18 @@
+case_id: cfg-openssl-01
+file: openssl-flat.cnf
+scope: prod
+posture: off-explicit
+labels:
+- id: cfg-openssl-01-1
+  span:
+  - 11
+  - 11
+  family: X25519
+  params:
+    curve: X25519
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+negatives: []

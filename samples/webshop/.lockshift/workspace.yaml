@@ -1,0 +1,76 @@
+# DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY
+schema_version: "1.0.0"
+workspace:
+  id: "sample-webshop"
+  name: "Webshop Sample (Solo Path)"
+  path: "solo"
+  profiles:
+    - "baseline-nist"
+
+repos:
+  - id: "webshop"
+    path: "."
+    systems:
+      - "edge"
+      - "api"
+      - "worker"
+      - "front"
+      - "db"
+      - "ops"
+
+systems:
+  - id: "edge"
+    name: "Edge nginx"
+    owner: "solo-dev"
+    tier: "critical"
+    exposure: "internet"
+    paths: ["nginx/", "Dockerfile"]
+    data: ["sessions", "orders"]
+  - id: "api"
+    name: "Go API"
+    owner: "solo-dev"
+    tier: "critical"
+    exposure: "internet"
+    paths: ["api/"]
+    data: ["sessions", "orders"]
+  - id: "worker"
+    name: "Python File Worker"
+    owner: "solo-dev"
+    tier: "important"
+    exposure: "internal"
+    paths: ["worker/"]
+    data: ["customer-files"]
+  - id: "front"
+    name: "Node Frontend"
+    owner: "solo-dev"
+    tier: "important"
+    exposure: "internet"
+    paths: ["front/"]
+    data: ["sessions"]
+  - id: "db"
+    name: "PostgreSQL 18"
+    owner: "solo-dev"
+    tier: "critical"
+    exposure: "internal"
+    paths: ["db/"]
+    data: ["orders", "customer-files"]
+  - id: "ops"
+    name: "Bastion OpenSSH"
+    owner: "solo-dev"
+    tier: "normal"
+    exposure: "internet"
+    paths: ["ops/"]
+
+data_classes:
+  - id: "sessions"
+    name: "Web sessions"
+    secret_for: "1d"
+    signature_valid_for: "1d"
+  - id: "orders"
+    name: "Order records"
+    secret_for: "7y"
+    signature_valid_for: "7y"
+  - id: "customer-files"
+    name: "Encrypted customer uploads"
+    secret_for: "10y"
+    signature_valid_for: "10y"

@@ -1,0 +1,17 @@
+case_id: src-c-05
+file: pqc_kem.c
+scope: prod
+labels:
+- id: c-05-1
+  span:
+  - 4
+  - 4
+  family: ML-KEM
+  params:
+    bits: 768
+  kind: key-generation
+  role: generate
+  use: unknown
+  class: pqc
+  must: true
+negatives: []

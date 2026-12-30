@@ -1,0 +1,33 @@
+id: uk-ncsc
+name: "UK NCSC PQC Migration Timeline"
+jurisdiction: "UK"
+binding: false
+binding_status: advisory
+requires_paired_planning_profile: false
+planning_year_kex: 2031
+planning_year_sig: 2035
+planning_year_high_risk: 2031
+hybrid_stance: preferred
+default_tls_group: X25519MLKEM768
+alt_long_lived_tls_group: SecP384r1MLKEM1024
+pqc_sig_default: ML-DSA-65
+symmetric_floor_bits: 128
+hash_floor_bits: 256
+allow_slh_dsa: true
+allow_kpqc: false
+classical_stopgap: P-384
+related_laws: []
+freshness_warn_after_days: 45
+checked: "2026-12-26"
+sources:
+  - url: "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+    title: "UK NCSC PQC migration timelines"
+    source_kind: agency
+    checked: "2026-12-26"
+    confidence: official
+  - url: "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+    title: "UK NCSC statement on recent PQC research (2026-12-01)"
+    source_kind: agency
+    checked: "2026-12-26"
+    confidence: official
+notes: "Adds 2028 discovery and migration planning milestone; 2031 high-priority systems; 2035 all systems."

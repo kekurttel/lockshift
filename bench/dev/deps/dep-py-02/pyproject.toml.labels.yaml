@@ -1,0 +1,27 @@
+case_id: dep-py-02
+file: pyproject.toml
+scope: prod
+labels:
+- id: dep-py-02-1
+  span:
+  - 5
+  - 5
+  family: TLS
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+- id: dep-py-02-2
+  span:
+  - 6
+  - 6
+  family: RSA
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+negatives: []

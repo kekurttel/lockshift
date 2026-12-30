@@ -1,0 +1,16 @@
+case_id: src-php-04
+file: legacy_3des.php
+scope: prod
+labels:
+- id: php-04-1
+  span:
+  - 3
+  - 3
+  family: 3DES
+  params: unresolved
+  kind: cipher
+  role: encrypt
+  use: data-encryption
+  class: weak
+  must: true
+negatives: []

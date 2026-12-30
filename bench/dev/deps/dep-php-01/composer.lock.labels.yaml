@@ -1,0 +1,27 @@
+case_id: dep-php-01
+file: composer.lock
+scope: prod
+labels:
+- id: dep-php-01-1
+  span:
+  - 3
+  - 3
+  family: RSA
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+- id: dep-php-01-2
+  span:
+  - 4
+  - 4
+  family: RSA
+  params: unresolved
+  kind: dependency
+  role: declare
+  use: none
+  class: inventory
+  must: true
+negatives: []

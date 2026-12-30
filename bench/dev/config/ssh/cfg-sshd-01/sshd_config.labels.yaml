@@ -1,0 +1,29 @@
+case_id: cfg-sshd-01
+file: sshd_config
+scope: prod
+posture: off-explicit
+labels:
+- id: cfg-sshd-01-1
+  span:
+  - 3
+  - 3
+  family: X25519
+  params:
+    curve: X25519
+  kind: ssh-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+- id: cfg-sshd-01-2
+  span:
+  - 4
+  - 4
+  family: RSA
+  params: unresolved
+  kind: ssh-config
+  role: configure
+  use: transport-auth
+  class: weak
+  must: true
+negatives: []

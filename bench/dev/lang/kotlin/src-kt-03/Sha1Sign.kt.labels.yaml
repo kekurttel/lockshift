@@ -1,0 +1,16 @@
+case_id: src-kt-03
+file: Sha1Sign.kt
+scope: prod
+labels:
+- id: kt-03-1
+  span:
+  - 7
+  - 7
+  family: RSA
+  params: unresolved
+  kind: signature
+  role: sign
+  use: token
+  class: weak
+  must: true
+negatives: []

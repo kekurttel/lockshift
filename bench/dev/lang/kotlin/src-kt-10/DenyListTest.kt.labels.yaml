@@ -1,0 +1,13 @@
+case_id: src-kt-10
+file: DenyListTest.kt
+scope: test
+labels: []
+negatives:
+- span:
+  - 3
+  - 3
+  why: deny-list in test fixture
+- span:
+  - 4
+  - 4
+  why: signature API name in string literal

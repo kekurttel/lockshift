@@ -1,0 +1,28 @@
+id: eu-roadmap
+name: "EU Coordinated PQC Implementation Roadmap"
+jurisdiction: "EU"
+binding: false
+binding_status: advisory
+requires_paired_planning_profile: false
+planning_year_kex: 2030
+planning_year_sig: 2035
+planning_year_high_risk: 2030
+hybrid_stance: preferred
+default_tls_group: X25519MLKEM768
+alt_long_lived_tls_group: SecP384r1MLKEM1024
+pqc_sig_default: ML-DSA-65
+symmetric_floor_bits: 128
+hash_floor_bits: 256
+allow_slh_dsa: true
+allow_kpqc: false
+classical_stopgap: P-384
+related_laws: ["NIS2 Art. 21(2)(h)", "DORA", "CRA"]
+freshness_warn_after_days: 45
+checked: "2026-12-26"
+sources:
+  - url: "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography"
+    title: "EU Coordinated Implementation Roadmap for Transition to PQC"
+    source_kind: agency
+    checked: "2026-12-26"
+    confidence: official
+notes: "Non-binding EU roadmap (2025-06-23). Does NOT assess NIS2, DORA, or CRA legal compliance."

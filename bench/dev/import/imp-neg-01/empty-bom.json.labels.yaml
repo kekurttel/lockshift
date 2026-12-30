@@ -1,0 +1,9 @@
+case_id: imp-neg-01
+file: empty-bom.json
+scope: prod
+labels: []
+negatives:
+- span:
+  - 7
+  - 7
+  why: non-cryptographic library in CycloneDX BOM

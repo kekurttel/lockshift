@@ -1,0 +1,58 @@
+# DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY
+# Expected planted items for samples/company (spec/14-test-plan.md §7.3).
+sample: company
+path: company
+banner: "DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY"
+items:
+  - id: C1
+    file: portal/infra/main.tf
+    rule: IAC-AWS-ELB-POLICY
+    recipe: cloud-aws-alb-cloudfront
+    before: "missing ssl_policy (defaults to ELBSecurityPolicy-2016-08)"
+    after: "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
+  - id: C2
+    file: portal/src/main/java/com/example/portal/TlsConfig.java
+    rule: JV-TLS-GROUPS-OFF
+    before: "jdk.tls.namedGroups = x25519,secp256r1 + SSLContext TLSv1.2"
+    after: "guidance: wait and monitor (JDK 27 JEP 527)"
+  - id: C3
+    file: billing/AuthToken.cs
+    rule: CS-JWT-TOK
+    expected_use: token
+    before: "RSA-2048 SigningCredentials (token lane)"
+    after: "ranked below 20-year firmware signing"
+  - id: C4
+    file: billing/aws-kms-export.json
+    rule: IMP-AWS-KMS
+    before: "AWS KMS JSON export imported via lockshift import --format aws-kms"
+    after: "inventoried without secret values"
+  - id: C5
+    file: iot-gateway/firmware_sign.c
+    rule: C-SIG
+    before: "EVP_DigestSign on 20-year firmware devices + SSL_CTX_set1_groups_list classical"
+    after: "long forge-later band above token items"
+  - id: C6
+    file: reports/export.php
+    rule: PHP-SIG-SHA1-WEAK
+    before: "openssl_sign missing 4th arg defaults to SHA-1"
+    after: "broken-today lane"
+  - id: C7
+    file: reports/mailer.rb
+    rule: RB-TLS-GROUPS-OFF
+    before: "ecdh_curves = 'prime256v1'"
+    after: "tiered hybrid curves (Ruby openssl >= 4.1)"
+  - id: C8
+    file: .lockshift/workspace.yaml
+    rule: vendor-checks
+    before: "6 vendors (pq-ready, dated, refusing, overdue, conflicting CBOM, eol)"
+    after: "overdue and conflict flagged by lockshift vendor / plan"
+  - id: C9
+    file: .lockshift/exceptions.yaml
+    rule: governance
+    before: "self-approval (owner == approved_by == alice) and expired exception (until 2026-11-01)"
+    after: "self-approval flagged, expired exception reopened"
+  - id: C10
+    file: unconfirmed-host
+    rule: safety
+    before: "127.0.0.1:19443 NOT confirmed in local confirmation store"
+    after: "0 packets sent (asserted by TCP listener)"

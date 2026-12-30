@@ -1,0 +1,16 @@
+case_id: src-rb-07
+file: dynamic_rsa.rb
+scope: prod
+labels:
+- id: rb-07-1
+  span:
+  - 4
+  - 4
+  family: RSA
+  params: unresolved
+  kind: key-generation
+  role: generate
+  use: unknown
+  class: quantum
+  must: true
+negatives: []

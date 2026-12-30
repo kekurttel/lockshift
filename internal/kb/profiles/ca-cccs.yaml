@@ -1,0 +1,28 @@
+id: ca-cccs
+name: "Canada CCCS ITSM.40.001"
+jurisdiction: "CA"
+binding: false
+binding_status: unverified-secondary
+requires_paired_planning_profile: false
+planning_year_kex: 2031
+planning_year_sig: 2035
+planning_year_high_risk: 2031
+hybrid_stance: preferred
+default_tls_group: X25519MLKEM768
+alt_long_lived_tls_group: SecP384r1MLKEM1024
+pqc_sig_default: ML-DSA-65
+symmetric_floor_bits: 128
+hash_floor_bits: 256
+allow_slh_dsa: true
+allow_kpqc: false
+classical_stopgap: P-384
+related_laws: []
+freshness_warn_after_days: 45
+checked: "2026-12-26"
+sources:
+  - url: "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001"
+    title: "CCCS ITSM.40.001 PQC migration roadmap"
+    source_kind: agency
+    checked: "2026-12-26"
+    confidence: official
+notes: "Dates sourced from secondary summaries — verify exact statutory text before relying on this deadline. Underlying Treasury Board directive not verified."

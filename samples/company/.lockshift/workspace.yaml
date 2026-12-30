@@ -1,0 +1,135 @@
+# DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY
+schema_version: "1.0.0"
+workspace:
+  id: "sample-company"
+  name: "Acme Example Corp (Company Path)"
+  path: "company"
+  regions:
+    - "eu"
+  profiles:
+    - "eu-roadmap"
+
+repos:
+  - id: "company"
+    path: "."
+    systems:
+      - "portal"
+      - "billing"
+      - "iot-gateway"
+      - "reports"
+
+systems:
+  - id: "portal"
+    name: "Customer Portal"
+    owner: "alice"
+    tier: "critical"
+    exposure: "internet"
+    paths: ["portal/"]
+    hosts: ["127.0.0.1:9443"]
+    data: ["pii", "sessions"]
+  - id: "billing"
+    name: "Billing & SAML SSO"
+    owner: "bob"
+    tier: "important"
+    exposure: "partner"
+    paths: ["billing/"]
+    data: ["financial"]
+  - id: "iot-gateway"
+    name: "IoT Firmware Gateway"
+    owner: "carol"
+    tier: "critical"
+    exposure: "internet"
+    paths: ["iot-gateway/"]
+    data: ["firmware"]
+  - id: "reports"
+    name: "Internal Reporting"
+    owner: "dave"
+    tier: "normal"
+    exposure: "internal"
+    paths: ["reports/"]
+    data: ["internal-reports"]
+
+data_classes:
+  - id: "sessions"
+    name: "Web sessions"
+    secret_for: "1d"
+    signature_valid_for: "1d"
+  - id: "pii"
+    name: "Customer personal data"
+    secret_for: "10y"
+    signature_valid_for: "10y"
+  - id: "financial"
+    name: "Billing records"
+    secret_for: "10y"
+    signature_valid_for: "10y"
+  - id: "firmware"
+    name: "Embedded device firmware signatures"
+    secret_for: "5y"
+    signature_valid_for: "20y"
+  - id: "internal-reports"
+    name: "Internal analytics reports"
+    secret_for: "2y"
+    signature_valid_for: "2y"
+
+# Intentionally unconfirmed host entry: Lockshift must send 0 packets until locally confirmed.
+hosts:
+  - address: "127.0.0.1"
+    port: 19443
+    protocol: "tls"
+    system: "portal"
+    note: "Deliberately unconfirmed listener for zero-packet safety assertion"
+
+vendors:
+  - id: "vendor-pq-ready"
+    name: "EdgeShield CDN"
+    product: "Managed TLS Edge"
+    status: "pq-ready"
+    answer: "X25519MLKEM768 hybrid enabled on TLS 1.3 edge."
+    evidence: "probe-2026-12"
+  - id: "vendor-dated"
+    name: "VaultPay KMS"
+    product: "Payment HSM"
+    status: "dated"
+    due: "2027-06-30"
+    answer: "PKCS#11 v3.2 ML-KEM/ML-DSA firmware scheduled Q2 2027."
+  - id: "vendor-refusing"
+    name: "LegacyAuth SAML"
+    product: "Hosted IdP"
+    status: "refusing"
+    answer: "No post-quantum signing roadmap committed."
+  - id: "vendor-overdue"
+    name: "SilentMQ"
+    product: "Managed MQTT Broker"
+    status: "contacted"
+    asked_at: "2026-10-01"
+    due: "2026-11-15"
+    answer: ""
+  - id: "vendor-conflict"
+    name: "ClaimFast WAF"
+    product: "Reverse Proxy Appliance"
+    status: "pq-ready"
+    cbom_ref: "vendor-cbom-2026.json"
+    conflict: "Vendor CBOM claims hybrid X25519MLKEM768 enabled; local probe observed classical-only X25519."
+  - id: "vendor-eol"
+    name: "OldCrypt Appliances"
+    product: "SSL Terminator v2"
+    status: "eol"
+    answer: "End of life 2025-12-31; replacement required."
+
+people:
+  - id: "alice"
+    name: "Alice Example"
+    email: "alice@example.invalid"
+    roles: ["owner", "approver"]
+  - id: "bob"
+    name: "Bob Example"
+    email: "bob@example.invalid"
+    roles: ["owner"]
+  - id: "carol"
+    name: "Carol Example"
+    email: "carol@example.invalid"
+    roles: ["lead"]
+  - id: "dave"
+    name: "Dave Example"
+    email: "dave@example.invalid"
+    roles: ["auditor"]

@@ -1,0 +1,29 @@
+case_id: src-go-06
+file: helper_ecdh.go
+scope: prod
+labels:
+- id: go-06-1
+  span:
+  - 9
+  - 9
+  family: X25519
+  params:
+    curve: X25519
+  kind: key-agreement
+  role: derive
+  use: unknown
+  class: quantum
+  must: true
+- id: go-06-2
+  span:
+  - 17
+  - 17
+  family: X25519
+  params:
+    curve: X25519
+  kind: key-agreement
+  role: derive
+  use: unknown
+  class: quantum
+  must: false
+negatives: []

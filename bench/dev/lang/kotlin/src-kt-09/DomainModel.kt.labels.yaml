@@ -1,0 +1,9 @@
+case_id: src-kt-09
+file: DomainModel.kt
+scope: prod
+labels: []
+negatives:
+- span:
+  - 3
+  - 3
+  why: local Kotlin data class named RSA

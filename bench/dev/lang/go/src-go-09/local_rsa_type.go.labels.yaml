@@ -1,0 +1,13 @@
+case_id: src-go-09
+file: local_rsa_type.go
+scope: prod
+labels: []
+negatives:
+- span:
+  - 3
+  - 3
+  why: local struct named RSA unrelated to cryptography
+- span:
+  - 12
+  - 12
+  why: substring des in identifier and destination

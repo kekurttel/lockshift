@@ -1,0 +1,13 @@
+case_id: src-rb-10
+file: strings_spec.rb
+scope: test
+labels: []
+negatives:
+- span:
+  - 1
+  - 1
+  why: disabled algorithm list
+- span:
+  - 2
+  - 2
+  why: crypto call inside string literal

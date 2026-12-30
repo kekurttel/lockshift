@@ -1,0 +1,18 @@
+case_id: cfg-caddy-01
+file: Caddyfile
+scope: prod
+posture: off-explicit
+labels:
+- id: cfg-caddy-01-1
+  span:
+  - 4
+  - 4
+  family: X25519
+  params:
+    curve: X25519
+  kind: tls-config
+  role: configure
+  use: transport-kex
+  class: quantum
+  must: true
+negatives: []

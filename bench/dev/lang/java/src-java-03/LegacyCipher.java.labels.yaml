@@ -1,0 +1,16 @@
+case_id: src-java-03
+file: LegacyCipher.java
+scope: prod
+labels:
+- id: java-03-1
+  span:
+  - 8
+  - 8
+  family: 3DES
+  params: unresolved
+  kind: cipher
+  role: encrypt
+  use: data-encryption
+  class: weak
+  must: true
+negatives: []

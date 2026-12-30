@@ -1,0 +1,16 @@
+case_id: src-php-06
+file: sha1_sign.php
+scope: prod
+labels:
+- id: php-06-1
+  span:
+  - 3
+  - 3
+  family: SHA-1
+  params: unresolved
+  kind: signature
+  role: sign
+  use: unknown
+  class: weak
+  must: true
+negatives: []

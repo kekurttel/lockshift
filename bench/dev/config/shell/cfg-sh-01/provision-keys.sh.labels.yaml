@@ -1,0 +1,41 @@
+case_id: cfg-sh-01
+file: provision-keys.sh
+scope: prod
+labels:
+- id: cfg-sh-01-1
+  span:
+  - 3
+  - 3
+  family: RSA
+  params:
+    bits: 2048
+  kind: key-generation
+  role: generate
+  use: unknown
+  class: quantum
+  must: true
+- id: cfg-sh-01-2
+  span:
+  - 4
+  - 4
+  family: RSA
+  params:
+    bits: 3072
+  kind: key-generation
+  role: generate
+  use: transport-auth
+  class: quantum
+  must: true
+- id: cfg-sh-01-3
+  span:
+  - 5
+  - 5
+  family: X25519
+  params:
+    curve: X25519
+  kind: key-generation
+  role: generate
+  use: data-encryption
+  class: quantum
+  must: true
+negatives: []

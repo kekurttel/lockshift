@@ -1,0 +1,35 @@
+# DELIBERATELY VULNERABLE SAMPLE — NEVER DEPLOY
+schema_version: "1.0.0"
+workspace:
+  id: "sample-openlib"
+  name: "openlib-crypt (Community Path)"
+  path: "community"
+  profiles:
+    - "baseline-nist"
+
+repos:
+  - id: "openlib"
+    path: "."
+    systems:
+      - "crate"
+      - "release-ci"
+
+systems:
+  - id: "crate"
+    name: "openlib-crypt Rust crate + Python bindings"
+    owner: "maintainers"
+    tier: "important"
+    exposure: "offline"
+    paths: ["src/", "python/", "Cargo.toml", "docs/"]
+  - id: "release-ci"
+    name: "Release signing workflow"
+    owner: "maintainers"
+    tier: "critical"
+    exposure: "internet"
+    paths: [".github/"]
+    data: ["releases"]
+
+data_classes:
+  - id: "releases"
+    name: "Signed library releases"
+    signature_valid_for: "10y"

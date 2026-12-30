@@ -1,0 +1,9 @@
+case_id: src-java-08
+file: CacheChecksum.java
+scope: prod
+labels: []
+negatives:
+- span:
+  - 7
+  - 7
+  why: MD5 used as cache ETag

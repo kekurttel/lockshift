@@ -1,0 +1,9 @@
+case_id: src-java-09
+file: RSA.java
+scope: prod
+labels: []
+negatives:
+- span:
+  - 3
+  - 3
+  why: local domain class named RSA

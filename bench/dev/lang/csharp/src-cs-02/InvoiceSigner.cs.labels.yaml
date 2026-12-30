@@ -1,0 +1,17 @@
+case_id: src-cs-02
+file: InvoiceSigner.cs
+scope: prod
+labels:
+- id: cs-02-1
+  span:
+  - 7
+  - 7
+  family: ECDSA
+  params:
+    curve: P-256
+  kind: key-generation
+  role: generate
+  use: document-signing
+  class: quantum
+  must: true
+negatives: []

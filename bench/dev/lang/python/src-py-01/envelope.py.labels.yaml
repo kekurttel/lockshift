@@ -1,0 +1,28 @@
+case_id: src-py-01
+file: envelope.py
+scope: prod
+labels:
+- id: py-01-1
+  span:
+  - 6
+  - 6
+  family: RSA
+  params:
+    bits: 3072
+  kind: key-generation
+  role: generate
+  use: data-encryption
+  class: quantum
+  must: true
+- id: py-01-2
+  span:
+  - 10
+  - 12
+  family: RSA
+  params: unresolved
+  kind: public-key-encryption
+  role: encrypt
+  use: data-encryption
+  class: quantum
+  must: true
+negatives: []

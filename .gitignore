@@ -1,0 +1,64 @@
+# Private keys, certificates with private material, and secrets
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.p8
+*.pk8
+*.pkcs8
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+.env
+.env.*
+!.env.example
+
+# Build outputs and binaries
+/lockshift
+/bin/
+/dist/
+/build/
+*.exe
+*.out
+*.test
+coverage.out
+coverage.html
+
+# Lab temporary artifacts and generated materials
+lab/tmp/
+lab/out/
+lab/certs/
+lab/keys/
+
+# Local Lockshift state (generated during runs/tests unless explicitly tracked in samples)
+.lockshift/tmp/
+
+# Temporary files and directories
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.iml
+
+# Local media, build artifacts, Python cache, and internal/personal notes
+/videos/
+/video-handoff/
+/dist/
+scripts/__pycache__/
+*.mp4
+!docs/videos/*.mp4
+KUANTUM-PROMPT.md
+.impeccable/

@@ -1,0 +1,124 @@
+deadlines:
+  - id: apple-p256-no-new-subca
+    date: "2026-12-10"
+    kind: p256-ca-distrust
+    scope: public-pki
+    vendor: "Apple Root Program"
+    action: "No new P-256 subordinate CAs"
+    effect: new-certificates
+    binding: true
+    status: in-effect
+    checked: "2026-12-26"
+    sources:
+      - url: "https://postquantum.com/security-pqc/apple-root-program-p256-ca-deadlines/"
+        title: "Apple Root Program P-256 CA deadlines"
+        source_kind: press
+        checked: "2026-12-26"
+        confidence: secondary
+
+  - id: apple-p256-no-new-leaf
+    date: "2027-01-15"
+    kind: p256-ca-distrust
+    scope: public-pki
+    vendor: "Apple Root Program"
+    action: "P-256 CA keys may not sign new subscriber certs"
+    effect: new-certificates
+    binding: true
+    status: upcoming
+    checked: "2026-12-26"
+    sources:
+      - url: "https://postquantum.com/security-pqc/apple-root-program-p256-ca-deadlines/"
+        title: "Apple Root Program P-256 CA deadlines"
+        source_kind: press
+        checked: "2026-12-26"
+        confidence: secondary
+
+  - id: microsoft-p256-root-distrust
+    date: "2027-02-23"
+    kind: p256-ca-distrust
+    scope: public-pki
+    vendor: "Microsoft Windows Trusted Root"
+    action: "Withdraw trust in P-256 root certs"
+    effect: roots
+    binding: true
+    status: upcoming
+    checked: "2026-12-26"
+    sources:
+      - url: "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html"
+        title: "BSI note referencing Microsoft Windows P-256 root withdrawal"
+        source_kind: agency
+        checked: "2026-12-26"
+        confidence: secondary
+
+  - id: chrome-p256-ca-block
+    date: "2027-03-15"
+    kind: p256-ca-distrust
+    scope: public-pki
+    vendor: "Google Chrome"
+    action: "Reject any public TLS chain with a P-256 CA key"
+    effect: existing-chains
+    binding: true
+    status: upcoming
+    checked: "2026-12-26"
+    sources:
+      - url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        title: "Keeping HTTPS Connections Safe in Chrome"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+      - url: "https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o"
+        title: "CCADB public notice on P-256 CA keys"
+        source_kind: standards-body
+        checked: "2026-12-26"
+        confidence: official
+
+  - id: edge-p256-ca-block
+    date: "2027-03-15"
+    kind: p256-ca-distrust
+    scope: public-pki
+    vendor: "Microsoft Edge"
+    action: "Reject any public TLS chain with a P-256 CA key"
+    effect: existing-chains
+    binding: true
+    status: upcoming
+    checked: "2026-12-26"
+    sources:
+      - url: "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
+        title: "Post-quantum certificate changes coming to Microsoft Edge"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official
+
+  - id: apple-p256-ca-block
+    date: "2027-03-15"
+    kind: p256-ca-distrust
+    scope: public-pki
+    vendor: "Apple Root Program"
+    action: "Block P-256 CA certs for all trust purposes"
+    effect: existing-chains
+    binding: true
+    status: upcoming
+    checked: "2026-12-26"
+    sources:
+      - url: "https://postquantum.com/security-pqc/apple-root-program-p256-ca-deadlines/"
+        title: "Apple Root Program P-256 CA deadlines"
+        source_kind: press
+        checked: "2026-12-26"
+        confidence: secondary
+
+  - id: firefox-p256-ca-block
+    date: "2027-03-15"
+    kind: p256-ca-distrust
+    scope: public-pki
+    vendor: "Mozilla Firefox"
+    action: "Align with ecosystem on P-256 CA keys"
+    effect: existing-chains
+    binding: true
+    status: upcoming
+    checked: "2026-12-26"
+    sources:
+      - url: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
+        title: "Mozilla post-quantum transition"
+        source_kind: upstream-release
+        checked: "2026-12-26"
+        confidence: official

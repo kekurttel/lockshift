@@ -1,0 +1,13 @@
+case_id: src-py-08
+file: cache_key.py
+scope: prod
+labels: []
+negatives:
+- span:
+  - 5
+  - 5
+  why: MD5 used as URL cache key
+- span:
+  - 9
+  - 9
+  why: SHA-1 used as deduplication fingerprint

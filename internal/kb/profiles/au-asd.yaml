@@ -1,0 +1,28 @@
+id: au-asd
+name: "Australia ASD ISM"
+jurisdiction: "AU"
+binding: false
+binding_status: unverified-secondary
+requires_paired_planning_profile: false
+planning_year_kex: 2030
+planning_year_sig: 2030
+planning_year_high_risk: 2030
+hybrid_stance: pure-only
+default_tls_group: MLKEM1024
+alt_long_lived_tls_group: SecP384r1MLKEM1024
+pqc_sig_default: ML-DSA-87
+symmetric_floor_bits: 256
+hash_floor_bits: 384
+allow_slh_dsa: true
+allow_kpqc: false
+classical_stopgap: P-384
+related_laws: []
+freshness_warn_after_days: 45
+checked: "2026-12-26"
+sources:
+  - url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/ism"
+    title: "ASD Information Security Manual (ISM)"
+    source_kind: agency
+    checked: "2026-12-26"
+    confidence: secondary
+notes: "Dates sourced from secondary summaries — verify exact statutory text before relying on this deadline. Verify exact ISM-2073/ISM-1917 control text."
